@@ -1,0 +1,20 @@
+{
+  "name": "ONG AFA — Action des Femmes d'Afrique pour le Développement",
+  "short_name": "AFA",
+  "description": "Valoriser la terre pour nourrir la Nation.",
+  "lang": "fr-CI",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d2417",
+  "theme_color": "#1d2417",
+  "categories": ["education", "news"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

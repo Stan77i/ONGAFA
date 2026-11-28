@@ -35,7 +35,7 @@ export function SiteHeader({
 }) {
   const nav = mainNav.filter((i) => i.header);
   return (
-    <header className="relative z-10 flex items-center justify-between gap-3 text-(--hfg) sm:gap-4">
+    <header className="relative z-10 flex items-center app:hidden justify-between gap-3 text-(--hfg) sm:gap-4">
       <div className="flex min-w-0 items-center gap-3.5 rounded-full border-[1.5px] border-current py-[5px] pr-[6px] pl-2 lg:max-w-[860px] lg:flex-[1_1_auto]">
         <Link
           href="/"

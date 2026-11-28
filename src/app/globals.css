@@ -1,6 +1,18 @@
 @import "tailwindcss";
 
 /*
+ * Mode « application » : téléphone ou tablette détecté (script de <head>, data-device="mobile")
+ * ET écran < 1024 px. Un ordinateur garde toujours le site bureau.
+ */
+@custom-variant app {
+  [data-device="mobile"] & {
+    @media (width < 64rem) {
+      @slot;
+    }
+  }
+}
+
+/*
  * Design system ONG AFA — direction « Terre et trait », version 2 (refonte du 2026-11-28).
  * Panneaux arrondis posés sur un fond encre, titres à l'encre (Shrikhand), interface en Archivo,
  * notes manuscrites au bic. Contrastes (WCAG) calculés : voir docs/DESIGN.md.
@@ -1049,4 +1061,31 @@ html[data-theme="dark"] .afa-search {
 }
 .ps-spot:focus-visible {
   outline-offset: 0;
+}
+
+/* ───────── Application mobile (PWA) ───────── */
+@keyframes afaScreen {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+/* Lancement + présentation : affichés dès le premier rendu (pas de flash du site derrière). */
+.afa-intro {
+  display: none;
+}
+@media (width < 64rem) {
+  html[data-intro] .afa-intro {
+    display: flex;
+  }
+  html[data-intro] body {
+    overflow: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .afa-intro *,
+  .app-screen {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
 }
