@@ -2,14 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { links, menuNav } from "@/config/navigation";
 import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { openSearch } from "@/lib/search/client";
 import { NewsBadge } from "@/components/search/NewsBadge";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { OPEN_INSTALL, isStandalone } from "@/components/app/appMode";
 import { BookOpen, House, Landmark, Layers, Map, Newspaper, Scale, Sprout } from "lucide-react";
+
+const noop = () => () => {};
 
 const menuIcons: Record<string, typeof House> = {
   "/": House,
@@ -26,8 +29,22 @@ const menuIcons: Record<string, typeof House> = {
  * Bouton « Menu » et menu plein écran (fenêtre modale native : focus piégé, Échap pour fermer,
  * retour du focus sur le bouton). Masqué sur ordinateur sauf `alwaysVisible` (accueil).
  */
-export function SiteMenu({ current, alwaysVisible = false }: { current?: string; alwaysVisible?: boolean }) {
+export function SiteMenu({
+  current,
+  alwaysVisible = false,
+  appButton = false,
+}: {
+  current?: string;
+  alwaysVisible?: boolean;
+  /** Bouton rond de l'en-tête d'application. */
+  appButton?: boolean;
+}) {
   const [open, setOpen] = useState(false);
+  const canInstall = useSyncExternalStore(
+    noop,
+    () => !isStandalone(),
+    () => false,
+  );
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -52,9 +69,13 @@ export function SiteMenu({ current, alwaysVisible = false }: { current?: string;
         className={cn(
           "flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-3 rounded-full px-1.5 text-[12.5px] font-bold tracking-[0.06em] text-(--hfg)",
           !alwaysVisible && "lg:hidden",
+          appButton && "min-h-11 min-w-11 flex-none border-[1.5px] border-sand/45 px-0",
         )}
       >
-        <span aria-hidden="true" className={cn(!alwaysVisible && "hidden sm:inline")}>
+        <span
+          aria-hidden="true"
+          className={cn((!alwaysVisible || appButton) && "hidden sm:inline", appButton && "sm:hidden")}
+        >
           MENU
         </span>
         <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">
@@ -157,6 +178,18 @@ export function SiteMenu({ current, alwaysVisible = false }: { current?: string;
               <ThemeToggle onDark className="self-start text-sand" />
               <p className="hand max-w-[14ch] text-[40px] text-mint">{site.slogan}</p>
             </div>
+            {canInstall && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  window.dispatchEvent(new Event(OPEN_INSTALL));
+                }}
+                className="hidden min-h-[52px] cursor-pointer items-center rounded-full border-[1.5px] border-sand/50 px-6 text-[16px] font-extrabold app:inline-flex"
+              >
+                Installer l&apos;application
+              </button>
+            )}
             <Link
               href={links.join}
               onClick={() => setOpen(false)}
