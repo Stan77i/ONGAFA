@@ -59,7 +59,11 @@ export function AppIntro() {
       className="afa-intro fixed inset-0 z-[90] flex-col bg-ink text-sand"
     >
       {phase === "splash" ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-[22px]">
+        // Toucher l'écran de lancement passe directement à la présentation.
+        <div
+          onClick={() => setPhase("onboard")}
+          className="flex flex-1 flex-col items-center justify-center gap-[22px]"
+        >
           <div className="relative size-[140px] animate-[afaPop_.7s_cubic-bezier(.2,.8,.2,1)_both]">
             <span className="absolute inset-0 animate-[afaPulse_2.4s_cubic-bezier(.2,.6,.3,1)_infinite] rounded-full border-[3px] border-accent" />
             <span className="absolute inset-0 grid place-items-center rounded-full bg-white shadow-[0_8px_0_#0b0f08]">
