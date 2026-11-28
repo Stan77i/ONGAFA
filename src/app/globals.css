@@ -1070,6 +1070,12 @@ html[data-theme="dark"] .afa-search {
     transform: translateY(14px);
   }
 }
+/* Toucher instantané (pas de délai de double-tap), sans halo gris, sans rebond de page. */
+[data-device="mobile"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
 /* Lancement + présentation : affichés dès le premier rendu (pas de flash du site derrière). */
 .afa-intro {
   display: none;
