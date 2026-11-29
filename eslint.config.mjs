@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Worker MapLibre copié au build (scripts/copy-map-worker.mjs).
+    "public/maplibre/**",
     // Skills Claude (outils tiers, hors code de l'application).
     ".claude/**",
     // Fonctions Supabase (Deno) : vérifiées à leur déploiement.

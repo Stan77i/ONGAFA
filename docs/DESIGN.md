@@ -83,7 +83,7 @@ reste orange comme le jour. **Jour et nuit, rien de plus** : changement immédia
 
 Refonte v2 : `afa/` (`Panel`, `SectionHead`, `PillLink`, `AnchorPills`, `CtaBand`, `Crumbs`, `Notebook`, `Declared`,
 `AfaIcon`, `InkFilter`, `AfaChrome`), `home/HeroJeSuisAfa`, `layout/HeroPanel`, `layout/SiteMenu`,
-`layout/VivrierHero`, `map/AfaMap`, `join/ProfilePicker`, `search/` (`SearchPalette`, `SearchButton`, `NewsBadge`),
+`layout/VivrierHero`, `map/TerritoryMap` + `map/TerritoryStats`, `join/ProfilePicker`, `search/` (`SearchPalette`, `SearchButton`, `NewsBadge`),
 `afa/dataviz` (`DeploymentBar`, `VeillePulse`), `afa/Signpost` (carrefour de la veille ; simple liste des dernières informations sur téléphone),
 `content/NewsTicker` (annonce défilante), `content/NewsListItem` (feuille tenue par un scotch : source, date, titre, extrait, lien ; pas d'en-tête de journal répété,
 sans fond coloré, deux mises en page alternées selon `index`). Photos de l'ONG dans `public/photos/` (WebP, variante
@@ -127,8 +127,12 @@ Sections interactives (refonte du 2026-11-29) :
 - `AfaChrome` + `useAfaFx` : barre flottante (ordinateur), progression, retour en haut, compteur « 4 000 ha »
   (`data-count`), cartes inclinables, pilules magnétiques. Le texte, les images et les icônes s'affichent tout
   de suite : ni apparition en cascade, ni icône qui se dessine, ni pollen lumineux (retirés le 2026-11-29).
-- Carte nationale (`AfaMap`, SVG 2,5D) : inclinaison qui suit la souris, régions qui se soulèvent au survol, zoom doux,
-  glisser une fois zoomé ; tracés chargés à l'approche. Pas de radar ni d'éclairage.
+- Carte du territoire (`TerritoryMap`, décision T59) : vrai fond de carte plein cadre (clair le jour, sombre la nuit),
+  épingles photo sur les lieux réels, itinéraire pointillé N'Zi → Nawa, fiche à côté de l'épingle (panneau bas sur
+  téléphone), barre de filtres région / statut qui recentre la carte, zoom. Chargée à l'approche ; états de
+  chargement et d'erreur. Pas d'inclinaison, de halo ni de radar.
+- Photos racontées (`PhotoStory`) : fils tracés à l'arrivée, puis les points s'activent tour à tour (fil coloré,
+  étiquette ouverte) ; survol ou toucher = pause. Aucune lumière.
 - Carrefour de la veille (`Signpost`) : plaques qui pivotent tour à tour (pause au survol, choix au clic), fil animé
   vers une fiche ; plaques « actualité » alimentées par les vraies dernières informations (`getRecentNews()`).
 - Annonce défilante (`NewsTicker`, `@keyframes afaTicker`) : fixée en bas de l'écran tant que `#veille` est visible,

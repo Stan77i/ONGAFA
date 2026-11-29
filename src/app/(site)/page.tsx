@@ -1,13 +1,13 @@
 import { DomainMedallion } from "@/components/afa/DomainMedallion";
 import Link from "next/link";
-import { DeploymentBar } from "@/components/afa/dataviz";
 import { Arrow } from "@/components/afa/icons";
 import { Declared, Notebook, Panel, PillLink, SectionHead } from "@/components/afa/ui";
 import { ValueWheel } from "@/components/brand/ValueWheel";
 import { NewsListItem } from "@/components/content/NewsListItem";
 import { HeroJeSuisAfa } from "@/components/home/HeroJeSuisAfa";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { AfaMap } from "@/components/map/AfaMap";
+import { TerritoryMap } from "@/components/map/TerritoryMap";
+import { TerritoryStats } from "@/components/map/TerritoryStats";
 import { links } from "@/config/navigation";
 import { site } from "@/config/site";
 import { cassava, domains, results } from "@/content/afa";
@@ -248,27 +248,28 @@ export default async function HomePage() {
         </ul>
       </Panel>
 
-      {/* 05 · Carte (aperçu vivant) */}
-      <Panel tone="night" labelledBy="t-carte" bare className="min-h-[max(640px,88svh)] overflow-hidden">
-        <AfaMap mode="teaser" className="absolute inset-0" />
-        <div className="pointer-events-none relative z-[2] flex max-w-[560px] flex-col gap-[18px] px-[clamp(20px,4vw,64px)] py-[clamp(28px,4.5vw,72px)] max-sm:bg-[linear-gradient(rgba(20,26,16,.92),rgba(20,26,16,.6)_75%,transparent)]">
-          <p className="eyebrow text-mint">Déploiement national</p>
-          <h2 id="t-carte" className="h-section text-white">
+      {/* Carte du territoire, plein cadre */}
+      <Panel tone="sand" labelledBy="t-carte" bare className="overflow-hidden">
+        <TerritoryMap variant="section">
+          <p className="eyebrow">Déploiement national</p>
+          <h2 id="t-carte" className="h-section max-w-[16ch]">
             Du N&apos;Zi à toute la Côte d&apos;Ivoire.
           </h2>
-          <p className="max-w-[46ch] text-[17px] leading-[1.55] text-sand sm:text-[18px]">
+          <p className="max-w-[52ch] text-[17px] leading-[1.55]">
             Après sa région d&apos;origine, AFA prévoit de se déployer dans la Nawa, puis progressivement dans
             les autres régions du pays.
           </p>
+        </TerritoryMap>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t-[1.5px] border-ink/15">
+          <TerritoryStats className="flex-1" />
           <PillLink
             href="/carte"
             variant="orange"
             size="lg"
-            className="pointer-events-auto mt-1.5 self-start"
+            className="mx-[clamp(20px,4vw,64px)] mb-[clamp(24px,3vw,40px)] self-end"
           >
             Entrer dans le territoire <Arrow />
           </PillLink>
-          <DeploymentBar dark className="pointer-events-auto mt-4 w-full max-w-[420px]" />
         </div>
       </Panel>
 

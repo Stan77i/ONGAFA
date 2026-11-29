@@ -42,3 +42,6 @@ next-env.d.ts
 
 # modèle de configuration (sans valeur réelle)
 !.env.example
+
+# worker MapLibre copié au build (scripts/copy-map-worker.mjs)
+/public/maplibre/

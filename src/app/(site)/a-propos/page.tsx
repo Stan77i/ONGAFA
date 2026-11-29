@@ -32,7 +32,7 @@ const heroSpots: StorySpot[] = [
   },
   {
     x: 47,
-    y: 37,
+    y: 33,
     lx: -36,
     ly: 46,
     bend: -60,
