@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useAppMode } from "@/components/app/appMode";
 import { VALUE_CHAIN_STEPS, stepSub } from "./ValueChain";
 
 const N = VALUE_CHAIN_STEPS.length;
@@ -51,6 +52,7 @@ const RING = VALUE_CHAIN_STEPS.map((s, i) => {
  * premier geste.
  */
 export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
+  const app = useAppMode();
   const [rot, setRot] = useState(0);
   const [drag, setDrag] = useState(false);
   const [bump, setBump] = useState(false);
@@ -100,8 +102,8 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
     if (!svg) return;
     touched.current = true;
     const r = svg.getBoundingClientRect();
-    const s = r.width / 1000;
-    const c = [r.left + 500 * s, r.top + 530 * s];
+    const s = r.width / VB[2];
+    const c = [r.left + (CX - VB[0]) * s, r.top + (CY - VB[1]) * s];
     const ang = (ev: PointerEvent | React.PointerEvent) =>
       (Math.atan2(ev.clientX - c[0], -(ev.clientY - c[1])) * 180) / Math.PI;
     let last = ang(e);
@@ -145,18 +147,23 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
     }
   };
 
-  const labelArc = ARC(sub ? 392 : 374, -30, 30);
+  // Téléphone : roue recadrée (≈ 1,4×) et textes un peu plus grands (MOBILE.md).
+  const F = app
+    ? { ring: 40, ringNum: 20, patch: 64, sub: 44, step: 20, center: 160, cy: 510, sur: 22, lr: 372 }
+    : { ring: 36, ringNum: 17, patch: 60, sub: 40, step: 17, center: 150, cy: 508, sur: 20, lr: 374 };
+  const VB = app ? ([150, 70, 700, 495] as const) : ([0, 70, 1000, 500] as const);
+  const labelArc = ARC(sub ? 392 : F.lr, -30, 30);
 
   return (
-    <div className="relative mx-auto mt-[clamp(12px,2vw,24px)] max-w-[1040px]">
+    <div className="rm-fast relative mx-auto mt-[clamp(12px,2vw,24px)] max-w-[1040px] app:mt-3">
       <div
         aria-hidden="true"
         className="pointer-events-none -mb-1 flex items-end justify-end gap-1.5 text-mint"
       >
-        <span className="hand -rotate-4 text-[clamp(24px,2.4vw,34px)]">
-          attrapez la roue, faites-la tourner
+        <span className="hand -rotate-4 text-[clamp(24px,2.4vw,34px)] app:text-[24px]">
+          {app ? "faites tourner la roue" : "attrapez la roue, faites-la tourner"}
         </span>
-        <svg width="46" height="40" viewBox="0 0 46 40">
+        <svg width={app ? 32 : 46} height={app ? 28 : 40} viewBox="0 0 46 40">
           <path
             d="M40 4 C34 22 22 30 6 32 M12 25 L5 32 L13 37"
             fill="none"
@@ -169,13 +176,13 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
       </div>
       <svg
         ref={svgRef}
-        viewBox="0 70 1000 500"
+        viewBox={VB.join(" ")}
         tabIndex={0}
         role="group"
         aria-label="Roue de la chaîne de valeur : utilisez les flèches pour changer d'étape"
         onPointerDown={onDown}
         onKeyDown={onKey}
-        className="block h-auto w-full cursor-grab touch-pan-y select-none focus:outline-none focus-visible:outline-3 focus-visible:outline-harvest"
+        className="block h-auto w-full cursor-grab touch-pan-y app:-mx-4 app:w-[calc(100%+32px)] app:max-w-none select-none focus:outline-none focus-visible:outline-3 focus-visible:outline-harvest"
       >
         <defs>
           <filter id="vw-sh" x="-20%" y="-20%" width="140%" height="160%">
@@ -251,18 +258,18 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
               <text
                 style={{ fontFamily: "var(--font-sans)" }}
                 fontWeight={800}
-                fontSize={36}
+                fontSize={F.ring}
                 fill="#2c4520"
                 textAnchor="middle"
               >
-                <textPath href={`#vw-r${i}`} startOffset="50%" {...fit(s.short, 36, 300)}>
+                <textPath href={`#vw-r${i}`} startOffset="50%" {...fit(s.short, F.ring, 300)}>
                   {s.short}
                 </textPath>
               </text>
               <text
                 style={{ fontFamily: "var(--font-sans)" }}
                 fontWeight={800}
-                fontSize={17}
+                fontSize={F.ringNum}
                 fill="#9a4c15"
                 textAnchor="middle"
                 letterSpacing=".16em"
@@ -276,9 +283,9 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
         </g>
         <text
           x="500"
-          y="508"
+          y={F.cy}
           style={{ fontFamily: "var(--font-ink)" }}
-          fontSize={150}
+          fontSize={F.center}
           fill="#df8433"
           textAnchor="middle"
           aria-hidden="true"
@@ -287,10 +294,10 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
         </text>
         <text
           x="500"
-          y="552"
+          y={F.cy + 44}
           style={{ fontFamily: "var(--font-sans)" }}
           fontWeight={800}
-          fontSize={20}
+          fontSize={F.sur}
           fill="#a9c98f"
           textAnchor="middle"
           letterSpacing=".2em"
@@ -324,17 +331,22 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
           <text
             style={{ fontFamily: "var(--font-sans)" }}
             fontWeight={900}
-            fontSize={60}
+            fontSize={F.patch}
             fill="#1d2417"
             textAnchor="middle"
             letterSpacing="-.03em"
           >
-            <textPath href="#vw-pl" startOffset="50%" {...fit(S.short, 60, 300)}>
+            <textPath href="#vw-pl" startOffset="50%" {...fit(S.short, F.patch, 300)}>
               {S.short}
             </textPath>
           </text>
           {sub && (
-            <text style={{ fontFamily: "var(--font-hand)" }} fontSize={40} fill="#1d2417" textAnchor="middle">
+            <text
+              style={{ fontFamily: "var(--font-hand)" }}
+              fontSize={F.sub}
+              fill="#1d2417"
+              textAnchor="middle"
+            >
               <textPath href="#vw-ps" startOffset="50%">
                 {sub}
               </textPath>
@@ -343,7 +355,7 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
           <text
             style={{ fontFamily: "var(--font-sans)" }}
             fontWeight={800}
-            fontSize={17}
+            fontSize={F.step}
             fill="#1d2417"
             textAnchor="middle"
             letterSpacing=".22em"
@@ -363,54 +375,125 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
         />
       </svg>
 
-      <div className="relative mx-auto mt-[clamp(-24px,-1vw,-4px)] grid max-w-[820px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-[clamp(10px,2vw,20px)]">
-        <button
-          type="button"
-          onClick={() => go(active - 1)}
-          aria-label="Étape précédente"
-          className="grid size-14 cursor-pointer place-items-center rounded-full border-2 border-mint text-mint transition-colors hover:bg-mint hover:text-ink"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M19 12H5M11 6l-6 6 6 6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-        <div
-          aria-live="polite"
-          className="flex min-h-[150px] flex-col gap-2 rounded-[22px] border-[1.5px] border-ink bg-sand px-[clamp(20px,2.4vw,30px)] py-[clamp(18px,2vw,26px)] text-ink shadow-[0_6px_0_#0b0f08]"
-        >
-          <span className="eyebrow text-accent-text">
-            Étape {pad(active)} sur {pad(N - 1)}
-          </span>
-          <span className="text-[clamp(24px,2.2vw,30px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
-            {S.label}
-          </span>
-          <span className="text-[17px] leading-normal text-pretty text-ink-soft">{S.text}</span>
+      {app ? (
+        <>
+          <div
+            aria-live="polite"
+            className="relative -mt-1.5 flex min-h-[156px] flex-col gap-1.5 rounded-[20px] border-[1.5px] border-ink bg-sand p-[18px] text-ink shadow-[0_5px_0_#0b0f08]"
+          >
+            <span className="text-[12px] font-bold tracking-[0.12em] text-accent-text uppercase">
+              Étape {pad(active)} sur {pad(N - 1)}
+            </span>
+            <span className="text-[23px] leading-[1.05] font-extrabold tracking-[-0.02em]">{S.label}</span>
+            <span className="text-[15px] leading-[1.45] text-pretty text-ink-soft">{S.text}</span>
+          </div>
+          <div className="mt-3.5 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => go(active - 1)}
+              aria-label="Étape précédente"
+              className="grid size-[52px] cursor-pointer place-items-center rounded-full border-2 border-mint text-mint active:bg-mint active:text-ink"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M19 12H5M11 6l-6 6 6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <div className="flex items-center">
+              {VALUE_CHAIN_STEPS.map((st, i) => (
+                <button
+                  key={st.key}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-label={`Étape ${pad(i)}`}
+                  aria-current={i === active ? "step" : undefined}
+                  className="flex h-11 cursor-pointer items-center px-[3px]"
+                >
+                  <span
+                    className="block h-2 rounded-full transition-[width,background-color] duration-300"
+                    style={{
+                      width: i === active ? 22 : 8,
+                      background: i === active ? "#df8433" : "rgba(169,201,143,.5)",
+                    }}
+                  />
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => go(active + 1)}
+              aria-label="Étape suivante"
+              className="grid size-[52px] cursor-pointer place-items-center rounded-full bg-accent text-ink active:bg-accent-hover"
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </>
+      ) : (
+        <div className="relative mx-auto mt-[clamp(-24px,-1vw,-4px)] grid max-w-[820px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-[clamp(10px,2vw,20px)]">
+          <button
+            type="button"
+            onClick={() => go(active - 1)}
+            aria-label="Étape précédente"
+            className="grid size-14 cursor-pointer place-items-center rounded-full border-2 border-mint text-mint transition-colors hover:bg-mint hover:text-ink"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M19 12H5M11 6l-6 6 6 6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+          <div
+            aria-live="polite"
+            className="flex min-h-[150px] flex-col gap-2 rounded-[22px] border-[1.5px] border-ink bg-sand px-[clamp(20px,2.4vw,30px)] py-[clamp(18px,2vw,26px)] text-ink shadow-[0_6px_0_#0b0f08]"
+          >
+            <span className="eyebrow text-accent-text">
+              Étape {pad(active)} sur {pad(N - 1)}
+            </span>
+            <span className="text-[clamp(24px,2.2vw,30px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
+              {S.label}
+            </span>
+            <span className="text-[17px] leading-normal text-pretty text-ink-soft">{S.text}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => go(active + 1)}
+            aria-label="Étape suivante"
+            className="grid size-14 cursor-pointer place-items-center rounded-full border-2 border-accent bg-accent text-ink transition-colors hover:bg-accent-hover"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => go(active + 1)}
-          aria-label="Étape suivante"
-          className="grid size-14 cursor-pointer place-items-center rounded-full border-2 border-accent bg-accent text-ink transition-colors hover:bg-accent-hover"
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-      </div>
+      )}
     </div>
   );
 }

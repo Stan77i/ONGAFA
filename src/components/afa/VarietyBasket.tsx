@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Tape } from "@/components/brand/Rature";
+import { useAppMode } from "@/components/app/appMode";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Habillage des cartes-variétés (l'ordre suit `cassava.varieties`). */
@@ -25,13 +26,14 @@ const CLIP = "polygon(0 0,100% 0,93% 100%,7% 100%)";
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 const BTN =
-  "min-h-12 cursor-pointer rounded-full border-[1.5px] border-ink px-[18px] text-[14px] font-extrabold transition-colors hover:bg-ink hover:text-sand";
+  "min-h-12 cursor-pointer rounded-full border-[1.5px] border-ink px-[18px] text-[14px] font-extrabold transition-colors hover:bg-ink hover:text-sand active:bg-ink active:text-sand";
 
 /**
  * Variétés de manioc dans un grand panier (Manioc #varietes) : on pioche une carte, elle sort
  * du panier et sa fiche s'affiche ; « Renverser le panier » les étale toutes.
  */
 export function VarietyBasket({ varieties }: { varieties: readonly { name: string; text: string }[] }) {
+  const app = useAppMode();
   const [sel, setSel] = useState<number | null>(null);
   const [spill, setSpill] = useState(false);
   const [hov, setHov] = useState<number | null>(null);
@@ -44,7 +46,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
+    const ro = new ResizeObserver(() => setW(el.offsetWidth));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -59,9 +61,9 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
   const v = sel !== null ? varieties[sel] : null;
 
   return (
-    <div className="relative mt-[clamp(-150px,-9vw,-24px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-end gap-[clamp(20px,3vw,48px)]">
+    <div className="rm-fast relative mt-[clamp(-150px,-9vw,-24px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-end gap-[clamp(20px,3vw,48px)] app:mt-6 app:flex app:flex-col app:items-stretch app:gap-5">
       {/* Panier */}
-      <div ref={ref} className="relative self-end" style={{ height: Math.round(640 * s) }}>
+      <div ref={ref} className="relative self-end app:self-stretch" style={{ height: Math.round(640 * s) }}>
         <div
           className="absolute top-0 left-1/2 h-[640px] w-[560px] origin-[50%_0] transition-transform duration-[180ms] ease-[cubic-bezier(.3,1.8,.5,1)]"
           style={{ transform: `translateX(-50%) scale(${s.toFixed(3)}) rotate(${jig}deg)` }}
@@ -121,8 +123,13 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
                   color: L.fg,
                 }}
               >
-                <span className="hand pl-1.5 text-[30px] leading-[.8]">{pad(i)}</span>
-                <span className="pl-1.5 text-[19px] leading-[1.02] font-extrabold tracking-[-0.02em]">
+                <span className="hand pl-1.5 leading-[.8]" style={{ fontSize: app ? 34 : 30 }}>
+                  {pad(i)}
+                </span>
+                <span
+                  className="pl-1.5 leading-[1.02] font-extrabold tracking-[-0.02em]"
+                  style={{ fontSize: app ? 22 : 19 }}
+                >
                   {varieties[i].name}
                 </span>
                 <span
@@ -151,15 +158,18 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
             className="pointer-events-none absolute inset-x-5 bottom-[262px] z-[21] h-9 rounded-[18px] shadow-[0_8px_12px_rgba(11,15,8,.28),inset_0_2px_0_rgba(255,255,255,.35)]"
             style={{ background: C.rim }}
           />
-          <span className="pointer-events-none absolute bottom-[72px] left-11 z-[22] rounded-full border-[1.5px] border-ink bg-mint px-[18px] py-[9px] text-[14px] font-extrabold tracking-[0.1em] text-ink uppercase">
+          <span
+            className="pointer-events-none absolute bottom-[72px] left-11 z-[22] rounded-full border-[1.5px] border-ink bg-mint font-extrabold tracking-[0.1em] text-ink uppercase"
+            style={app ? { fontSize: 20, padding: "10px 20px" } : { fontSize: 14, padding: "9px 18px" }}
+          >
             {n} variétés · 1 panier
           </span>
         </div>
       </div>
 
       {/* Illustration + fiche */}
-      <div className="flex flex-col gap-[18px]">
-        <div className="relative z-[1] mx-auto mt-[clamp(-120px,-8vw,-40px)] -mb-[34px] w-[min(100%,560px)]">
+      <div className="flex flex-col gap-[18px] app:flex-col-reverse app:gap-0">
+        <div className="relative z-[1] mx-auto mt-[clamp(-120px,-8vw,-40px)] -mb-[34px] w-[min(100%,560px)] app:mt-[26px] app:-mr-4 app:-mb-9 app:ml-[18%] app:w-auto">
           {/* eslint-disable-next-line @next/next/no-img-element -- export statique, srcset fait main */}
           <img
             src={`${BASE}/photos/femme-manioc-tete.webp`}
@@ -173,16 +183,16 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
           />
           <span
             aria-hidden="true"
-            className="hand absolute top-[62%] left-[-6%] -rotate-6 text-[clamp(26px,2.4vw,36px)] whitespace-nowrap text-pen"
+            className="hand absolute top-[62%] left-[-6%] -rotate-6 text-[clamp(26px,2.4vw,36px)] whitespace-nowrap text-pen app:top-[30%] app:left-[-18%] app:text-[28px]"
           >
             la récolte du jour ↘
           </span>
         </div>
         <div
           aria-live="polite"
-          className="relative z-[2] flex min-h-[250px] flex-col gap-3 rounded-[22px] border-[1.5px] border-ink bg-white p-[clamp(22px,2.6vw,34px)] shadow-[0_6px_0_#1d2417]"
+          className="relative z-[2] flex min-h-[250px] flex-col gap-3 rounded-[22px] border-[1.5px] border-ink bg-white p-[clamp(22px,2.6vw,34px)] shadow-[0_6px_0_#1d2417] app:min-h-[230px] app:rounded-[20px] app:px-[18px] app:pt-[22px] app:pb-[18px] app:shadow-[0_5px_0_#1d2417]"
         >
-          <Tape />
+          <Tape className="app:h-6 app:w-[84px]" />
           {v && sel !== null ? (
             <>
               <div className="flex items-center gap-3">
@@ -195,11 +205,11 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
                   Variété {pad(sel)} sur {pad(n - 1)}
                 </span>
               </div>
-              <h3 className="text-[clamp(32px,3.4vw,48px)] leading-[.95] font-black tracking-[-0.04em]">
+              <h3 className="text-[clamp(32px,3.4vw,48px)] leading-[.95] font-black tracking-[-0.04em] app:text-[30px]">
                 {v.name}
               </h3>
-              <p className="text-[18px] leading-normal text-pretty text-ink-soft">{v.text}</p>
-              <div className="mt-auto flex flex-wrap gap-2">
+              <p className="text-[18px] leading-normal text-pretty text-ink-soft app:text-[16px]">{v.text}</p>
+              <div className="mt-auto flex flex-wrap gap-2 app:grid app:grid-cols-2">
                 <button type="button" onClick={() => pick(mod(sel - 1, n))} className={BTN}>
                   ← Précédente
                 </button>
@@ -209,7 +219,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
                 <button
                   type="button"
                   onClick={() => setSel(null)}
-                  className="min-h-12 cursor-pointer rounded-full bg-afa px-[18px] text-[14px] font-extrabold text-white transition-colors hover:bg-forest"
+                  className="min-h-12 cursor-pointer rounded-full bg-afa px-[18px] text-[14px] font-extrabold text-white transition-colors hover:bg-forest active:bg-forest app:col-span-2"
                 >
                   Remettre dans le panier
                 </button>
@@ -218,8 +228,10 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
           ) : (
             <>
               <span className="eyebrow text-accent-text">Le panier AFA</span>
-              <p className="hand text-[clamp(38px,3.6vw,52px)] leading-[.95] text-pen">
-                Piochez une variété, elle sort du panier.
+              <p className="hand text-[clamp(38px,3.6vw,52px)] leading-[.95] text-pen app:text-[38px]">
+                {app
+                  ? "Touchez une variété, elle sort du panier."
+                  : "Piochez une variété, elle sort du panier."}
               </p>
               <p className="text-[17px] leading-normal text-ink-soft">
                 Variétés locales traditionnelles et variétés améliorées par la recherche agronomique : chaque
@@ -233,7 +245,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
               setSpill((x) => !x);
               setSel(null);
             }}
-            className="mt-2 min-h-14 cursor-pointer self-start rounded-full border-[1.5px] border-ink bg-accent px-[26px] text-[16px] font-extrabold text-ink shadow-[0_4px_0_#1d2417] transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-[3px] active:shadow-[0_1px_0_#1d2417]"
+            className="mt-2 min-h-14 cursor-pointer self-start rounded-full app:min-h-[54px] app:self-stretch border-[1.5px] border-ink bg-accent px-[26px] text-[16px] font-extrabold text-ink shadow-[0_4px_0_#1d2417] transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-[3px] active:shadow-[0_1px_0_#1d2417]"
           >
             {spill ? "Tout ranger dans le panier" : "Renverser le panier"}
           </button>

@@ -98,15 +98,19 @@ export default function ActionsPage() {
         </ol>
       </Panel>
 
-      <Panel tone="sand" labelledBy="t-prepare">
+      <Panel frameClassName="app-flat" tone="sand" labelledBy="t-prepare">
         <SectionHead
           id="t-prepare"
           eyebrow="Prochaines étapes"
           title="Ce qu'AFA prépare."
           intro="Les chantiers annoncés par l'ONG pour accompagner son déploiement national."
           action={
-            <p aria-hidden="true" className="hand -rotate-3 text-[clamp(28px,2.6vw,38px)] text-pen">
-              ouvrez un onglet ↓
+            <p
+              aria-hidden="true"
+              className="hand -rotate-3 text-[clamp(28px,2.6vw,38px)] text-pen app:ml-auto app:text-[28px]"
+            >
+              <span className="app:hidden">ouvrez un onglet ↓</span>
+              <span className="hidden app:inline">touchez un onglet ↓</span>
             </p>
           }
         />

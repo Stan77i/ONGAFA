@@ -233,7 +233,7 @@ export default async function HomePage() {
       </Panel>
 
       {/* 04 — Chaîne de valeur */}
-      <Panel tone="forest" labelledBy="t-chaine" className="overflow-hidden">
+      <Panel frameClassName="app-flat" tone="forest" labelledBy="t-chaine" className="overflow-hidden">
         <SectionHead
           id="t-chaine"
           tone="forest"
@@ -247,20 +247,23 @@ export default async function HomePage() {
           intro="AFA veut agir sur toute la chaîne de valeur du manioc, pour que la valeur créée profite d'abord aux productrices et aux producteurs."
         />
         <ValueWheel />
-        <ul className="mt-[clamp(36px,4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
+        <p className="eyebrow mt-9 mb-3 hidden text-mint app:block">Les dérivés · faites glisser →</p>
+        <ul className="app-rail mt-[clamp(36px,4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4 app:mt-0">
           {cassava.derivatives.map((g) => (
             <li key={g.group}>
               <Link
                 href="/manioc#derives"
-                className="afa-card sticker group flex h-full flex-col gap-2 bg-sand px-6 py-[22px] text-ink"
+                className="afa-card sticker group flex h-full flex-col gap-2 bg-sand px-6 py-[22px] text-ink app:rounded-[20px] app:p-[18px]"
               >
                 <span className="eyebrow text-accent-text">
                   {g.items.length} {g.group === "Toute la plante" ? "usages" : "dérivés"}
                 </span>
-                <span className="text-[26px] font-extrabold tracking-[-0.02em] group-hover:underline">
+                <span className="text-[26px] font-extrabold tracking-[-0.02em] group-hover:underline app:text-[23px]">
                   {g.group}
                 </span>
-                <span className="text-[15px] text-ink-soft">{derivativePreview[g.group]}</span>
+                <span className="text-[15px] text-ink-soft app:text-[14px]">
+                  {derivativePreview[g.group]}
+                </span>
               </Link>
             </li>
           ))}

@@ -127,7 +127,13 @@ export default function CassavaPage() {
         </div>
       </HeroPanel>
 
-      <Panel id="chaine" tone="forest" labelledBy="t-chaine" className="overflow-x-clip">
+      <Panel
+        frameClassName="app-flat"
+        id="chaine"
+        tone="forest"
+        labelledBy="t-chaine"
+        className="overflow-x-clip"
+      >
         <SectionHead
           id="t-chaine"
           tone="forest"
@@ -212,7 +218,13 @@ export default function CassavaPage() {
         </div>
       </Panel>
 
-      <Panel id="varietes" tone="cream" labelledBy="t-varietes" className="overflow-x-clip">
+      <Panel
+        frameClassName="app-flat"
+        id="varietes"
+        tone="cream"
+        labelledBy="t-varietes"
+        className="overflow-x-clip"
+      >
         <SectionHead
           id="t-varietes"
           eyebrow="03 — Variétés"
@@ -227,21 +239,27 @@ export default function CassavaPage() {
         <VarietyBasket varieties={cassava.varieties} />
       </Panel>
 
-      <Panel id="usages" tone="orange" labelledBy="t-usages">
+      <Panel frameClassName="app-flat" id="usages" tone="orange" labelledBy="t-usages">
         <div className="mb-[clamp(28px,3.5vw,48px)] flex max-w-[820px] flex-col gap-3.5">
           <p className="eyebrow">04 — Dans l&apos;assiette</p>
-          <h2 id="t-usages" className="ink-title text-[clamp(56px,7vw,120px)] leading-[0.95]">
+          <h2 id="t-usages" className="ink-title text-[clamp(56px,7vw,120px)] leading-[0.95] app:text-[56px]">
             Bon appétit.
           </h2>
-          <p className="text-[clamp(22px,2vw,30px)] font-extrabold tracking-[-0.015em]">
+          <p className="text-[clamp(22px,2vw,30px)] font-extrabold tracking-[-0.015em] app:text-[20px]">
             Les grands plats à base de manioc.
           </p>
         </div>
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-4">
-          {cassava.dishes.map((d) => (
-            <li key={d.name} className="afa-card sticker flex flex-col gap-2.5 bg-sand p-6">
-              <span className="text-[28px] font-extrabold tracking-[-0.02em]">{d.name}</span>
-              <span className="text-[16px] leading-normal text-ink-soft">{d.text}</span>
+        <ul className="app-rail grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-4">
+          {cassava.dishes.map((d, i) => (
+            <li
+              key={d.name}
+              className="afa-card sticker flex flex-col gap-2.5 bg-sand p-6 app:rounded-[20px] app:p-5"
+            >
+              <span aria-hidden="true" className="hand hidden text-[26px] text-accent-text app:block">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-[28px] font-extrabold tracking-[-0.02em] app:text-[24px]">{d.name}</span>
+              <span className="text-[16px] leading-normal text-ink-soft app:text-[15px]">{d.text}</span>
             </li>
           ))}
         </ul>
