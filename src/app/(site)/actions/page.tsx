@@ -7,6 +7,7 @@ import { Crumbs, CtaBand, Panel, SectionHead } from "@/components/afa/ui";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
 import { domains, perspectives } from "@/content/afa";
+import { FolderStack } from "@/components/afa/FolderStack";
 
 export const metadata: Metadata = {
   title: "Nos actions",
@@ -97,27 +98,19 @@ export default function ActionsPage() {
         </ol>
       </Panel>
 
-      <Panel tone="forest" labelledBy="t-prepare">
+      <Panel tone="sand" labelledBy="t-prepare">
         <SectionHead
           id="t-prepare"
-          tone="forest"
           eyebrow="Prochaines étapes"
           title="Ce qu'AFA prépare."
           intro="Les chantiers annoncés par l'ONG pour accompagner son déploiement national."
+          action={
+            <p aria-hidden="true" className="hand -rotate-3 text-[clamp(28px,2.6vw,38px)] text-pen">
+              ouvrez un onglet ↓
+            </p>
+          }
         />
-        <ol className="grid gap-4 lg:grid-cols-2">
-          {perspectives.map((t, i) => (
-            <li
-              key={t}
-              className="afa-card sticker grid grid-cols-[auto_1fr] items-start gap-5 bg-sand px-[26px] py-6 text-ink"
-            >
-              <span aria-hidden="true" className="font-ink text-[44px] leading-none text-accent-deep">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-[17px] leading-normal sm:text-[18px]">{t}</span>
-            </li>
-          ))}
-        </ol>
+        <FolderStack items={perspectives} />
       </Panel>
 
       <CtaBand

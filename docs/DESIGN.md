@@ -84,6 +84,19 @@ Refonte v2 : `afa/` (`Panel`, `SectionHead`, `PillLink`, `AnchorPills`, `CtaBand
 sans fond coloré, deux mises en page alternées selon `index`). Photos de l'ONG dans `public/photos/` (WebP, variante
 560 px pour le mobile) ; photos détourées `manioc-detoure.webp` et `mais-detoure.webp`, collées aux cartes « affiche ».
 
+Sections interactives (refonte du 2026-11-29) :
+
+- `brand/ValueWheel` (Accueil, chaîne de valeur) : roue qu'on fait tourner (glisser, flèches du clavier, boutons) ;
+  l'étape active passe sous une pièce orange fixe, rebond court à chaque changement, défilement automatique toutes
+  les 4,2 s jusqu'au premier geste (coupé si « réduire les animations »).
+- `afa/FolderStack` (Nos actions, « Ce qu'AFA prépare ») : classeur à onglets, un dossier par `perspectives` ;
+  les dossiers suivants glissent vers le bas (`top` .75 s).
+- `brand/ValueFan` + `afa/ResultStamps` (Manioc #chaine) : éventail de 7 cartes (glisser ou pastilles) et résultats
+  déclarés en « tampons ».
+- `afa/VarietyBasket` (Manioc #varietes) : panier tressé de 7 cartes-variétés ; une carte piochée sort du panier,
+  « Renverser le panier » les étale. Illustration `femme-manioc-tete.webp` fournie par l'ONG.
+  Textes des étapes : `VALUE_CHAIN_STEPS.text` (rédigés depuis `afa.ts`, à faire valider par l'ONG).
+
 ## Règles d'usage
 
 - **Logique du hero partout** : `brand/Rature` (double rature à la main) sous chaque titre de section

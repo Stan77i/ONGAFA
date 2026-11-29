@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { AfaIcon, type AfaIconName } from "@/components/afa/icons";
 import { PhotoStory, type StorySpot } from "@/components/afa/PhotoStory";
-import { AnchorPills, Crumbs, CtaBand, Declared, Notebook, Panel, SectionHead } from "@/components/afa/ui";
+import { AnchorPills, Crumbs, CtaBand, Notebook, Panel, SectionHead } from "@/components/afa/ui";
 import { UsesRing } from "@/components/afa/dataviz";
-import { ValueChain } from "@/components/brand/ValueChain";
+import { ValueFan } from "@/components/brand/ValueFan";
+import { ResultStamps } from "@/components/afa/ResultStamps";
+import { VarietyBasket } from "@/components/afa/VarietyBasket";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
-import { cassava, results } from "@/content/afa";
+import { cassava } from "@/content/afa";
 
 export const metadata: Metadata = {
   title: "Le manioc en Côte d'Ivoire",
@@ -125,7 +127,7 @@ export default function CassavaPage() {
         </div>
       </HeroPanel>
 
-      <Panel id="chaine" tone="forest" labelledBy="t-chaine">
+      <Panel id="chaine" tone="forest" labelledBy="t-chaine" className="overflow-x-clip">
         <SectionHead
           id="t-chaine"
           tone="forest"
@@ -133,25 +135,8 @@ export default function CassavaPage() {
           title="Du champ à l'autonomie des producteurs."
           intro="AFA veut agir à chaque étape, pour que la valeur créée par le manioc profite d'abord à celles et ceux qui le cultivent."
         />
-        <ValueChain variant="dark" />
-        <div className="mt-[clamp(36px,4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4 border-t-[1.5px] border-sand/20 pt-[clamp(28px,3vw,40px)]">
-          {results.items.map((r, i) => (
-            <div key={r.label} className="flex flex-col gap-1.5">
-              <p
-                className={
-                  i === 0
-                    ? "font-ink text-[clamp(40px,3.8vw,60px)] leading-[1.05] text-accent"
-                    : "font-ink text-[clamp(32px,3vw,48px)] leading-[1.05] text-accent"
-                }
-                {...(i === 0 ? { "data-count": "4000", "data-unit": "ha" } : {})}
-              >
-                {r.value}
-              </p>
-              <p className="text-[17px]">{r.label}</p>
-            </div>
-          ))}
-        </div>
-        <Declared className="mt-[18px] text-mint" />
+        <ValueFan />
+        <ResultStamps />
       </Panel>
 
       <Panel id="categories" tone="sand" labelledBy="t-categories">
@@ -227,31 +212,19 @@ export default function CassavaPage() {
         </div>
       </Panel>
 
-      <Panel id="varietes" tone="cream" labelledBy="t-varietes">
+      <Panel id="varietes" tone="cream" labelledBy="t-varietes" className="overflow-x-clip">
         <SectionHead
           id="t-varietes"
           eyebrow="03 — Variétés"
           maxWidth="760px"
           title="Les variétés cultivées en Côte d'Ivoire."
-          action={
+          intro={
             <p className="max-w-[36ch] text-[14px] text-ink-soft">
               Rendements volontairement absents tant qu&apos;ils ne sont pas sourcés (CNRA).
             </p>
           }
         />
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
-          {cassava.varieties.map((v, i) => (
-            <li key={v.name} className="afa-card sticker flex flex-col gap-2.5 bg-white px-6 py-[22px]">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-[24px] leading-tight font-extrabold tracking-[-0.02em]">{v.name}</span>
-                <span className="font-ink text-[22px] text-accent-text" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <span className="text-[16px] leading-normal text-ink-soft">{v.text}</span>
-            </li>
-          ))}
-        </ul>
+        <VarietyBasket varieties={cassava.varieties} />
       </Panel>
 
       <Panel id="usages" tone="orange" labelledBy="t-usages">
