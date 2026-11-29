@@ -52,13 +52,6 @@ function switchTheme(to: Theme, from?: HTMLElement | null) {
   veil.dataset.to = to;
   veil.setAttribute("aria-hidden", "true");
   veil.style.clipPath = `circle(0px at ${at})`;
-  if (night) {
-    for (let i = 0; i < 40; i++) {
-      const s = document.createElement("i");
-      s.style.cssText = `left:${(i * 37) % 100}%;top:${(i * 53) % 78}%;width:${i % 4 ? 2 : 3}px;height:${i % 4 ? 2 : 3}px;animation-duration:${1.5 + (i % 5) * 0.4}s;animation-delay:${-(i % 7) * 0.4}s`;
-      veil.appendChild(s);
-    }
-  }
   const box = document.createElement("div");
   box.className = "theme-veil-sky";
   const orb = document.createElement("span");

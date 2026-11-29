@@ -1339,11 +1339,8 @@ html[data-theme="dark"] .afa-search {
   }
 }
 
-/* ───────── Nuit au village (ONG-OBJET-ET-NUIT.md §B) ─────────
-   Les papiers restent clairs, comme éclairés par une lampe tempête ; le reste plonge dans la nuit. */
-:root {
-  --lamp: radial-gradient(120% 70% at 30% 0%, rgba(233, 180, 76, 0.3), transparent 62%);
-}
+/* ───────── Nuit ─────────
+   Les papiers restent clairs ; le reste passe dans des tons sombres. Aucun halo ni lueur. */
 html[data-theme="dark"] [data-tone="forest"] {
   background-color: #141d0e;
 }
@@ -1360,44 +1357,10 @@ html[data-theme="dark"] .app-tabbar a:not([aria-current="page"]) {
 html[data-theme="dark"] .app-tabbar a[aria-current="page"] {
   background-color: #e9b44c;
   color: #1d2417;
-  box-shadow: 0 0 22px rgba(233, 180, 76, 0.55);
 }
-/* Lampe sur les papiers, lueur sur les grands chiffres et les boutons orange. */
-html[data-theme="dark"] [data-tone] .sticker:not(.on-dark, .bg-forest, .bg-afa, .bg-ink, .bg-accent) {
-  filter: drop-shadow(0 0 23px rgba(233, 180, 76, 0.22));
-}
-html[data-theme="dark"] :is(.num-glow, .font-ink.text-accent) {
-  text-shadow: 0 0 22px rgba(223, 132, 51, 0.65);
-}
-html[data-theme="dark"] .cta-glow {
-  box-shadow:
-    0 4px 0 #0b0f08,
-    0 0 34px rgba(223, 132, 51, 0.55);
-}
-/* Chemises (FolderStack) : la chemise ouverte reçoit la lampe. */
-.folder::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--lamp);
-  opacity: 0;
-  transition: opacity 0.6s;
-  pointer-events: none;
-}
-html[data-theme="dark"] .folder[data-open]::after {
-  opacity: 1;
-}
-/* Classeur : papier sous la lampe, intercalaires inactifs dans l'ombre. */
+/* Classeur : intercalaires inactifs dans l'ombre. */
 html[data-theme="dark"] .binder-sheet {
-  background-image: var(--lamp), var(--binder-lines);
-  background-position:
-    0 0,
-    0 0,
-    0 var(--lo);
-  box-shadow:
-    5px 5px 0 #0b0f08,
-    0 0 60px rgba(233, 180, 76, 0.24);
+  box-shadow: 5px 5px 0 #0b0f08;
 }
 html[data-theme="dark"] .binder-hole {
   background: #1c2217;
@@ -1433,7 +1396,6 @@ html[data-theme="dark"] .theme-switch {
   border-color: #e9b44c;
   color: #e9b44c;
   background-color: rgba(233, 180, 76, 0.14);
-  box-shadow: 0 0 18px rgba(233, 180, 76, 0.45);
 }
 html[data-theme="dark"] .theme-toggle {
   border-color: #e9b44c;
@@ -1441,7 +1403,6 @@ html[data-theme="dark"] .theme-toggle {
 html[data-theme="dark"] .theme-toggle [data-mode="dark"][aria-pressed="true"] {
   background-color: #e9b44c;
   color: #1d2417;
-  box-shadow: 0 0 16px rgba(233, 180, 76, 0.55);
 }
 /* Transitions de couleur, jamais au premier rendu. */
 html.theme-ready :is(body, [data-tone], .app-top, .app-tabbar, .app-tabbar a, .binder-hole) {
@@ -1472,12 +1433,6 @@ html.theme-ready :is(body, [data-tone], .app-top, .app-tabbar, .app-tabbar a, .b
   opacity: 0;
   transition: opacity 0.5s ease;
 }
-.theme-veil > i {
-  position: absolute;
-  border-radius: 50%;
-  background: #efe8d8;
-  animation: afaTw 2s ease-in-out infinite;
-}
 .theme-veil-sky {
   display: flex;
   flex-direction: column;
@@ -1492,89 +1447,12 @@ html.theme-ready :is(body, [data-tone], .app-top, .app-tabbar, .app-tabbar a, .b
 .theme-veil-orb {
   border-radius: 50%;
   background: #df8433;
-  box-shadow:
-    0 0 0 14px rgba(223, 132, 51, 0.25),
-    0 0 80px rgba(223, 132, 51, 0.6);
 }
 .theme-veil[data-to="dark"] .theme-veil-orb {
   background: transparent;
-  box-shadow:
-    inset -26px 10px 0 0 #efe8d8,
-    0 0 80px rgba(239, 232, 216, 0.25);
+  box-shadow: inset -26px 10px 0 0 #efe8d8;
 }
 .theme-veil-word {
   font-family: var(--font-hand);
   line-height: 1;
-}
-/* Étoiles de l'en-tête de l'app et lucioles des panneaux forêt (nuit seulement). */
-.night-stars,
-.fireflies {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.8s;
-}
-.fireflies {
-  border-radius: inherit;
-  transition-duration: 1s;
-}
-.night-stars > span,
-.fireflies > span {
-  position: absolute;
-  border-radius: 50%;
-  animation-iteration-count: infinite;
-  animation-timing-function: ease-in-out;
-  animation-play-state: paused;
-}
-.night-stars > span {
-  background: #efe8d8;
-  animation-name: afaTw;
-}
-.fireflies > span {
-  width: 5px;
-  height: 5px;
-  background: #f4d27a;
-  box-shadow: 0 0 10px 3px rgba(233, 180, 76, 0.6);
-  animation-name: afaFly;
-}
-html[data-theme="dark"] :is(.night-stars, .fireflies) {
-  opacity: 1;
-}
-html[data-theme="dark"] .night-stars > span,
-html[data-theme="dark"] .fireflies[data-run] > span {
-  animation-play-state: running;
-}
-@keyframes afaTw {
-  0%,
-  100% {
-    opacity: 0.15;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes afaFly {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  20%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--dx), var(--dy));
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .night-stars > span,
-  .fireflies > span {
-    animation: none;
-  }
-  .fireflies {
-    display: none;
-  }
 }

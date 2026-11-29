@@ -59,8 +59,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
         return (
           <div
             key={t}
-            data-open={isOpen || undefined}
-            className="folder absolute inset-x-0 rounded-[22px] transition-[top] duration-[750ms] ease-[cubic-bezier(.2,.85,.2,1)]"
+            className="absolute inset-x-0 rounded-[22px] transition-[top] duration-[750ms] ease-[cubic-bezier(.2,.85,.2,1)]"
             style={{
               top,
               height: OPEN + STEPX * 2 + 40,
@@ -108,7 +107,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                 <div className="flex items-end gap-3">
                   <span
                     aria-hidden="true"
-                    className="num-glow font-ink text-[84px] leading-[.85]"
+                    className="font-ink text-[84px] leading-[.85]"
                     style={{ color: f.num }}
                   >
                     {pad(i)}
@@ -135,7 +134,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
               >
                 <span
                   aria-hidden="true"
-                  className="num-glow font-ink text-[clamp(110px,15vw,230px)] leading-[.85] [text-shadow:0_3px_0_rgba(11,15,8,.18)]"
+                  className="font-ink text-[clamp(110px,15vw,230px)] leading-[.85] [text-shadow:0_3px_0_rgba(11,15,8,.18)]"
                   style={{ color: f.num }}
                 >
                   {pad(i)}

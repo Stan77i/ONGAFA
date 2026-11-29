@@ -143,7 +143,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
   const page = (k: number, cls: string) => (
     <div className={`relative flex flex-col ${cls}`} style={{ padding: G.pad }}>
       <div className="flex flex-wrap items-end gap-x-3" style={{ minHeight: G.hdr }}>
-        <span className="num-glow font-ink leading-[.9] text-[#c26418]" style={{ fontSize: G.nfs }}>
+        <span className="font-ink leading-[.9] text-[#c26418]" style={{ fontSize: G.nfs }}>
           {pad(k)}
         </span>
         <span className="hand pb-1 whitespace-nowrap text-[#1f3f9e]" style={{ fontSize: G.afs }}>
@@ -185,7 +185,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
             type="button"
             onClick={() => pick(cur + 1)}
             aria-label="Article suivant"
-            className="cta-glow grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-[#1d2417] bg-accent text-[#1d2417] transition-transform hover:-translate-y-0.5 hover:bg-accent-hover"
+            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-[#1d2417] bg-accent text-[#1d2417] transition-transform hover:-translate-y-0.5 hover:bg-accent-hover"
           >
             {arrow("M5 12h14M13 6l6 6-6 6")}
           </button>
