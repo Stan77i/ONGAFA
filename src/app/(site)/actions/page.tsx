@@ -8,6 +8,7 @@ import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
 import { domains, perspectives } from "@/content/afa";
 import { FolderStack } from "@/components/afa/FolderStack";
+import { PilePliante } from "@/components/afa/PilePliante";
 
 export const metadata: Metadata = {
   title: "Nos actions",
@@ -60,42 +61,27 @@ export default function ActionsPage() {
       </HeroPanel>
 
       <Panel tone="sand" label="Domaines d'intervention" className="py-[clamp(20px,3vw,48px)]">
-        <ol className="flex flex-col">
-          {domains.map((d, i) => (
-            <li
-              key={d.slug}
-              id={d.slug}
-              className="grid scroll-mt-24 grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-[clamp(16px,3vw,48px)] border-b-[1.5px] border-rule py-[clamp(24px,3vw,40px)]"
-            >
-              <div className="flex items-center gap-[clamp(14px,2vw,28px)]">
-                <span
-                  aria-hidden="true"
-                  className="min-w-[1.3em] font-ink sm:min-w-[1.6em] text-[clamp(36px,4vw,64px)] leading-none text-accent-deep"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <DomainMedallion slug={d.slug} bg={i === 0 ? "#efe6d2" : "#fff"} />
-                <h2 className="min-w-0 text-[clamp(22px,2.6vw,40px)] leading-[1.05] font-extrabold tracking-[-0.025em] hyphens-auto [overflow-wrap:break-word]">
-                  {d.title}
-                </h2>
-              </div>
-              <div className="flex flex-col items-start gap-3">
-                <p className="max-w-[56ch] text-[17px] leading-[1.55] text-ink-soft sm:text-[18px]">
-                  {d.text}
-                </p>
+        <PilePliante
+          plis={domains.map((d) => ({
+            id: d.slug,
+            ancre: d.slug,
+            titre: d.title,
+            visuel: <DomainMedallion slug={d.slug} className="size-12 lg:size-[72px]" />,
+            contenu: (
+              <div className="flex flex-col items-start gap-4">
+                <p className="max-w-[60ch] text-[16px] leading-normal lg:text-[19px]">{d.text}</p>
                 {"href" in d && (
                   <Link
                     href={d.href}
-                    data-magnetic=""
-                    className="inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-afa px-[22px] text-[15px] font-semibold whitespace-nowrap text-white hover:bg-forest"
+                    className="inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-sand px-[22px] text-[15px] font-semibold whitespace-nowrap text-ink hover:bg-white"
                   >
                     Explorer l&apos;espace manioc <Arrow />
                   </Link>
                 )}
               </div>
-            </li>
-          ))}
-        </ol>
+            ),
+          }))}
+        />
       </Panel>
 
       <Panel frameClassName="app-flat" tone="sand" labelledBy="t-prepare">

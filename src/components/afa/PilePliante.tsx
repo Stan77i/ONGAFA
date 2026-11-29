@@ -1,10 +1,12 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type Pli = {
   id: string;
+  /** Ancre de la carte (#ancre) : un lien vers elle l'ouvre. */
+  ancre?: string;
   titre: string;
   /** Ligne courte sous le titre (facultative), visible même replié. */
   sous?: string;
@@ -44,6 +46,21 @@ export function PilePliante({
     ouvertParDefaut === null ? null : (plis[ouvertParDefaut]?.id ?? null),
   );
 
+  // Lien vers l'ancre d'une carte (#mais…) : la carte s'ouvre.
+  const ancres = plis.map((p) => `${p.ancre ?? ""}=${p.id}`).join("|");
+  useEffect(() => {
+    // Aucune carte n'a d'ancre : rien à suivre.
+    if (!/(^|\|)[^|=]+=/.test(ancres)) return;
+    const suivre = () => {
+      const h = decodeURIComponent(window.location.hash.slice(1));
+      const cible = h ? ancres.split("|").find((x) => x.startsWith(`${h}=`)) : undefined;
+      if (cible) setOuvert(cible.slice(h.length + 1));
+    };
+    suivre();
+    window.addEventListener("hashchange", suivre);
+    return () => window.removeEventListener("hashchange", suivre);
+  }, [ancres]);
+
   return (
     <ol className={cn("rm-fast flex flex-col", className)}>
       {plis.map((p, i) => {
@@ -53,7 +70,9 @@ export function PilePliante({
         return (
           <li
             key={p.id}
+            id={p.ancre}
             className={cn(
+              "scroll-mt-24",
               "relative rounded-[26px] shadow-[0_-10px_26px_-16px_rgba(11,15,8,.45)] lg:rounded-[34px]",
               i > 0 && "-mt-[24px] pt-[24px] lg:-mt-[30px] lg:pt-[30px]",
             )}
