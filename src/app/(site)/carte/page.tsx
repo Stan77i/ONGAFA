@@ -16,37 +16,39 @@ export const metadata: Metadata = {
 };
 
 /**
- * Carte nationale : la carte (TerritoryMap) occupe tout le premier écran, titre et filtres au-dessus ;
- * texte et chiffres dessous, puis la chronologie en pile pliante. Fond de carte CARTO / OpenStreetMap,
+ * Carte nationale : la carte (TerritoryMap) en plein écran, titre, filtres, texte et chiffres dans un
+ * panneau pliant posé dessus ; puis la chronologie en pile pliante. Fond de carte CARTO / OpenStreetMap,
  * crédité dans le bouton ⓘ de la carte.
  */
 export default function MapPage() {
   return (
     <>
-      <div className="panel-frame" id="carte">
-        <div data-tone="sand" className="relative overflow-hidden rounded-[22px] sm:rounded-[28px]">
-          <div className="territory-head absolute inset-x-0 top-0 z-[10] p-[clamp(12px,2vw,26px)] app:hidden">
-            <SiteHeader current="/carte" />
-          </div>
-          <TerritoryMap variant="page">
-            <div id="contenu" tabIndex={-1} className="flex flex-col items-center gap-3 outline-none">
-              <div className="app:hidden">
-                <Crumbs items={[{ href: "/", label: "Accueil" }, { label: "Carte nationale" }]} />
-              </div>
-              <h1 className="ink-title text-[clamp(36px,3.6vw,56px)] leading-[0.92] [filter:url(#afa-goo-sm)] app:text-[30px]">
-                Le territoire AFA
-              </h1>
-            </div>
-          </TerritoryMap>
-          <div className="territory border-t-[1.5px] border-ink/15">
-            {/* Le texte d'introduction vit sous la carte : la carte reste lisible. */}
-            <p className="max-w-[60ch] px-[clamp(20px,4vw,64px)] pt-[clamp(22px,2.6vw,36px)] text-[17px] leading-[1.55] font-medium">
-              Implantée dans la région du N&apos;Zi depuis 2016, AFA prépare son déploiement dans la Nawa,
-              puis sur l&apos;ensemble du pays.
-            </p>
-            <TerritoryStats />
-          </div>
+      {/* Carte plein écran ; titre, filtres et détails dans le panneau pliant. */}
+      <div id="carte" data-tone="sand" className="relative overflow-hidden">
+        <div className="territory-head absolute inset-x-0 top-0 z-[10] p-[clamp(12px,2vw,26px)] app:hidden">
+          <SiteHeader current="/carte" />
         </div>
+        <TerritoryMap
+          variant="page"
+          details={
+            <>
+              <p className="text-[15px] leading-normal font-medium">
+                Implantée dans la région du N&apos;Zi depuis 2016, AFA déploie son action dans la Nawa, puis
+                sur l&apos;ensemble du pays.
+              </p>
+              <TerritoryStats compact />
+            </>
+          }
+        >
+          <div id="contenu" tabIndex={-1} className="flex flex-col items-start gap-1.5 outline-none">
+            <div className="app:hidden">
+              <Crumbs items={[{ href: "/", label: "Accueil" }, { label: "Carte nationale" }]} />
+            </div>
+            <h1 className="ink-title text-[32px] leading-[0.92] [filter:url(#afa-goo-sm)] app:text-[28px]">
+              Le territoire AFA
+            </h1>
+          </div>
+        </TerritoryMap>
       </div>
 
       <div>

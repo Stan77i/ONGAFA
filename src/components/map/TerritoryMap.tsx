@@ -12,9 +12,9 @@ import { cn } from "@/lib/cn";
 
 /**
  * Carte du territoire AFA, plein cadre : vrai fond de carte (CARTO, données OpenStreetMap), clair le jour,
- * sombre la nuit. Seuls les lieux réels sont épinglés : la région du N'Zi (implantée, épingle au chef-lieu)
- * et la Nawa (prochaine étape, épingle à Soubré). Une fiche s'ouvre sur l'épingle choisie ; la barre du
- * haut filtre par région et par statut, puis recentre la carte.
+ * sombre la nuit. Seuls les lieux réels sont épinglés (épingles de localisation) : la région du N'Zi
+ * (implantée, au chef-lieu) et la Nawa (en cours, à Soubré). Une fiche s'ouvre sur l'épingle choisie, sous le
+ * slogan d'AFA. Page /carte : carte plein écran, titre, filtres et détails dans un panneau pliant.
  * Chargée à l'approche (MapLibre est lourd) ; état de chargement et d'erreur visibles.
  */
 
@@ -64,12 +64,14 @@ const places: Place[] = [
     name: "Région de la Nawa",
     where: "Chef-lieu : Soubré",
     text: "Première étape du déploiement national annoncé par AFA.",
-    facts: ["Prochaine étape"],
+    facts: ["Déploiement en cours"],
     cta: { label: "Voir les étapes", href: "/carte#chronologie" },
   },
 ];
 
-const statusText: Record<Status, string> = { active: "Implantée", upcoming: "Prochaine étape" };
+const statusText: Record<Status, string> = { active: "Implantée", upcoming: "En cours" };
+/** Couleur de l'épingle : vert AFA (implantée), orange (en cours). */
+const pinColor: Record<Status, string> = { active: "#4a7230", upcoming: "#df8433" };
 const CARD_W = 290;
 type XY = { x: number; y: number };
 
@@ -89,11 +91,14 @@ function useTheme() {
 export function TerritoryMap({
   variant,
   children,
+  details,
   className,
 }: {
   variant: "section" | "page";
   /** Titre et texte posés en haut de la carte. */
   children: ReactNode;
+  /** Page /carte : contenu du panneau pliant (texte, chiffres), sous les filtres. */
+  details?: ReactNode;
   className?: string;
 }) {
   const page = variant === "page";
@@ -108,6 +113,8 @@ export function TerritoryMap({
   const [region, setRegion] = useState<"all" | Place["id"]>("all");
   const [status, setStatus] = useState<"all" | Status>("all");
   const [open, setOpen] = useState<Place["id"] | null>(null);
+  // Panneau pliant de la page /carte (replié par défaut : la carte d'abord).
+  const [deplie, setDeplie] = useState(false);
 
   const visible = places.filter(
     (p) => (region === "all" || p.id === region) && (status === "all" || p.status === status),
@@ -121,10 +128,16 @@ export function TerritoryMap({
     const small = w < 640;
     const head = headRef.current ? headRef.current.offsetTop + headRef.current.offsetHeight + 70 : 360;
     const bottom = 90;
-    const top = Math.max(40, Math.min(head, h - bottom - 120));
     const side = small ? 70 : Math.min(CARD_W + 80, w / 3);
+    if (page) {
+      // Plein écran : sous le panneau replié (téléphone) ou à côté (ordinateur).
+      return small
+        ? { top: 190, bottom: 210, left: 50, right: 120 }
+        : { top: 150, bottom: 110, left: Math.min(440, w / 3), right: side };
+    }
+    const top = Math.max(40, Math.min(head, h - bottom - 120));
     return { top, bottom, left: side, right: side };
-  }, []);
+  }, [page]);
 
   const frame = useCallback(
     (list: Place[], animate = true) => {
@@ -243,15 +256,16 @@ export function TerritoryMap({
   const cur = places.find((p) => p.id === open && visible.includes(p)) ?? null;
   const curPos = cur ? pos[cur.id] : null;
   const small = size.w > 0 && size.w < 640;
-  const CARD_H = cur?.photo ? 400 : 260;
-  // Fiche à côté de l'épingle : à droite s'il y a la place, sinon à gauche ; verticalement centrée.
-  const cardRight = curPos ? curPos.x + 44 + CARD_W < size.w - 12 : true;
-  const cardLeft = curPos ? (cardRight ? curPos.x + 44 : Math.max(12, curPos.x - 44 - CARD_W)) : 0;
-  const cardTop = curPos ? Math.min(Math.max(curPos.y - CARD_H / 2, 12), size.h - CARD_H - 12) : 0;
-
-  const a = pos.nzi;
-  const b = pos.nawa;
-  const showRoute = state === "ready" && a && b && visible.length === 2;
+  const CARD_H = cur?.photo ? 430 : 300;
+  // Fiche à droite de l'étiquette de l'épingle (≈ 130 px) s'il y a la place, sinon à gauche de l'épingle.
+  const cardRight = curPos ? curPos.x + 130 + CARD_W < size.w - 12 : true;
+  const cardLeft = curPos ? (cardRight ? curPos.x + 130 : Math.max(12, curPos.x - 44 - CARD_W)) : 0;
+  // La pointe de l'épingle est sur le lieu ; la tête est 40 px plus haut.
+  // Page /carte (ordinateur) : jamais sous l'en-tête du site.
+  const cardMin = page ? 104 : 12;
+  const cardTop = curPos
+    ? Math.max(Math.min(Math.max(curPos.y - 40 - CARD_H / 2, cardMin), size.h - CARD_H - 12), cardMin)
+    : 0;
 
   return (
     <div
@@ -259,7 +273,7 @@ export function TerritoryMap({
       className={cn(
         "territory relative isolate overflow-hidden",
         page
-          ? "h-[calc(100svh-24px)] min-h-[640px] app:h-[calc(100svh-env(safe-area-inset-top)-68px-6.5rem-env(safe-area-inset-bottom)-16px)] app:min-h-[540px]"
+          ? "h-[100svh] min-h-[640px] app:h-[calc(100svh-env(safe-area-inset-top)-68px-6.5rem-env(safe-area-inset-bottom))] app:min-h-[520px]"
           : "h-[max(760px,92svh)] max-h-[980px]",
         className,
       )}
@@ -270,79 +284,89 @@ export function TerritoryMap({
         <div ref={mapEl} className="size-full" aria-hidden={state !== "ready"} />
       </div>
 
-      {/* Fondu du haut : le titre reste lisible sur la carte. */}
+      {/* Fondu du haut : le titre (ou l'en-tête du site, page /carte) reste lisible sur la carte. */}
       <div
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute inset-x-0 top-0 z-[1] bg-[linear-gradient(var(--tm-bg)_35%,transparent)]",
-          page ? "h-[min(36%,300px)] app:h-[min(30%,190px)]" : "h-[min(58%,520px)]",
+          page ? "h-[150px] app:hidden" : "h-[min(58%,520px)]",
         )}
       />
 
-      {/* Itinéraire N'Zi → Nawa */}
-      {showRoute && (
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] size-full overflow-visible"
-        >
-          <path
-            d={`M${a.x},${a.y} Q${(a.x + b.x) / 2 - (b.y - a.y) * 0.25},${(a.y + b.y) / 2 + (b.x - a.x) * 0.25} ${b.x},${b.y}`}
-            fill="none"
-            stroke="#df8433"
-            strokeWidth={2.5}
-            strokeDasharray="2 7"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
-
-      {/* Épingles */}
+      {/* Épingles de localisation : la pointe est sur le lieu. */}
       {state === "ready" &&
         visible.map((p) => {
           const q = pos[p.id];
           if (!q) return null;
           const on = open === p.id;
+          const c = pinColor[p.status];
           return (
             <button
               key={p.id}
               type="button"
               onClick={() => setOpen(on ? null : p.id)}
               aria-pressed={on}
-              aria-label={`${p.name} : ${statusText[p.status]}`}
-              className="group absolute z-[3] flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center gap-1.5"
+              aria-label={`${p.name} : ${statusText[p.status]}. Afficher la fiche.`}
+              className="group absolute z-[3] -translate-x-1/2 -translate-y-full cursor-pointer"
               style={{ left: q.x, top: q.y }}
             >
               <span
                 className={cn(
-                  "grid size-14 place-items-center overflow-hidden rounded-full border-[3px] bg-sand shadow-[0_8px_18px_rgba(29,36,23,.28)] transition-transform duration-300",
-                  p.status === "active" ? "border-white ring-2 ring-afa" : "border-dashed border-accent",
-                  on && "ring-4",
+                  "relative block origin-bottom transition-transform duration-300 ease-[cubic-bezier(.2,.85,.2,1)] group-hover:-translate-y-1",
+                  on && "scale-110",
                 )}
               >
-                {p.photo ? (
-                  <img src={p.photo.src} alt="" className="size-full object-cover" />
-                ) : (
-                  <svg
-                    width="26"
-                    height="26"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="text-accent-text"
-                  >
-                    <path
-                      d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6ZM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                )}
+                <svg
+                  width="52"
+                  height="64"
+                  viewBox="0 0 52 64"
+                  aria-hidden="true"
+                  className="block drop-shadow-[0_8px_10px_rgba(29,36,23,.35)]"
+                >
+                  <path
+                    d="M26 62S3 38.5 3 26a23 23 0 0 1 46 0c0 12.5-23 36-23 36Z"
+                    fill={c}
+                    stroke="#fff"
+                    strokeWidth="3"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="absolute top-[7px] left-[7px] grid size-[38px] place-items-center overflow-hidden rounded-full bg-sand">
+                  {p.photo ? (
+                    <img src={p.photo.src} alt="" className="size-full object-cover" />
+                  ) : (
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      style={{ color: "#9a4c15" }}
+                    >
+                      <path
+                        d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6ZM12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </span>
+                {/* Nom et statut, à droite de la tête de l'épingle. */}
+                <span className="absolute top-[9px] left-[calc(100%+6px)] flex flex-col items-start rounded-[10px] bg-ink px-2.5 py-1 text-left whitespace-nowrap text-sand shadow-[0_6px_14px_rgba(29,36,23,.25)]">
+                  <span className="text-[13px] leading-tight font-bold">{p.pin}</span>
+                  <span className="flex items-center gap-1 text-[11px] leading-tight font-semibold opacity-85">
+                    <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: c }} />
+                    {statusText[p.status]}
+                  </span>
+                </span>
               </span>
-              <span className="rounded-lg bg-ink px-2.5 py-0.5 text-[12px] font-semibold text-sand">
-                {p.pin}
-              </span>
+              {/* Ombre au sol, sous la pointe. */}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 left-1/2 h-2 w-5 -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(29,36,23,.45),transparent)]"
+              />
             </button>
           );
         })}
@@ -366,8 +390,21 @@ export function TerritoryMap({
                 }
           }
         >
+          {/* Bandeau AFA : logo et slogan. */}
+          <div className="flex items-center gap-2.5 bg-forest py-2 pr-12 pl-3 text-sand">
+            <img
+              src={site.logos.seal}
+              alt=""
+              width={28}
+              height={28}
+              className="size-7 flex-none rounded-full bg-white"
+            />
+            <p className="text-[12.5px] leading-tight font-semibold">
+              <span className="font-extrabold">ONG AFA</span> · {site.slogan}
+            </p>
+          </div>
           {cur.photo && !small && (
-            <div className="relative h-[150px] border-b-[1.5px] border-ink">
+            <div className="relative h-[140px] border-b-[1.5px] border-ink">
               <img src={cur.photo.src} alt={cur.photo.alt} className="size-full object-cover" />
               <span className="absolute top-2.5 right-2.5 rounded-lg bg-white px-2.5 py-1 text-[12px] font-semibold">
                 {statusText[cur.status]}
@@ -379,7 +416,7 @@ export function TerritoryMap({
               <span
                 className={cn(
                   "self-start rounded-full px-2.5 py-1 text-[12px] font-semibold",
-                  cur.status === "active" ? "bg-afa text-white" : "border-[1.5px] border-dashed border-ink",
+                  cur.status === "active" ? "bg-afa text-white" : "bg-accent text-ink",
                 )}
               >
                 {statusText[cur.status]}
@@ -425,7 +462,7 @@ export function TerritoryMap({
               type="button"
               onClick={() => setOpen(null)}
               aria-label="Fermer la fiche"
-              className="absolute top-2 right-2 grid size-11 cursor-pointer place-items-center rounded-full text-[22px] leading-none"
+              className="absolute top-0 right-0 grid size-11 cursor-pointer place-items-center text-[24px] leading-none text-sand"
             >
               ×
             </button>
@@ -433,80 +470,209 @@ export function TerritoryMap({
         </article>
       )}
 
-      {/* Titre et barre de filtres */}
-      <div
-        ref={headRef}
-        className={cn(
-          "pointer-events-none relative z-[5] mx-auto flex max-w-[900px] flex-col items-center gap-4 px-[clamp(16px,4vw,48px)] text-center",
-          page ? "gap-3 pt-[clamp(104px,8vw,120px)] app:pt-4" : "pt-[clamp(28px,5vw,72px)]",
-        )}
-      >
-        <div className="pointer-events-auto flex flex-col items-center gap-3.5">{children}</div>
-        <form
-          role="search"
-          aria-label="Filtrer les lieux AFA"
-          onSubmit={(e) => {
-            e.preventDefault();
-            applyFilters(region, status);
-          }}
-          className="pointer-events-auto mt-2 flex w-full max-w-[560px] items-center gap-1 rounded-[22px] border-[1.5px] border-ink bg-white p-1.5 pl-2 text-left text-ink shadow-[0_10px_30px_rgba(29,36,23,.16)]"
+      {page ? (
+        /* Page /carte : panneau pliant posé sur la carte plein écran. */
+        <div
+          ref={headRef}
+          className="tm-panel absolute top-[108px] left-4 z-[5] flex max-h-[calc(100%-124px)] w-[min(380px,calc(100%-32px))] flex-col overflow-hidden rounded-[24px] app:inset-x-3 app:top-3 app:w-auto"
         >
-          <label className="flex min-w-0 flex-1 flex-col px-2.5 py-1">
-            <span className="text-[12px] text-ink-soft">Région</span>
-            <select
-              value={region}
-              onChange={(e) => {
-                const v = e.target.value as typeof region;
-                setRegion(v);
-                applyFilters(v, status);
-              }}
-              className="min-h-7 w-full cursor-pointer bg-transparent text-[15px] font-bold"
+          <div className="flex items-start gap-3 px-4 pt-4">
+            <div className="min-w-0 flex-1">{children}</div>
+            <button
+              type="button"
+              aria-expanded={deplie}
+              aria-controls="carte-details"
+              onClick={() => setDeplie(!deplie)}
+              className="inline-flex min-h-11 flex-none cursor-pointer items-center gap-1.5 rounded-full border-[1.5px] border-current/25 px-3.5 text-[14px] font-semibold hover:bg-ink/5"
             >
-              <option value="all">Toutes</option>
-              {places.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.pin}
-                </option>
-              ))}
-            </select>
-          </label>
-          <span aria-hidden="true" className="h-9 w-px bg-rule" />
-          <label className="flex min-w-0 flex-1 flex-col px-2.5 py-1">
-            <span className="text-[12px] text-ink-soft">Statut</span>
-            <select
-              value={status}
-              onChange={(e) => {
-                const v = e.target.value as typeof status;
-                setStatus(v);
-                applyFilters(region, v);
-              }}
-              className="min-h-7 w-full cursor-pointer bg-transparent text-[15px] font-bold"
+              {deplie ? "Réduire" : "Détails"}
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className={cn("transition-transform duration-300", deplie && "rotate-180")}
+              >
+                <path
+                  d="M6 9l6 6 6-6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <ul
+            aria-label="Légende"
+            className="flex flex-wrap gap-x-4 gap-y-1 px-4 pt-2 pb-3.5 text-[13px] font-semibold"
+          >
+            {(Object.keys(statusText) as Status[]).map((st) => (
+              <li key={st} className="flex items-center gap-1.5">
+                <svg width="12" height="15" viewBox="0 0 52 64" aria-hidden="true">
+                  <path d="M26 62S3 38.5 3 26a23 23 0 0 1 46 0c0 12.5-23 36-23 36Z" fill={pinColor[st]} />
+                </svg>
+                {statusText[st]}
+              </li>
+            ))}
+          </ul>
+          <div
+            className={cn(
+              "grid min-h-0 transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.2,.85,.2,1)]",
+              deplie ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+            )}
+          >
+            <div id="carte-details" className="min-h-0 overflow-hidden" inert={!deplie}>
+              <div className="flex max-h-[min(62svh,600px)] flex-col gap-4 overflow-y-auto border-t border-current/12 px-4 pt-4 pb-8 [mask-image:linear-gradient(#000_calc(100%-28px),transparent)] app:max-h-[calc(100svh-300px)]">
+                <form
+                  role="search"
+                  aria-label="Filtrer les lieux AFA"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    applyFilters(region, status);
+                  }}
+                  className={cn(
+                    "pointer-events-auto flex w-full items-center gap-1 rounded-[22px] border-[1.5px] border-ink bg-white p-1.5 pl-2 text-left text-ink",
+                    page ? "" : "mt-2 max-w-[560px] shadow-[0_10px_30px_rgba(29,36,23,.16)]",
+                  )}
+                >
+                  <label className="flex min-w-0 flex-1 flex-col px-2.5 py-1">
+                    <span className="text-[12px] text-ink-soft">Région</span>
+                    <select
+                      value={region}
+                      onChange={(e) => {
+                        const v = e.target.value as typeof region;
+                        setRegion(v);
+                        applyFilters(v, status);
+                      }}
+                      className="min-h-7 w-full cursor-pointer bg-transparent text-[15px] font-bold"
+                    >
+                      <option value="all">Toutes</option>
+                      {places.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.pin}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <span aria-hidden="true" className="h-9 w-px bg-rule" />
+                  <label className="flex min-w-0 flex-1 flex-col px-2.5 py-1">
+                    <span className="text-[12px] text-ink-soft">Statut</span>
+                    <select
+                      value={status}
+                      onChange={(e) => {
+                        const v = e.target.value as typeof status;
+                        setStatus(v);
+                        applyFilters(region, v);
+                      }}
+                      className="min-h-7 w-full cursor-pointer bg-transparent text-[15px] font-bold"
+                    >
+                      <option value="all">Tous</option>
+                      <option value="active">Implantée</option>
+                      <option value="upcoming">En cours</option>
+                    </select>
+                  </label>
+                  <button
+                    type="submit"
+                    aria-label="Centrer la carte sur la sélection"
+                    className="grid size-12 flex-none cursor-pointer place-items-center rounded-full bg-ink text-sand hover:bg-forest"
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" />
+                      <path d="m20 20-4-4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                </form>
+                {visible.length === 0 && (
+                  <p
+                    role="status"
+                    className="pointer-events-auto rounded-full bg-white px-4 py-2 text-[14px] font-bold text-ink"
+                  >
+                    Aucun lieu AFA ne correspond à ces filtres.
+                  </p>
+                )}
+                {details}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Accueil : titre et barre de filtres centrés en haut de la carte. */
+        <div
+          ref={headRef}
+          className="pointer-events-none relative z-[5] mx-auto flex max-w-[900px] flex-col items-center gap-4 px-[clamp(16px,4vw,48px)] pt-[clamp(28px,5vw,72px)] text-center"
+        >
+          <div className="pointer-events-auto flex flex-col items-center gap-3.5">{children}</div>
+          <form
+            role="search"
+            aria-label="Filtrer les lieux AFA"
+            onSubmit={(e) => {
+              e.preventDefault();
+              applyFilters(region, status);
+            }}
+            className={cn(
+              "pointer-events-auto flex w-full items-center gap-1 rounded-[22px] border-[1.5px] border-ink bg-white p-1.5 pl-2 text-left text-ink",
+              page ? "" : "mt-2 max-w-[560px] shadow-[0_10px_30px_rgba(29,36,23,.16)]",
+            )}
+          >
+            <label className="flex min-w-0 flex-1 flex-col px-2.5 py-1">
+              <span className="text-[12px] text-ink-soft">Région</span>
+              <select
+                value={region}
+                onChange={(e) => {
+                  const v = e.target.value as typeof region;
+                  setRegion(v);
+                  applyFilters(v, status);
+                }}
+                className="min-h-7 w-full cursor-pointer bg-transparent text-[15px] font-bold"
+              >
+                <option value="all">Toutes</option>
+                {places.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.pin}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <span aria-hidden="true" className="h-9 w-px bg-rule" />
+            <label className="flex min-w-0 flex-1 flex-col px-2.5 py-1">
+              <span className="text-[12px] text-ink-soft">Statut</span>
+              <select
+                value={status}
+                onChange={(e) => {
+                  const v = e.target.value as typeof status;
+                  setStatus(v);
+                  applyFilters(region, v);
+                }}
+                className="min-h-7 w-full cursor-pointer bg-transparent text-[15px] font-bold"
+              >
+                <option value="all">Tous</option>
+                <option value="active">Implantée</option>
+                <option value="upcoming">En cours</option>
+              </select>
+            </label>
+            <button
+              type="submit"
+              aria-label="Centrer la carte sur la sélection"
+              className="grid size-12 flex-none cursor-pointer place-items-center rounded-full bg-ink text-sand hover:bg-forest"
             >
-              <option value="all">Tous</option>
-              <option value="active">Implantée</option>
-              <option value="upcoming">Prochaine étape</option>
-            </select>
-          </label>
-          <button
-            type="submit"
-            aria-label="Centrer la carte sur la sélection"
-            className="grid size-12 flex-none cursor-pointer place-items-center rounded-full bg-ink text-sand hover:bg-forest"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" />
-              <path d="m20 20-4-4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-            </svg>
-          </button>
-        </form>
-        {visible.length === 0 && (
-          <p
-            role="status"
-            className="pointer-events-auto rounded-full bg-white px-4 py-2 text-[14px] font-bold text-ink"
-          >
-            Aucun lieu AFA ne correspond à ces filtres.
-          </p>
-        )}
-      </div>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" />
+                <path d="m20 20-4-4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            </button>
+          </form>
+          {visible.length === 0 && (
+            <p
+              role="status"
+              className="pointer-events-auto rounded-full bg-white px-4 py-2 text-[14px] font-bold text-ink"
+            >
+              Aucun lieu AFA ne correspond à ces filtres.
+            </p>
+          )}
+        </div>
+      )}
 
       {/* Zoom */}
       {state === "ready" && !small && (
