@@ -31,7 +31,7 @@ export default function MapPage() {
           className="carte-map on-dark relative h-[calc(100svh-16px-5rem-env(safe-area-inset-bottom))] min-h-[600px] lg:h-[calc(100svh-24px)] overflow-hidden rounded-[22px] bg-night text-sand lg:min-h-[660px] sm:rounded-[28px]"
         >
           <AfaMap mode="full" className="absolute inset-0" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] bg-[linear-gradient(rgba(20,26,16,.9),rgba(20,26,16,.55)_60%,rgba(20,26,16,0))] p-[clamp(12px,2vw,26px)] app:pt-[calc(env(safe-area-inset-top)+66px)]">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] bg-[linear-gradient(rgba(20,26,16,.9),rgba(20,26,16,.55)_60%,rgba(20,26,16,0))] p-[clamp(12px,2vw,26px)] app:hidden">
             <div className="pointer-events-auto">
               <SiteHeader current="/carte" join="orange" />
             </div>
