@@ -46,6 +46,13 @@ Toute nouvelle couleur doit être vérifiée (WCAG AA : 4,5:1 texte, 3:1 grands 
 marqués `data-tone` sand/cream passent en sombre ; les fiches (`.sticker`, `bg-white`, papier) gardent leurs couleurs.
 Toute nouvelle carte claire doit porter `.sticker` ou un fond `bg-white`/`bg-sand` pour rester lisible la nuit.
 
+« La nuit au village » : les panneaux forêt passent en `#141d0e`, l'en-tête et la barre de l'app en `#0b0f08`
+(onglet actif « lanterne » doré). Les papiers reçoivent la lampe (`--lamp`, halo doré) ; `.num-glow` et les
+chiffres Shrikhand orange s'éclairent ; `.cta-glow` pour les boutons orange. Étoiles dans l'en-tête de l'app
+et lucioles dans les panneaux forêt (`theme/NightSky`, suspendues hors écran). Le changement de thème passe
+par un voile « Bonsoir. / Bonjour. » qui s'ouvre depuis le bouton touché (`switchTheme` dans
+`theme/ThemeToggle`, 1,25 s) ; jamais au chargement, aucun voile avec `prefers-reduced-motion`.
+
 ## Typographie
 
 - **Archivo** (400 à 900) : interface et texte (`font-sans`, `font-display`).
@@ -90,6 +97,7 @@ Sections interactives (refonte du 2026-11-29) :
   l'étape active passe sous une pièce orange fixe, rebond court à chaque changement, défilement automatique toutes
   les 4,2 s jusqu'au premier geste (coupé si « réduire les animations »).
 - `afa/FolderStack` (Nos actions, « Ce qu'AFA prépare ») : classeur à onglets, un dossier par `perspectives` ;
+- `afa/BinderTabs` (L'ONG, « Ce pour quoi AFA a été créée ») : classeur à intercalaires latéraux, feuille de papier ligné qui tourne, un article de `purpose` par feuille ; géométrie selon la largeur mesurée (< 560 px : mobile) ;
   les dossiers suivants glissent vers le bas (`top` .75 s).
 - `brand/ValueFan` + `afa/ResultStamps` (Manioc #chaine) : éventail de 7 cartes (glisser ou pastilles) et résultats
   déclarés en « tampons ».

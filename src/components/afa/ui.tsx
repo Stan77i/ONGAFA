@@ -1,4 +1,5 @@
 import { Rature } from "@/components/brand/Rature";
+import { Fireflies } from "@/components/theme/NightSky";
 import Link from "next/link";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { results } from "@/content/afa";
@@ -63,6 +64,7 @@ export function Panel({
         data-tone={tone}
         style={style}
       >
+        {tone === "forest" && <Fireflies />}
         {children}
       </div>
     </Tag>
@@ -160,7 +162,7 @@ const pillVariants: Record<PillVariant, string> = {
   outline: "border-[1.5px] border-ink text-ink hover:bg-ink hover:text-sand",
   "outline-light": "border-[1.5px] border-sand/70 text-sand hover:bg-sand hover:text-ink",
   ink: "bg-ink text-sand hover:bg-forest",
-  orange: "border-[1.5px] border-ink bg-accent text-ink hover:bg-accent-hover",
+  orange: "cta-glow border-[1.5px] border-ink bg-accent text-ink hover:bg-accent-hover",
   cream: "border-[1.5px] border-ink bg-sand text-ink hover:bg-white",
 };
 const pillSizes: Record<PillSize, string> = {

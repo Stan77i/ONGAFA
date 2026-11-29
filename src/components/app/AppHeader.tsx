@@ -6,6 +6,7 @@ import { useSyncExternalStore } from "react";
 import { links, menuNav } from "@/config/navigation";
 import { site } from "@/config/site";
 import { SiteMenu } from "@/components/layout/SiteMenu";
+import { NightStars } from "@/components/theme/NightSky";
 import { ThemeSwitch } from "@/components/theme/ThemeToggle";
 
 /** Sous-écrans : bouton retour vers leur onglet. */
@@ -44,12 +45,13 @@ export function AppHeader() {
 
   return (
     <div
-      className={`fixed inset-x-0 top-0 z-50 hidden flex-col pt-[calc(env(safe-area-inset-top)+8px)] text-sand app:flex ${
+      className={`app-top fixed inset-x-0 top-0 z-50 hidden flex-col pt-[calc(env(safe-area-inset-top)+8px)] text-sand app:flex ${
         path === "/carte" ? "bg-[linear-gradient(rgba(20,26,16,.92),rgba(20,26,16,0))] pb-3" : "bg-ink"
       }`}
     >
+      <NightStars />
       <header
-        className="flex items-center gap-2 px-3 pb-2"
+        className="relative flex items-center gap-2 px-3 pb-2"
         style={{ "--hfg": "#f7f2e8" } as React.CSSProperties}
       >
         {parent ? (

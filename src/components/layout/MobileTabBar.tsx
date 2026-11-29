@@ -31,7 +31,7 @@ export function MobileTabBarView({ pathname = "" }: { pathname?: string }) {
   return (
     <nav
       aria-label="Navigation rapide"
-      className="fixed inset-x-2 bottom-[calc(6px+env(safe-area-inset-bottom))] z-40 rounded-full bg-ink/95 shadow-[0_10px_30px_rgba(29,36,23,0.35)] ring-1 ring-sand/15 backdrop-blur-md lg:hidden app:inset-x-2.5 app:bottom-[max(10px,env(safe-area-inset-bottom))] app:rounded-[26px] app:border-[1.5px] app:border-forest app:bg-ink app:p-1.5 app:shadow-[0_10px_30px_rgba(0,0,0,.45)] app:ring-0"
+      className="app-tabbar fixed inset-x-2 bottom-[calc(6px+env(safe-area-inset-bottom))] z-40 rounded-full bg-ink/95 shadow-[0_10px_30px_rgba(29,36,23,0.35)] ring-1 ring-sand/15 backdrop-blur-md lg:hidden app:inset-x-2.5 app:bottom-[max(10px,env(safe-area-inset-bottom))] app:rounded-[26px] app:border-[1.5px] app:border-forest app:bg-ink app:p-1.5 app:shadow-[0_10px_30px_rgba(0,0,0,.45)] app:ring-0"
     >
       <ul
         className="mx-auto grid h-16 max-w-lg px-1.5 app:h-14 app:gap-1 app:px-0"
