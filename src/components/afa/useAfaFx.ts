@@ -139,7 +139,8 @@ export function useAfaFx(pathname: string) {
 
     // 5. Pollen lumineux dans le premier panneau.
     const box = main.querySelector<HTMLElement>(":scope > :first-child > div");
-    if (box) cleanups.push(pollen(box));
+    // Pas sur téléphone : la maquette de l'app ne fait rien flotter (et on économise la batterie).
+    if (box && document.documentElement.dataset.device !== "mobile") cleanups.push(pollen(box));
 
     return () => cleanups.forEach((c) => c());
   }, [pathname]);
