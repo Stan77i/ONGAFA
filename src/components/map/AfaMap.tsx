@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
+import { isAppMode } from "@/components/app/appMode";
 
 /**
  * Carte nationale AFA, légère (SVG, sans WebGL) : relief par extrusion, inclinaison qui suit la souris,
@@ -136,6 +137,20 @@ export function AfaMap({ mode, className }: { mode: "teaser" | "full"; className
     },
     [applyVB, fullVB],
   );
+
+  // Téléphone (carte plein écran) : on entre directement dans le pays, la carte remplit l'écran.
+  // Dézoomer reste possible (pincer, « − », vue nationale).
+  const entered = useRef(false);
+  useEffect(() => {
+    if (!full || !data || entered.current || !isAppMode()) return;
+    const r = svgRef.current?.getBoundingClientRect();
+    if (!r || !r.height) return;
+    entered.current = true;
+    const [x, y, w, h] = fullVB;
+    const nh = h * 0.86;
+    const nw = Math.min(w, nh * (r.width / r.height));
+    animateTo([x + w * 0.52 - nw / 2, y + h * 0.5 - nh / 2, nw, nh], 1100);
+  }, [full, data, fullVB, animateTo]);
 
   /** Cadre la région dans la vue, en gardant les proportions de la carte. */
   const frame = useCallback(

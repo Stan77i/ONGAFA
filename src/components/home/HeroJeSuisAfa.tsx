@@ -416,6 +416,42 @@ export function HeroJeSuisAfa({ header }: { header: ReactNode }) {
                     setOpen={setOpen}
                   />
                 </svg>
+                {compact && (
+                  <div
+                    key={sc.key}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 [container-type:inline-size]"
+                  >
+                    {sc.spots.map((spot, j) => {
+                      const m = MOBILE_LABELS[sc.key]?.[j];
+                      if (!m) return null;
+                      const on = open === j;
+                      return (
+                        <div
+                          key={j}
+                          onClick={() => setOpen(on ? null : j)}
+                          className="pointer-events-auto absolute flex w-[40cqw] cursor-pointer flex-col gap-[0.6cqw] rounded-[3.1cqw] border-2 border-ink text-left font-sans [overflow-wrap:anywhere] transition-colors duration-[250ms]"
+                          style={{
+                            left: pc(m[0], 700),
+                            top: pc(m[1], 860),
+                            padding: "1.7cqw 2.3cqw 2cqw",
+                            boxShadow: "0 1.15cqw 0 rgba(29,36,23,.9)",
+                            background: on ? INK : "var(--hcard,#f7f2e8)",
+                            color: on ? "#f7f2e8" : INK,
+                            animation: `afaPop .5s ${2 + j * 0.35}s both`,
+                          }}
+                        >
+                          <span className="text-[2.7cqw] leading-[1.1] font-bold tracking-[0.1em] uppercase opacity-75">
+                            {spot.tag ?? "Ce que fait AFA"}
+                          </span>
+                          <span className="text-[3.7cqw] leading-[1.05] font-extrabold tracking-[-0.02em]">
+                            {spot.t}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
             {openSpot && (
@@ -768,56 +804,57 @@ function SceneLayer({
         );
       })}
 
-      {sc.spots.map((spot, j) => {
-        const on = open === j;
-        const { lx, ly } = label(spot, j);
-        return (
-          <foreignObject
-            key={`l${j}`}
-            x={lx}
-            y={ly}
-            width={compact ? MOBILE_CARD_W : 270}
-            height={230}
-            style={{ overflow: "visible", pointerEvents: "none" }}
-            aria-hidden="true"
-          >
-            <div
-              onClick={() => setOpen(on ? null : j)}
-              onPointerEnter={() => setHov(j)}
-              onPointerLeave={() => setHov(null)}
-              className={
-                compact
-                  ? "inline-flex max-w-[280px] cursor-pointer flex-col gap-1 rounded-[18px] border-2 border-ink px-4 pt-2.5 pb-3 font-sans shadow-[0_6px_0_rgba(29,36,23,.9)] [overflow-wrap:anywhere] transition-colors duration-[250ms]"
-                  : "inline-flex max-w-[260px] cursor-pointer flex-col gap-1.5 rounded-[18px] border-2 border-ink px-4 pt-2.5 pb-3 font-sans shadow-[0_6px_0_rgba(29,36,23,.9)] transition-colors duration-[250ms]"
-              }
-              style={{
-                background: on ? INK : "var(--hcard,#f7f2e8)",
-                color: on ? "#f7f2e8" : INK,
-                animation: `afaPop .5s ${(2.7 + j * 0.35) * f}s both`,
-                pointerEvents: "auto",
-              }}
+      {!compact &&
+        sc.spots.map((spot, j) => {
+          const on = open === j;
+          const { lx, ly } = label(spot, j);
+          return (
+            <foreignObject
+              key={`l${j}`}
+              x={lx}
+              y={ly}
+              width={compact ? MOBILE_CARD_W : 270}
+              height={230}
+              style={{ overflow: "visible", pointerEvents: "none" }}
+              aria-hidden="true"
             >
-              <span
-                className={`font-bold tracking-[0.1em] uppercase opacity-75 ${compact ? "text-[19px]" : "text-[13px]"}`}
+              <div
+                onClick={() => setOpen(on ? null : j)}
+                onPointerEnter={() => setHov(j)}
+                onPointerLeave={() => setHov(null)}
+                className={
+                  compact
+                    ? "inline-flex max-w-[280px] cursor-pointer flex-col gap-1 rounded-[18px] border-2 border-ink px-4 pt-2.5 pb-3 font-sans shadow-[0_6px_0_rgba(29,36,23,.9)] [overflow-wrap:anywhere] transition-colors duration-[250ms]"
+                    : "inline-flex max-w-[260px] cursor-pointer flex-col gap-1.5 rounded-[18px] border-2 border-ink px-4 pt-2.5 pb-3 font-sans shadow-[0_6px_0_rgba(29,36,23,.9)] transition-colors duration-[250ms]"
+                }
+                style={{
+                  background: on ? INK : "var(--hcard,#f7f2e8)",
+                  color: on ? "#f7f2e8" : INK,
+                  animation: `afaPop .5s ${(2.7 + j * 0.35) * f}s both`,
+                  pointerEvents: "auto",
+                }}
               >
-                {spot.tag ?? "Ce que fait AFA"}
-              </span>
-              <span
-                className={`leading-[1.05] font-extrabold tracking-[-0.02em] ${compact ? "text-[26px]" : "text-[25px]"}`}
-              >
-                {spot.t}
-              </span>
-              {/* Téléphone : le détail s'ouvre dans la fiche encre en bas de la scène. */}
-              {on && !compact && <span className="text-[17px] leading-[1.35]">{spot.d}</span>}
-              {on && !compact && spot.src && (
-                <span className="text-[13px] opacity-80">
-                  {results.period} · Source : {results.source}
+                <span
+                  className={`font-bold tracking-[0.1em] uppercase opacity-75 ${compact ? "text-[19px]" : "text-[13px]"}`}
+                >
+                  {spot.tag ?? "Ce que fait AFA"}
                 </span>
-              )}
-            </div>
-          </foreignObject>
-        );
-      })}
+                <span
+                  className={`leading-[1.05] font-extrabold tracking-[-0.02em] ${compact ? "text-[26px]" : "text-[25px]"}`}
+                >
+                  {spot.t}
+                </span>
+                {/* Téléphone : le détail s'ouvre dans la fiche encre en bas de la scène. */}
+                {on && !compact && <span className="text-[17px] leading-[1.35]">{spot.d}</span>}
+                {on && !compact && spot.src && (
+                  <span className="text-[13px] opacity-80">
+                    {results.period} · Source : {results.source}
+                  </span>
+                )}
+              </div>
+            </foreignObject>
+          );
+        })}
     </>
   );
 }
