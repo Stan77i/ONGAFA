@@ -39,7 +39,7 @@ export function SiteHeader({
       <div className="flex min-w-0 items-center gap-3.5 rounded-full border-[1.5px] border-current py-[5px] pr-[6px] pl-2 lg:max-w-[860px] lg:flex-[1_1_auto]">
         <Link
           href="/"
-          aria-label={`${site.shortName} — accueil`}
+          aria-label={`${site.shortName}, accueil`}
           className="flex flex-none items-center gap-2.5 rounded-full pr-2"
         >
           <Image

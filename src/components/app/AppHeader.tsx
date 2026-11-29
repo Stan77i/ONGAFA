@@ -72,7 +72,7 @@ export function AppHeader() {
         ) : (
           <Link
             href="/"
-            aria-label={`${site.shortName} — accueil`}
+            aria-label={`${site.shortName}, accueil`}
             className="grid size-[42px] flex-none place-items-center rounded-full bg-white"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}

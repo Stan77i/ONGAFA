@@ -65,7 +65,7 @@ export function AfaChrome() {
           bar ? "translate-y-0" : "-translate-y-[140%]",
         )}
       >
-        <Link href="/" aria-label={`${site.shortName} — accueil`} className="flex rounded-full pr-1.5">
+        <Link href="/" aria-label={`${site.shortName}, accueil`} className="flex rounded-full pr-1.5">
           <Image
             src={site.logos.mark}
             alt=""

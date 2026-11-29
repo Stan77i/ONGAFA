@@ -375,15 +375,6 @@ body::after {
     transform: scaleX(1);
   }
 }
-@keyframes afaBob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, 5px, 0);
-  }
-}
 @keyframes afa-shimmer {
   to {
     background-position: -200% 0;
@@ -397,9 +388,6 @@ body::after {
 /* Animations complètes pour tous les visiteurs (décision T45). */
 .skeleton {
   animation: afa-shimmer 1.4s linear infinite;
-}
-.anim-bob {
-  animation: afaBob 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 .anim-float {
   animation: afaFloat 7s ease-in-out infinite;
@@ -1078,7 +1066,6 @@ html[data-theme="dark"] .afa-search {
 }
 /* Application : rien ne flotte de haut en bas (maquette mobile). */
 @media (width < 64rem) {
-  [data-device="mobile"] .anim-bob,
   [data-device="mobile"] .anim-float {
     animation: none;
   }
@@ -1340,7 +1327,7 @@ html[data-theme="dark"] .afa-search {
 }
 
 /* ───────── Nuit ─────────
-   Les papiers restent clairs ; le reste passe dans des tons sombres. Aucun halo ni lueur. */
+   Les papiers restent clairs ; le reste passe dans des tons sombres. Changement immédiat, sans effet. */
 html[data-theme="dark"] [data-tone="forest"] {
   background-color: #141d0e;
 }
@@ -1354,10 +1341,6 @@ html[data-theme="dark"] .app-tabbar {
 html[data-theme="dark"] .app-tabbar a:not([aria-current="page"]) {
   color: #b9c0ad;
 }
-html[data-theme="dark"] .app-tabbar a[aria-current="page"] {
-  background-color: #e9b44c;
-  color: #1d2417;
-}
 /* Classeur : intercalaires inactifs dans l'ombre. */
 html[data-theme="dark"] .binder-sheet {
   box-shadow: 5px 5px 0 #0b0f08;
@@ -1367,92 +1350,4 @@ html[data-theme="dark"] .binder-hole {
 }
 html[data-theme="dark"] .binder-tab:not([data-on]) {
   filter: brightness(0.72);
-}
-/* Interrupteurs. */
-.theme-morph {
-  grid-area: 1 / 1;
-  display: grid;
-  opacity: 0;
-  transform: rotate(-90deg) scale(0.3);
-  transition:
-    transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1),
-    opacity 0.35s;
-}
-.theme-morph[data-rev] {
-  transform: rotate(90deg) scale(0.3);
-}
-.theme-morph[data-on] {
-  opacity: 1;
-  transform: none;
-}
-.theme-switch {
-  transition:
-    border-color 0.4s,
-    background-color 0.4s,
-    box-shadow 0.4s,
-    color 0.4s;
-}
-html[data-theme="dark"] .theme-switch {
-  border-color: #e9b44c;
-  color: #e9b44c;
-  background-color: rgba(233, 180, 76, 0.14);
-}
-html[data-theme="dark"] .theme-toggle {
-  border-color: #e9b44c;
-}
-html[data-theme="dark"] .theme-toggle [data-mode="dark"][aria-pressed="true"] {
-  background-color: #e9b44c;
-  color: #1d2417;
-}
-/* Transitions de couleur, jamais au premier rendu. */
-html.theme-ready :is(body, [data-tone], .app-top, .app-tabbar, .app-tabbar a, .binder-hole) {
-  transition:
-    background-color 0.5s,
-    color 0.5s,
-    border-color 0.5s;
-}
-/* Voile « coucher / lever de soleil ». */
-.theme-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 50% 60%, #fbe3a8 0, #e9b44c 34%, #f7f2e8 78%);
-  color: #1d2417;
-}
-.theme-veil[data-to="dark"] {
-  background: radial-gradient(circle at 50% 42%, #2a3a24 0, #141a10 50%, #0b0f08 100%);
-  color: #efe8d8;
-}
-.theme-veil[data-stage="1"] {
-  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.theme-veil[data-stage="2"] {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.theme-veil-sky {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  transform: translateY(50px);
-  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.theme-veil:is([data-stage="1"], [data-stage="2"]) .theme-veil-sky {
-  transform: none;
-}
-.theme-veil-orb {
-  border-radius: 50%;
-  background: #df8433;
-}
-.theme-veil[data-to="dark"] .theme-veil-orb {
-  background: transparent;
-  box-shadow: inset -26px 10px 0 0 #efe8d8;
-}
-.theme-veil-word {
-  font-family: var(--font-hand);
-  line-height: 1;
 }

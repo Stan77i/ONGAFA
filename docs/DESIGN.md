@@ -46,11 +46,10 @@ Toute nouvelle couleur doit être vérifiée (WCAG AA : 4,5:1 texte, 3:1 grands 
 marqués `data-tone` sand/cream passent en sombre ; les fiches (`.sticker`, `bg-white`, papier) gardent leurs couleurs.
 Toute nouvelle carte claire doit porter `.sticker` ou un fond `bg-white`/`bg-sand` pour rester lisible la nuit.
 
-« La nuit au village » : les panneaux forêt passent en `#141d0e`, l'en-tête et la barre de l'app en `#0b0f08`
-(onglet actif doré, sans halo). **Aucune lumière décorative** la nuit : ni étoiles, ni lucioles, ni halo,
-ni lueur sur les chiffres ou les boutons (retirés le 2026-11-29, trop « IA » pour une institution). Le changement de thème passe
-par un voile « Bonsoir. / Bonjour. » qui s'ouvre depuis le bouton touché (`switchTheme` dans
-`theme/ThemeToggle`, 1,25 s) ; jamais au chargement, aucun voile avec `prefers-reduced-motion`.
+Nuit : les panneaux forêt passent en `#141d0e`, l'en-tête et la barre de l'app en `#0b0f08` ; l'onglet actif
+reste orange comme le jour. **Jour et nuit, rien de plus** : changement immédiat, sans voile, sans message
+(« Bonsoir »), sans animation d'icône, sans étoiles, lucioles, halo ni lueur (retirés le 2026-11-29, trop
+« IA » pour une institution).
 
 ## Typographie
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 
 type Theme = "light" | "dark";
@@ -14,6 +14,7 @@ function subscribe(cb: () => void) {
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   return () => mo.disconnect();
 }
+/** Applique le thème immédiatement, sans animation. */
 function apply(t: Theme) {
   document.documentElement.dataset.theme = t;
   try {
@@ -21,64 +22,6 @@ function apply(t: Theme) {
   } catch {
     /* navigation privée : le choix ne sera pas mémorisé */
   }
-}
-
-/** Transitions de couleur actives seulement après le premier rendu (jamais au chargement). */
-function useThemeReady() {
-  useEffect(() => {
-    const id = requestAnimationFrame(() => document.documentElement.classList.add("theme-ready"));
-    return () => cancelAnimationFrame(id);
-  }, []);
-}
-
-let busy = false;
-
-/**
- * Change de thème avec un voile « coucher / lever de soleil » qui s'ouvre depuis le bouton touché :
- * le thème est appliqué sous le voile à 700 ms, puis le voile s'efface (≈ 1,2 s en tout).
- * Sans voile si l'utilisateur limite les animations.
- */
-function switchTheme(to: Theme, from?: HTMLElement | null) {
-  if (busy || read() === to) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return apply(to);
-  busy = true;
-  const night = to === "dark";
-  const r = from?.getBoundingClientRect();
-  const at = r ? `${Math.round(r.left + r.width / 2)}px ${Math.round(r.top + r.height / 2)}px` : "50% 0px";
-  const big = innerWidth >= 1024;
-
-  const veil = document.createElement("div");
-  veil.className = "theme-veil";
-  veil.dataset.to = to;
-  veil.setAttribute("aria-hidden", "true");
-  veil.style.clipPath = `circle(0px at ${at})`;
-  const box = document.createElement("div");
-  box.className = "theme-veil-sky";
-  const orb = document.createElement("span");
-  orb.className = "theme-veil-orb";
-  orb.style.width = orb.style.height = big ? "150px" : "110px";
-  const word = document.createElement("span");
-  word.className = "theme-veil-word";
-  word.style.fontSize = big ? "76px" : "58px";
-  word.textContent = night ? "Bonsoir." : "Bonjour.";
-  box.append(orb, word);
-  veil.appendChild(box);
-  document.body.appendChild(veil);
-
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      veil.style.clipPath = `circle(150vmax at ${at})`;
-      veil.dataset.stage = "1";
-    }),
-  );
-  window.setTimeout(() => {
-    apply(to);
-    veil.dataset.stage = "2";
-  }, 700);
-  window.setTimeout(() => {
-    veil.remove();
-    busy = false;
-  }, 1250);
 }
 
 const Sun = ({ size = 16, stroke = false }: { size?: number; stroke?: boolean }) => (
@@ -111,17 +54,15 @@ const Moon = ({ size = 16, stroke = false }: { size?: number; stroke?: boolean }
 /** Sélecteur jour / nuit (soleil, lune), à la manière d'un interrupteur segmenté. */
 export function ThemeToggle({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
-  useThemeReady();
   const btn = (t: Theme, label: string, icon: React.ReactNode) => (
     <button
       type="button"
-      onClick={(e) => switchTheme(t, e.currentTarget)}
+      onClick={() => apply(t)}
       aria-pressed={theme === t}
       aria-label={label}
       title={label}
-      data-mode={t}
       className={cn(
-        "grid size-9 cursor-pointer place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300",
+        "grid size-9 cursor-pointer place-items-center rounded-full",
         theme === t
           ? onDark
             ? "bg-sand text-ink"
@@ -137,7 +78,7 @@ export function ThemeToggle({ className, onDark = false }: { className?: string;
       role="group"
       aria-label="Thème d'affichage"
       className={cn(
-        "theme-toggle flex items-center gap-0.5 rounded-full border-[1.5px] border-current p-[3px] transition-[border-color] duration-400",
+        "flex items-center gap-0.5 rounded-full border-[1.5px] border-current p-[3px]",
         className,
       )}
     >
@@ -147,28 +88,22 @@ export function ThemeToggle({ className, onDark = false }: { className?: string;
   );
 }
 
-/** Bouton rond unique jour ⇄ nuit (en-tête de l'application mobile), icône en morphose. */
+/** Bouton rond unique jour ⇄ nuit (en-tête de l'application mobile). */
 export function ThemeSwitch({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
-  useThemeReady();
   const dark = theme === "dark";
   return (
     <button
       type="button"
-      onClick={(e) => switchTheme(dark ? "light" : "dark", e.currentTarget)}
+      onClick={() => apply(dark ? "light" : "dark")}
       aria-label={dark ? "Passer en mode jour" : "Passer en mode nuit"}
       title={dark ? "Mode jour" : "Mode nuit"}
       className={cn(
-        "theme-switch relative grid size-11 flex-none cursor-pointer place-items-center rounded-full border-[1.5px] border-sand/45 text-sand",
+        "grid size-11 flex-none cursor-pointer place-items-center rounded-full border-[1.5px] border-sand/45 text-sand",
         className,
       )}
     >
-      <span className="theme-morph" data-on={!dark || undefined}>
-        <Moon size={20} stroke />
-      </span>
-      <span className="theme-morph" data-on={dark || undefined} data-rev="">
-        <Sun size={20} stroke />
-      </span>
+      {dark ? <Sun size={20} stroke /> : <Moon size={20} stroke />}
     </button>
   );
 }

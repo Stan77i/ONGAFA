@@ -31,7 +31,7 @@ function info(slug: string, name: string) {
   if (slug === "nzi")
     return {
       status: "active" as const,
-      eyebrow: "AFA — Implantée",
+      eyebrow: "AFA · Implantée",
       name: "Région du N'Zi",
       text: "Zone de naissance d'AFA. Plantations de manioc, unités de transformation et coopératives accompagnées dans une dizaine de sous-préfectures.",
       cta: { label: "Voir le bilan", href: "/a-propos#realisations" },
@@ -39,7 +39,7 @@ function info(slug: string, name: string) {
   if (slug === "nawa")
     return {
       status: "upcoming" as const,
-      eyebrow: "AFA — Prochaine étape",
+      eyebrow: "AFA · Prochaine étape",
       name: "Région de la Nawa",
       text: "Chef-lieu : Soubré. Première étape du déploiement national annoncé par AFA.",
       note: "Vous le saurez ici.",

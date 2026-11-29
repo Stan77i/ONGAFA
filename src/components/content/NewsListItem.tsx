@@ -64,7 +64,7 @@ export function NewsListItem({
           {alt ? (
             <>
               <p className="text-center text-[13px] font-extrabold tracking-[0.14em] text-accent-text uppercase">
-                — {kicker} —
+                {kicker}
               </p>
               <h3 className="text-center text-[clamp(26px,2.6vw,38px)] leading-[1.02] font-black tracking-[-0.035em] [text-wrap:balance]">
                 {item.title}
@@ -106,7 +106,7 @@ export function NewsListItem({
             rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-extrabold text-[#1d2417] underline decoration-[#59883c] decoration-2 underline-offset-4 after:absolute after:inset-0"
           >
-            Lire l&apos;article sur {item.source.split(" — ")[0]} <span aria-hidden="true">{"↗\uFE0E"}</span>
+            Lire l&apos;article sur {item.source.split(" · ")[0]} <span aria-hidden="true">{"↗\uFE0E"}</span>
             <span className="sr-only"> (ouvre le site de la source dans un nouvel onglet)</span>
           </a>
         </div>

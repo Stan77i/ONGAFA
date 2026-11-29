@@ -100,7 +100,7 @@ export function SiteMenu({
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              aria-label={`${site.shortName} — accueil`}
+              aria-label={`${site.shortName}, accueil`}
               className="flex items-center gap-2.5 rounded-full"
             >
               <Image

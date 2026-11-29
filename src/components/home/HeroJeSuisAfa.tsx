@@ -478,12 +478,8 @@ export function HeroJeSuisAfa({ header }: { header: ReactNode }) {
           {/* b — accroche et appels */}
           <div className="relative z-[1] mt-6 flex flex-col gap-[22px] self-end [grid-area:b] min-[1100px]:mt-0">
             <p className="m-0 flex flex-col items-start pl-[clamp(0px,8vw,140px)] text-[clamp(26px,3.3vw,52px)] leading-[0.98] font-extrabold tracking-[-0.015em] uppercase">
-              <span className="flex items-center gap-[0.18em]">
-                Des femmes <BigArrow up />
-              </span>
-              <span className="flex items-center gap-[0.18em]">
-                <BigArrow /> qui font pousser
-              </span>
+              <span>Des femmes</span>
+              <span>qui font pousser</span>
               <span className="flex items-center gap-[0.25em]">
                 l&apos;
                 <span className="relative isolate">
@@ -492,23 +488,7 @@ export function HeroJeSuisAfa({ header }: { header: ReactNode }) {
                 </span>
               </span>
             </p>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <a
-                href="#histoire"
-                className="flex min-h-12 flex-col justify-end gap-2.5 text-[11.5px] font-bold tracking-[0.08em] uppercase"
-              >
-                <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true" className="anim-bob">
-                  <path
-                    d="M13 2 V31 M3 21 L13 31 L23 21"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                <span>Défiler pour explorer</span>
-              </a>
+            <div className="flex flex-wrap items-end justify-end gap-6">
               <div className="flex max-w-[260px] flex-col gap-2">
                 <p className="m-0 text-[12px] leading-[1.35] font-bold tracking-[0.04em] uppercase">
                   ONG ivoirienne reconnue depuis 2016, présidée par l&apos;Honorable N&apos;ZI N&apos;DA
@@ -545,21 +525,6 @@ export function HeroJeSuisAfa({ header }: { header: ReactNode }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function BigArrow({ up = false }: { up?: boolean }) {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className="size-[0.82em] flex-none">
-      <path
-        d={up ? "M20 36 V5 M8 16 L20 4 L32 16" : "M20 4 V35 M8 24 L20 36 L32 24"}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }
 

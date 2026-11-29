@@ -40,7 +40,7 @@ const toEntry = (r: Row): NewsEntry => ({
   excerpt: r.excerpt,
   url: r.url,
   publishedAt: r.published_at,
-  source: r.news_sources?.name ?? "Source externe",
+  source: (r.news_sources?.name ?? "Source externe").replaceAll(" — ", " · "),
   category: r.categories,
   crops: r.news_item_crops.map((c) => c.crops).filter((c): c is Option => c !== null),
 });
@@ -119,7 +119,7 @@ export async function getNewsSources(): Promise<{ name: string; siteUrl: string 
     .select("name, site_url")
     .eq("active", true)
     .order("name");
-  return (data ?? []).map((s) => ({ name: s.name, siteUrl: s.site_url }));
+  return (data ?? []).map((s) => ({ name: s.name.replaceAll(" — ", " · "), siteUrl: s.site_url }));
 }
 
 export type PriceEntry = {

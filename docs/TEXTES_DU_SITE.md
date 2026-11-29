@@ -141,7 +141,7 @@ Descriptions courtes des pages dans les résultats :
 Étiquette par défaut des fils : « Ce que fait AFA ».
 
 **Accroche** : « Des femmes qui font pousser l'avenir »
-**Bas de l'écran** : « Défiler pour explorer » · « ONG ivoirienne reconnue depuis 2016, présidée par
+**Bas de l'écran** : « ONG ivoirienne reconnue depuis 2016, présidée par
 l'Honorable N'ZI N'DA AFFOUÉ Éliane. » · bouton **Rejoindre AFA**
 **Titre lu par les moteurs et les lecteurs d'écran** : « Je suis AFA, je suis la Côte d'Ivoire : des
 femmes qui font pousser l'avenir. »

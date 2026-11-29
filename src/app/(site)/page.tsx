@@ -42,26 +42,11 @@ export default async function HomePage() {
     <>
       <HeroJeSuisAfa header={<SiteHeader variant="home" current="/" />} />
 
-      {/* 02 — Devise */}
+      {/* 02 · Devise */}
       <Panel id="histoire" tone="sand" label="Notre devise" bare className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-[clamp(20px,3vw,48px)] px-[clamp(20px,4vw,64px)] pt-[clamp(24px,4vw,64px)] pb-[clamp(20px,3vw,40px)]">
           <div className="flex max-w-[300px] flex-[1_1_230px] flex-col justify-between gap-[18px] self-stretch">
             <div className="flex items-start gap-2.5">
-              <svg
-                width="30"
-                height="30"
-                viewBox="0 0 30 30"
-                aria-hidden="true"
-                className="-mt-1.5 flex-none"
-              >
-                <path
-                  d="M15 2 V9 M4 8 L10 13 M26 8 L20 13 M2 20 H9"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
               <div className="flex flex-col gap-2">
                 <p className="text-[16px] leading-normal">
                   Depuis le 3 juin 2016, l&apos;ONG {site.name} structure la filière manioc, de la plantation
@@ -149,12 +134,12 @@ export default async function HomePage() {
         </div>
       </Panel>
 
-      {/* 03 — Domaines */}
+      {/* 03 · Domaines */}
       <Panel tone="cream" labelledBy="t-domaines">
         <SectionHead
           id="t-domaines"
           tone="cream"
-          eyebrow="03 — Ce que fait AFA"
+          eyebrow="03 · Ce que fait AFA"
           title="Le manioc d'abord. Et tout ce qui permet d'en vivre."
           maxWidth="760px"
           action={
@@ -232,12 +217,12 @@ export default async function HomePage() {
         </ul>
       </Panel>
 
-      {/* 04 — Chaîne de valeur */}
+      {/* 04 · Chaîne de valeur */}
       <Panel frameClassName="app-flat" tone="forest" labelledBy="t-chaine" className="overflow-hidden">
         <SectionHead
           id="t-chaine"
           tone="forest"
-          eyebrow="04 — Filière manioc"
+          eyebrow="04 · Filière manioc"
           title={
             <>
               Du champ aux produits finis,{" "}
@@ -270,11 +255,11 @@ export default async function HomePage() {
         </ul>
       </Panel>
 
-      {/* 05 — Carte (aperçu vivant) */}
+      {/* 05 · Carte (aperçu vivant) */}
       <Panel tone="night" labelledBy="t-carte" bare className="min-h-[max(640px,88svh)] overflow-hidden">
         <AfaMap mode="teaser" className="absolute inset-0" />
         <div className="pointer-events-none relative z-[2] flex max-w-[560px] flex-col gap-[18px] px-[clamp(20px,4vw,64px)] py-[clamp(28px,4.5vw,72px)] max-sm:bg-[linear-gradient(rgba(20,26,16,.92),rgba(20,26,16,.6)_75%,transparent)]">
-          <p className="eyebrow text-mint">05 — Déploiement national</p>
+          <p className="eyebrow text-mint">05 · Déploiement national</p>
           <h2 id="t-carte" className="h-section text-white">
             Du N&apos;Zi à toute la Côte d&apos;Ivoire.
           </h2>
@@ -321,14 +306,14 @@ export default async function HomePage() {
         </Panel>
       )}
 
-      {/* 06 — Rejoindre */}
+      {/* 06 · Rejoindre */}
       <Panel
         tone="orange"
         labelledBy="t-rejoindre"
         className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-[clamp(28px,4vw,64px)] overflow-hidden py-[clamp(32px,5vw,80px)]"
       >
         <div className="relative flex flex-col gap-5">
-          <p className="eyebrow">06 — Le réseau AFA</p>
+          <p className="eyebrow">06 · Le réseau AFA</p>
           <h2 id="t-rejoindre" className="ink-title text-[clamp(76px,11vw,190px)]">
             Et vous<span className="ml-[0.12em]">?</span>
           </h2>

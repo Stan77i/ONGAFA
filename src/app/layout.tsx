@@ -11,7 +11,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.shortName} — ${site.name}`,
+    default: `${site.shortName} · ${site.name}`,
     template: `%s | ${site.shortName}`,
   },
   description: `${site.name} (${site.shortName}) : autonomisation des femmes rurales, filière manioc et vivrier en ${site.country}. ${site.slogan}.`,

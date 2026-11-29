@@ -32,7 +32,7 @@ const heroSpots: StorySpot[] = [
   },
   {
     x: 47,
-    y: 61,
+    y: 37,
     lx: -36,
     ly: 46,
     bend: -60,
@@ -113,7 +113,7 @@ export default function AboutPage() {
         className="grid gap-[clamp(28px,4vw,64px)] lg:grid-cols-2"
       >
         <div className="flex flex-col gap-3.5">
-          <p className="eyebrow text-accent-text">01 — Notre histoire</p>
+          <p className="eyebrow text-accent-text">01 · Notre histoire</p>
           <h2 id="t-histoire" className="h-section">
             Née dans le N&apos;Zi en 2016.
           </h2>
@@ -191,7 +191,7 @@ export default function AboutPage() {
           head={
             <SectionHead
               id="t-objet"
-              eyebrow="02 — Notre objet"
+              eyebrow="02 · Notre objet"
               title="Ce pour quoi AFA a été créée."
               intro={<p className="text-[16px]">Extrait de l&apos;objet de l&apos;association.</p>}
               className="mb-0!"
@@ -204,7 +204,7 @@ export default function AboutPage() {
         <SectionHead
           id="t-realisations"
           tone="forest"
-          eyebrow="03 — Nos réalisations"
+          eyebrow="03 · Nos réalisations"
           title="Le bilan d'AFA dans le N'Zi."
           intro="Résultats obtenus après une dizaine d'années d'activité, tels que déclarés par l'ONG."
         />
@@ -235,7 +235,7 @@ export default function AboutPage() {
       <Panel id="perspectives" tone="sand" labelledBy="t-perspectives">
         <SectionHead
           id="t-perspectives"
-          eyebrow="04 — Nos perspectives"
+          eyebrow="04 · Nos perspectives"
           maxWidth="880px"
           title="Structurer toute la filière manioc."
           intro="Après le N'Zi, AFA prévoit de se déployer dans la Nawa puis progressivement dans les autres régions, en travaillant sur toute la chaîne de valeur avec les structures d'encadrement du secteur."
@@ -277,7 +277,7 @@ export default function AboutPage() {
         className="grid items-center gap-[clamp(28px,4vw,64px)] lg:grid-cols-2"
       >
         <div className="flex flex-col gap-3.5">
-          <p className="eyebrow text-accent-text">05 — Gouvernance</p>
+          <p className="eyebrow text-accent-text">05 · Gouvernance</p>
           <h2 id="t-gouvernance" className="h-section">
             La présidence de l&apos;ONG.
           </h2>

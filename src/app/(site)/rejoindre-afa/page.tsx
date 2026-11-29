@@ -109,7 +109,7 @@ export default function JoinPage() {
           </p>
         </div>
         <div className="mb-[clamp(28px,3.5vw,40px)] flex max-w-[820px] flex-col gap-3.5">
-          <p className="eyebrow text-accent-text">01 — Qui peut rejoindre le réseau</p>
+          <p className="eyebrow text-accent-text">01 · Qui peut rejoindre le réseau</p>
           <h2 id="t-profils" className="h-section">
             Vous êtes…
           </h2>

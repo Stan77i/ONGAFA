@@ -138,7 +138,7 @@ export default function CassavaPage() {
         <SectionHead
           id="t-chaine"
           tone="forest"
-          eyebrow="01 — Chaîne de valeur"
+          eyebrow="01 · Chaîne de valeur"
           title="Du champ à l'autonomie des producteurs."
           intro="AFA veut agir à chaque étape, pour que la valeur créée par le manioc profite d'abord à celles et ceux qui le cultivent."
         />
@@ -149,7 +149,7 @@ export default function CassavaPage() {
       <Panel id="categories" tone="sand" labelledBy="t-categories">
         <SectionHead
           id="t-categories"
-          eyebrow="02 — Bien le connaître"
+          eyebrow="02 · Bien le connaître"
           maxWidth="880px"
           title={
             <>
@@ -228,7 +228,7 @@ export default function CassavaPage() {
       >
         <SectionHead
           id="t-varietes"
-          eyebrow="03 — Variétés"
+          eyebrow="03 · Variétés"
           maxWidth="760px"
           title="Les variétés cultivées en Côte d'Ivoire."
           intro={
@@ -242,7 +242,7 @@ export default function CassavaPage() {
 
       <Panel frameClassName="app-flat" id="usages" tone="orange" labelledBy="t-usages">
         <div className="mb-[clamp(28px,3.5vw,48px)] flex max-w-[820px] flex-col gap-3.5">
-          <p className="eyebrow">04 — Dans l&apos;assiette</p>
+          <p className="eyebrow">04 · Dans l&apos;assiette</p>
           <h2 id="t-usages" className="ink-title text-[clamp(56px,7vw,120px)] leading-[0.95] app:text-[56px]">
             Bon appétit.
           </h2>
@@ -269,7 +269,7 @@ export default function CassavaPage() {
       <Panel id="derives" tone="sand" labelledBy="t-derives">
         <SectionHead
           id="t-derives"
-          eyebrow="05 — Transformation"
+          eyebrow="05 · Transformation"
           maxWidth="880px"
           title="Une plante, des dizaines de produits."
           intro="Le manioc ne nourrit pas seulement : son amidon entre dans des médicaments et des cosmétiques, et chaque partie de la plante peut être valorisée."
