@@ -1076,6 +1076,13 @@ html[data-theme="dark"] .afa-search {
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
 }
+/* Application : rien ne flotte de haut en bas (maquette mobile). */
+@media (width < 64rem) {
+  [data-device="mobile"] .anim-bob,
+  [data-device="mobile"] .anim-float {
+    animation: none;
+  }
+}
 /* Lancement + présentation : affichés dès le premier rendu (pas de flash du site derrière). */
 .afa-intro {
   display: none;

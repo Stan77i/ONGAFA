@@ -143,6 +143,24 @@ const SCENES: SceneDef[] = [
     ],
   },
 ];
+/** Téléphone : position des fiches (unités 700×860), maquette de l'app mobile. */
+const MOBILE_LABELS: Record<string, [number, number][]> = {
+  houe: [
+    [12, 70],
+    [410, 610],
+  ],
+  groupe: [
+    [12, 40],
+    [410, 20],
+    [410, 150],
+  ],
+  casquette: [
+    [12, 60],
+    [410, 420],
+  ],
+};
+const MOBILE_CARD_W = 280;
+
 const WORDS_PER_SCENE = 4;
 
 type Status = "org" | "active" | "upcoming" | "later" | "country" | "people";
@@ -567,55 +585,67 @@ function SceneLayer({
   // Mobile : la feuille reste dans le cadre (la maquette la faisait déborder à gauche).
   const px = compact ? Math.max(p.x, 24) : p.x;
   const scale = compact ? Math.min(1, 560 / p.w) : 1;
+  /** Fiche j : position, et point d'ancrage du fil (bord le plus proche de la fiche sur téléphone). */
+  const label = (spot: Spot, j: number) => {
+    const m = compact ? MOBILE_LABELS[sc.key]?.[j] : undefined;
+    if (!m) return { lx: spot.lx, ly: spot.ly, ax: spot.lx + 22, ay: spot.ly + 50, bend: spot.bend };
+    const [lx, ly] = m;
+    const right = spot.x > lx + MOBILE_CARD_W / 2;
+    return { lx, ly, ax: right ? lx + MOBILE_CARD_W : lx, ay: ly + 45, bend: right ? 60 : -60 };
+  };
 
   return (
     <>
-      {!compact &&
-        sc.spots.map((spot, j) => {
-          const ax = spot.lx + 22;
-          const ay = spot.ly + 50;
-          const c1x = spot.x + spot.bend;
-          const c1y = spot.y - (spot.y - ay) * 0.45;
-          const c2x = ax + spot.bend * 0.25;
-          const c2y = ay + (spot.y - ay) * 0.55;
-          const d = `M${spot.x},${spot.y} C${c1x},${c1y} ${c2x},${c2y} ${ax},${ay}`;
-          const lit = hov === j || open === j;
-          return (
-            <g key={`t${j}`} className={lit ? "hero-thread is-lit" : "hero-thread"}>
-              <path
-                id={`thr-${k}-${j}`}
-                d={d}
-                fill="none"
-                strokeDasharray="1"
-                pathLength={1}
-                strokeDashoffset={1}
-                vectorEffect="non-scaling-stroke"
-                style={{
-                  animation: `afaDraw ${0.9 * f}s ${(1.7 + j * 0.3) * f}s cubic-bezier(.6,0,.3,1) forwards`,
+      {sc.spots.map((spot, j) => {
+        const { ax, ay, bend } = label(spot, j);
+        const c1x = spot.x + bend;
+        const c1y = spot.y - (spot.y - ay) * 0.45;
+        const c2x = ax + bend * 0.25;
+        const c2y = ay + (spot.y - ay) * 0.55;
+        const d = `M${spot.x},${spot.y} C${c1x},${c1y} ${c2x},${c2y} ${ax},${ay}`;
+        const lit = hov === j || open === j;
+        return (
+          <g key={`t${j}`} className={lit ? "hero-thread is-lit" : "hero-thread"}>
+            <path
+              id={`thr-${k}-${j}`}
+              d={d}
+              fill="none"
+              strokeDasharray="1"
+              pathLength={1}
+              strokeDashoffset={1}
+              vectorEffect="non-scaling-stroke"
+              style={{
+                animation: `afaDraw ${0.9 * f}s ${(1.7 + j * 0.3) * f}s cubic-bezier(.6,0,.3,1) forwards`,
+              }}
+            />
+            {/* Lumière qui part du corps vers l'étiquette, en boucle, décalée d'un fil à l'autre */}
+            <circle r={4.5} className="hero-thread-dot">
+              <animateMotion
+                ref={(el) => {
+                  motions.current[j] = el as SVGAnimateMotionElement | null;
                 }}
-              />
-              {/* Lumière qui part du corps vers l'étiquette, en boucle, décalée d'un fil à l'autre */}
-              <circle r={4.5} className="hero-thread-dot">
-                <animateMotion
-                  ref={(el) => {
-                    motions.current[j] = el as SVGAnimateMotionElement | null;
-                  }}
-                  dur="2.4s"
-                  begin="indefinite"
-                  repeatCount="indefinite"
-                  calcMode="spline"
-                  keyTimes="0;1"
-                  keySplines=".45 0 .25 1"
-                >
-                  <mpath href={`#thr-${k}-${j}`} />
-                </animateMotion>
-              </circle>
-            </g>
-          );
-        })}
+                dur="2.4s"
+                begin="indefinite"
+                repeatCount="indefinite"
+                calcMode="spline"
+                keyTimes="0;1"
+                keySplines=".45 0 .25 1"
+              >
+                <mpath href={`#thr-${k}-${j}`} />
+              </animateMotion>
+            </circle>
+          </g>
+        );
+      })}
 
       <g transform={`translate(${px},${p.y}) rotate(${p.rot}) scale(${scale})`} aria-hidden="true">
-        <g style={{ animation: `afaFloat 7s ${2.4 * f}s ease-in-out infinite`, willChange: "transform" }}>
+        <g
+          style={
+            compact
+              ? undefined
+              : { animation: `afaFloat 7s ${2.4 * f}s ease-in-out infinite`, willChange: "transform" }
+          }
+        >
           <g
             style={{
               animation: `afaPaper ${0.6 * f}s ${0.2 * f}s cubic-bezier(.2,.8,.2,1) both`,
@@ -738,45 +768,56 @@ function SceneLayer({
         );
       })}
 
-      {!compact &&
-        sc.spots.map((spot, j) => {
-          const on = open === j;
-          return (
-            <foreignObject
-              key={`l${j}`}
-              x={spot.lx}
-              y={spot.ly}
-              width={270}
-              height={230}
-              style={{ overflow: "visible", pointerEvents: "none" }}
-              aria-hidden="true"
+      {sc.spots.map((spot, j) => {
+        const on = open === j;
+        const { lx, ly } = label(spot, j);
+        return (
+          <foreignObject
+            key={`l${j}`}
+            x={lx}
+            y={ly}
+            width={compact ? MOBILE_CARD_W : 270}
+            height={230}
+            style={{ overflow: "visible", pointerEvents: "none" }}
+            aria-hidden="true"
+          >
+            <div
+              onClick={() => setOpen(on ? null : j)}
+              onPointerEnter={() => setHov(j)}
+              onPointerLeave={() => setHov(null)}
+              className={
+                compact
+                  ? "inline-flex max-w-[280px] cursor-pointer flex-col gap-1 rounded-[18px] border-2 border-ink px-4 pt-2.5 pb-3 font-sans shadow-[0_6px_0_rgba(29,36,23,.9)] [overflow-wrap:anywhere] transition-colors duration-[250ms]"
+                  : "inline-flex max-w-[260px] cursor-pointer flex-col gap-1.5 rounded-[18px] border-2 border-ink px-4 pt-2.5 pb-3 font-sans shadow-[0_6px_0_rgba(29,36,23,.9)] transition-colors duration-[250ms]"
+              }
+              style={{
+                background: on ? INK : "var(--hcard,#f7f2e8)",
+                color: on ? "#f7f2e8" : INK,
+                animation: `afaPop .5s ${(2.7 + j * 0.35) * f}s both`,
+                pointerEvents: "auto",
+              }}
             >
-              <div
-                onClick={() => setOpen(on ? null : j)}
-                onPointerEnter={() => setHov(j)}
-                onPointerLeave={() => setHov(null)}
-                className="inline-flex max-w-[260px] cursor-pointer flex-col gap-1.5 rounded-[18px] border-2 border-ink px-4 pt-2.5 pb-3 font-sans shadow-[0_6px_0_rgba(29,36,23,.9)] transition-colors duration-[250ms]"
-                style={{
-                  background: on ? INK : "var(--hcard,#f7f2e8)",
-                  color: on ? "#f7f2e8" : INK,
-                  animation: `afaPop .5s ${(2.7 + j * 0.35) * f}s both`,
-                  pointerEvents: "auto",
-                }}
+              <span
+                className={`font-bold tracking-[0.1em] uppercase opacity-75 ${compact ? "text-[19px]" : "text-[13px]"}`}
               >
-                <span className="text-[13px] font-bold tracking-[0.1em] uppercase opacity-75">
-                  {spot.tag ?? "Ce que fait AFA"}
+                {spot.tag ?? "Ce que fait AFA"}
+              </span>
+              <span
+                className={`leading-[1.05] font-extrabold tracking-[-0.02em] ${compact ? "text-[26px]" : "text-[25px]"}`}
+              >
+                {spot.t}
+              </span>
+              {/* Téléphone : le détail s'ouvre dans la fiche encre en bas de la scène. */}
+              {on && !compact && <span className="text-[17px] leading-[1.35]">{spot.d}</span>}
+              {on && !compact && spot.src && (
+                <span className="text-[13px] opacity-80">
+                  {results.period} · Source : {results.source}
                 </span>
-                <span className="text-[25px] leading-[1.05] font-extrabold tracking-[-0.02em]">{spot.t}</span>
-                {on && <span className="text-[17px] leading-[1.35]">{spot.d}</span>}
-                {on && spot.src && (
-                  <span className="text-[13px] opacity-80">
-                    {results.period} · Source : {results.source}
-                  </span>
-                )}
-              </div>
-            </foreignObject>
-          );
-        })}
+              )}
+            </div>
+          </foreignObject>
+        );
+      })}
     </>
   );
 }

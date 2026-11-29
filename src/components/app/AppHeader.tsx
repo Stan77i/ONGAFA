@@ -6,6 +6,7 @@ import { useSyncExternalStore } from "react";
 import { links, menuNav } from "@/config/navigation";
 import { site } from "@/config/site";
 import { SiteMenu } from "@/components/layout/SiteMenu";
+import { ThemeSwitch } from "@/components/theme/ThemeToggle";
 
 /** Sous-écrans : bouton retour vers leur onglet. */
 const PARENT: Record<string, string> = {
@@ -44,7 +45,7 @@ export function AppHeader() {
   return (
     <div className="fixed inset-x-0 top-0 z-50 hidden flex-col bg-ink pt-[calc(env(safe-area-inset-top)+8px)] text-sand app:flex">
       <header
-        className="flex items-center gap-2.5 px-3 pb-2"
+        className="flex items-center gap-2 px-3 pb-2"
         style={{ "--hfg": "#f7f2e8" } as React.CSSProperties}
       >
         {parent ? (
@@ -81,11 +82,12 @@ export function AppHeader() {
         {path !== links.join && (
           <Link
             href={links.join}
-            className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-[14px] font-extrabold text-ink"
+            className="inline-flex min-h-11 items-center rounded-full bg-accent px-3.5 text-[14px] font-extrabold text-ink"
           >
             Rejoindre
           </Link>
         )}
+        <ThemeSwitch />
         <SiteMenu current={path} alwaysVisible appButton />
       </header>
       {!online && (
