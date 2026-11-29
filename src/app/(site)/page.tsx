@@ -1,6 +1,5 @@
 import { DomainMedallion } from "@/components/afa/DomainMedallion";
 import { PilePliante } from "@/components/afa/PilePliante";
-import { cn } from "@/lib/cn";
 import Link from "next/link";
 import { Arrow } from "@/components/afa/icons";
 import { Declared, Notebook, Panel, PillLink, SectionHead } from "@/components/afa/ui";
@@ -149,8 +148,8 @@ export default async function HomePage() {
             </PillLink>
           }
         />
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <li className="md:col-span-2">
+        <ul className="flex flex-col gap-4">
+          <li>
             <Link
               href={featured.slug === "manioc" ? "/manioc" : "/actions"}
               className="afa-card sticker group grid h-full grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] gap-[clamp(20px,3vw,48px)] bg-forest p-[clamp(24px,3vw,40px)] text-sand"
@@ -198,32 +197,18 @@ export default async function HomePage() {
               </div>
             </Link>
           </li>
-          {/* Téléphone : les autres domaines rangés en pile pliante. */}
-          <li className="hidden md:col-span-2 app:block">
+          {/* Les autres domaines rangés en pile pliante (téléphone et ordinateur). */}
+          <li>
             <PilePliante
               ouvertParDefaut={null}
               plis={others.map((d) => ({
                 id: d.slug,
                 titre: d.title,
-                visuel: <DomainMedallion slug={d.slug} className="size-12" />,
-                contenu: <p className="text-[16px] leading-normal">{d.text}</p>,
+                visuel: <DomainMedallion slug={d.slug} className="size-12 lg:size-[72px]" />,
+                contenu: <p className="max-w-[62ch] text-[16px] leading-normal lg:text-[19px]">{d.text}</p>,
               }))}
             />
           </li>
-          {others.map((d, i) => (
-            <li
-              key={d.slug}
-              className={cn("app:hidden", i === others.length - 1 && "md:col-span-2 lg:col-span-1")}
-            >
-              <div className="afa-card sticker flex h-full flex-col gap-3 bg-white p-6">
-                <DomainMedallion slug={d.slug} className="size-[88px]" />
-                <h3 className="mt-2 text-[23px] leading-[1.1] font-extrabold tracking-[-0.02em]">
-                  {d.title}
-                </h3>
-                <p className="text-[16px] leading-normal text-ink-soft">{d.text}</p>
-              </div>
-            </li>
-          ))}
         </ul>
       </Panel>
 

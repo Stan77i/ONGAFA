@@ -24,8 +24,8 @@ const TEINTES = [
 
 /**
  * Pile pliante : cartes teintées qui se chevauchent, une seule ouverte à la fois. Toucher l'en-tête
- * d'une carte l'ouvre, toucher la carte ouverte la referme. Pensée pour le téléphone : la page reste
- * courte, chaque bloc se déplie à la demande.
+ * d'une carte l'ouvre, toucher la carte ouverte la referme. Téléphone et ordinateur (en grand) : la page
+ * reste courte, chaque bloc se déplie à la demande.
  */
 export function PilePliante({
   plis,
@@ -51,8 +51,8 @@ export function PilePliante({
           <li
             key={p.id}
             className={cn(
-              "relative rounded-[26px] shadow-[0_-10px_26px_-16px_rgba(11,15,8,.45)]",
-              i > 0 && "-mt-[24px] pt-[24px]",
+              "relative rounded-[26px] shadow-[0_-10px_26px_-16px_rgba(11,15,8,.45)] lg:rounded-[34px]",
+              i > 0 && "-mt-[24px] pt-[24px] lg:-mt-[30px] lg:pt-[30px]",
             )}
             style={{ zIndex: plis.length - i, backgroundColor: t.bg, color: t.fg }}
           >
@@ -63,14 +63,14 @@ export function PilePliante({
                 aria-controls={panneau}
                 onClick={() => setOuvert(ouv ? null : p.id)}
                 className={cn(
-                  "flex min-h-[72px] w-full cursor-pointer items-center gap-3.5 px-[18px] text-left transition-[padding] duration-500 ease-[cubic-bezier(.2,.85,.2,1)]",
-                  ouv ? "pt-5 pb-3" : "py-3.5",
+                  "flex min-h-[72px] w-full cursor-pointer items-center gap-3.5 px-[18px] text-left transition-[padding] duration-500 ease-[cubic-bezier(.2,.85,.2,1)] lg:min-h-[104px] lg:gap-6 lg:px-10",
+                  ouv ? "pt-5 pb-3 lg:pt-8 lg:pb-4" : "py-3.5 lg:py-5",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "grid size-10 flex-none place-items-center rounded-full text-[15px] font-extrabold tabular-nums transition-colors duration-500",
+                    "grid size-10 flex-none place-items-center rounded-full text-[15px] font-extrabold tabular-nums transition-colors duration-500 lg:size-14 lg:text-[19px]",
                     ouv ? "bg-sand text-ink" : "bg-ink text-sand",
                   )}
                 >
@@ -80,12 +80,18 @@ export function PilePliante({
                   <span
                     className={cn(
                       "font-extrabold tracking-[-0.02em] transition-[font-size] duration-500",
-                      ouv ? "text-[26px] leading-[1.05]" : "text-[19px] leading-[1.15]",
+                      ouv
+                        ? "text-[26px] leading-[1.05] lg:text-[44px]"
+                        : "text-[19px] leading-[1.15] lg:text-[28px]",
                     )}
                   >
                     {p.titre}
                   </span>
-                  {p.sous && <span className="mt-0.5 text-[14px] leading-snug font-semibold">{p.sous}</span>}
+                  {p.sous && (
+                    <span className="mt-0.5 text-[14px] leading-snug font-semibold lg:text-[16px]">
+                      {p.sous}
+                    </span>
+                  )}
                 </span>
                 {p.visuel && (
                   <span
@@ -107,7 +113,7 @@ export function PilePliante({
               )}
             >
               <div id={panneau} className="overflow-hidden" inert={!ouv}>
-                <div className="px-[18px] pt-1 pb-6">{p.contenu}</div>
+                <div className="px-[18px] pt-1 pb-6 lg:pr-10 lg:pb-10 lg:pl-[120px]">{p.contenu}</div>
               </div>
             </div>
           </li>
