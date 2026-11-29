@@ -85,6 +85,7 @@ export function PhotoStory({
   return (
     <div
       ref={box}
+      data-spot
       className={cn("photo-story relative", className)}
       style={{ ["--ps-ink" as string]: ink, ["--ps-lit" as string]: lit } as CSSProperties}
     >

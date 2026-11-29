@@ -71,6 +71,7 @@ export function PilePliante({
           <li
             key={p.id}
             id={p.ancre}
+            data-spot
             className={cn(
               "scroll-mt-24",
               "relative rounded-[26px] shadow-[0_-10px_26px_-16px_rgba(11,15,8,.45)] lg:rounded-[34px]",

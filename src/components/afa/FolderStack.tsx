@@ -71,6 +71,7 @@ export function FolderStack({
   return (
     <div
       ref={ref}
+      data-spot
       className="rm-fast relative mt-[clamp(24px,3vw,40px)] overflow-hidden rounded-b-[22px]"
       style={{ height: TOP + last * STEPX + OPEN + STEPX + (app ? 6 : 10) }}
     >

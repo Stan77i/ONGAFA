@@ -593,6 +593,79 @@ html[data-theme="dark"] .afa-search {
   outline-offset: 0;
 }
 
+/* ───────── Flou au défilement ─────────
+   Chaque bloc d'un panneau arrive flou et se précise en montant (sur les 28 premiers % de l'écran),
+   puis se floute légèrement en sortant par le haut. Navigateurs sans animations liées au défilement :
+   rien ne change. `data-flou="non"` exclut un bloc ; `html[data-flou="off"]` (menu, « Mode flou ») coupe tout. *
+@keyframes afaFlouIn {
+  from {
+    opacity: 0.25;
+    filter: blur(7px);
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@keyframes afaFlouOut {
+  from {
+    opacity: 1;
+    filter: none;
+  }
+  to {
+    opacity: 0.45;
+    filter: blur(4px);
+  }
+}
+@supports (animation-timeline: view()) {
+  html:not([data-flou="off"]) main .panel > :not([data-flou="non"]) {
+    animation:
+      afaFlouIn linear both,
+      afaFlouOut linear forwards;
+    animation-timeline: view(), view();
+    animation-range:
+      cover 0vh cover 28vh,
+      cover calc(100% - 22vh) cover 100%;
+  }
+}
+
+/* ───────── Mise en avant (Spotlight) ─────────
+   Le bloc choisi reste net, le reste se floute et s'efface. `!important` passe devant le flou au
+   défilement (une animation perd face à une déclaration importante). */
+html[data-flou="off"] .spot-dim,
+html[data-flou="off"] .spot-on {
+  filter: none !important;
+  opacity: 1 !important;
+}
+.spot-dim {
+  filter: blur(6px) saturate(0.85) !important;
+  opacity: 0.4 !important;
+  transition:
+    filter 0.35s ease,
+    opacity 0.35s ease;
+}
+.spot-on {
+  position: relative;
+  z-index: 60 !important;
+  isolation: isolate;
+  filter: drop-shadow(0 22px 36px rgba(11, 15, 8, 0.38)) !important;
+  opacity: 1 !important;
+  transition: filter 0.35s ease;
+}
+/* Les parents du bloc choisi restent nets et ne forment pas de contexte d'empilement : le bloc
+   choisi passe ainsi au-dessus de l'en-tête et de la barre basse (z-index 40-50). */
+.spot-path {
+  animation: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-spot-mode] body {
+  background-color: #0b0f08;
+}
+
 /* ───────── Application mobile (PWA) ───────── */
 @keyframes afaScreen {
   from {

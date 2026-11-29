@@ -27,6 +27,7 @@ export function AlerteDepliante({
   return (
     <div
       role="note"
+      data-spot
       className="rm-fast relative mt-4 overflow-hidden rounded-[22px] border-[1.5px] border-[#1d2417] bg-[#1d2417] text-[#f7f2e8] shadow-[0_14px_30px_-18px_rgba(11,15,8,.7)]"
     >
       <button

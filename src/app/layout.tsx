@@ -50,6 +50,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `try{var t=localStorage.getItem("afa:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`,
           }}
         />
+        {/* Mode flou (flou au défilement, mise en avant) : actif sauf si on l'a coupé. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("afa:flou")==="off")document.documentElement.dataset.flou="off"}catch(e){}`,
+          }}
+        />
         <script dangerouslySetInnerHTML={{ __html: deviceScript }} />
       </head>
       <body className="flex min-h-full flex-col">

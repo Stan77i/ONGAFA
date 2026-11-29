@@ -61,7 +61,7 @@ export function DossierOnglets({ fiches, label }: { fiches: Fiche[]; label: stri
   const suiv = fiches[(cur + 1) % fiches.length];
 
   return (
-    <div className="relative">
+    <div data-spot className="relative">
       {fiches.map((x) => (
         <span key={x.id} id={x.id} aria-hidden="true" className="absolute -top-24 block" />
       ))}

@@ -104,7 +104,7 @@ export function SiteHeader({
       </div>
 
       <div className="flex flex-none items-center gap-1 sm:gap-2">
-        <ThemeToggle className="hidden text-(--hfg) xl:flex" />
+        <ThemeToggle withFlou className="hidden text-(--hfg) xl:flex" />
         <SearchButton className="hidden text-(--hfg) hover:bg-(--hring) sm:flex" />
         <NewsBell className="hidden text-(--hfg) sm:block" />
         {variant === "page" && (

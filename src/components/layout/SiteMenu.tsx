@@ -8,7 +8,7 @@ import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { openSearch } from "@/lib/search/client";
 import { NewsBadge } from "@/components/search/NewsBadge";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { FlouToggle, ThemeToggle } from "@/components/theme/ThemeToggle";
 import { OPEN_INSTALL, isStandalone } from "@/components/app/appMode";
 import { BookOpen, House, Landmark, Layers, Map, Newspaper, Scale, Sprout } from "lucide-react";
 
@@ -175,7 +175,29 @@ export function SiteMenu({
 
           <div className="flex flex-wrap items-end justify-between gap-6 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="flex flex-col gap-4">
-              <ThemeToggle onDark className="self-start text-sand" />
+              <div
+                role="group"
+                aria-labelledby="menu-affichage"
+                className="flex w-full max-w-[400px] flex-col gap-3 rounded-[20px] border-[1.5px] border-sand/20 px-4 py-3.5"
+              >
+                <p id="menu-affichage" className="text-[13px] font-semibold text-mint">
+                  Affichage
+                </p>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex flex-col">
+                    <span className="text-[16px] font-extrabold">Jour ou nuit</span>
+                    <span className="text-[13px] opacity-75">Couleurs de l&apos;écran</span>
+                  </span>
+                  <ThemeToggle onDark className="flex-none text-sand" />
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex flex-col">
+                    <span className="text-[16px] font-extrabold">Mode flou</span>
+                    <span className="text-[13px] opacity-75">Flou au défilement et mise en avant</span>
+                  </span>
+                  <FlouToggle className="flex-none text-sand" />
+                </div>
+              </div>
               <p className="hand max-w-[14ch] text-[40px] text-mint">{site.slogan}</p>
             </div>
             {canInstall && (

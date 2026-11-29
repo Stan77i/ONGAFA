@@ -101,6 +101,11 @@ Sections interactives (refonte du 2026-11-29) :
 - `afa/DossierOnglets` (L'ONG, bas de page : bilan, moyens, ambitions, présidence) : rangée d'onglets à
   pictogrammes SVG, une seule fiche affichée, couleur par fiche ; onglets ARIA ; `#realisations`, `#perspectives`,
   `#ambitions`, `#gouvernance` ouvrent la fiche.
+- Flou au défilement (globals.css, `afaFlouIn` / `afaFlouOut`) : chaque bloc direct d'un `.panel` arrive flou et
+  se précise, puis se floute légèrement en sortant par le haut ; CSS seul (`animation-timeline: view()`), rien
+  sur les navigateurs qui ne le gèrent pas ; `data-flou="non"` exclut un bloc.
+- `afa/Spotlight` (monté dans le gabarit) : ouvrir ou choisir un élément d'un bloc `data-spot` le met en avant,
+  le reste de la page se floute ; fin au toucher à côté, Échap, défilement > 120 px ou bloc refermé.
 - `afa/AlerteDepliante` (Manioc, sécurité alimentaire) : bandeau encre à liseré rayé, règle lisible repliée,
   explication et procédés dépliés.
 - `brand/ValueFan` + `afa/ResultStamps` (Manioc #chaine) : éventail de 7 cartes (glisser ou pastilles) et résultats

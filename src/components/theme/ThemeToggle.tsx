@@ -51,9 +51,121 @@ const Moon = ({ size = 16, stroke = false }: { size?: number; stroke?: boolean }
   </svg>
 );
 
-/** Sélecteur jour / nuit (soleil, lune), à la manière d'un interrupteur segmenté. */
-export function ThemeToggle({ className, onDark = false }: { className?: string; onDark?: boolean }) {
+/* ───────── Mode flou ─────────
+   `html[data-flou="off"]` coupe le flou au défilement et la mise en avant (globals.css, Spotlight). */
+const FLOU_KEY = "afa:flou";
+function readFlou() {
+  return document.documentElement.dataset.flou !== "off";
+}
+function subscribeFlou(cb: () => void) {
+  const mo = new MutationObserver(cb);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-flou"] });
+  return () => mo.disconnect();
+}
+function applyFlou(on: boolean) {
+  if (on) delete document.documentElement.dataset.flou;
+  else document.documentElement.dataset.flou = "off";
+  try {
+    localStorage.setItem(FLOU_KEY, on ? "on" : "off");
+  } catch {
+    /* navigation privée : le choix ne sera pas mémorisé */
+  }
+}
+const useFlou = () => useSyncExternalStore(subscribeFlou, readFlou, () => true);
+
+/** Viseur net : effet coupé. */
+const Net = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    <circle cx="12" cy="12" r="3.6" fill="currentColor" />
+  </svg>
+);
+/** Point qui se diffuse : effet actif. */
+const Flou = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+    <circle cx="12" cy="12" r="3" />
+    {[
+      [12, 5],
+      [12, 19],
+      [5, 12],
+      [19, 12],
+    ].map(([x, y]) => (
+      <circle key={`a${x}${y}`} cx={x} cy={y} r="1.7" opacity=".75" />
+    ))}
+    {[
+      [7, 7],
+      [17, 7],
+      [7, 17],
+      [17, 17],
+    ].map(([x, y]) => (
+      <circle key={`b${x}${y}`} cx={x} cy={y} r="1.2" opacity=".5" />
+    ))}
+    {[
+      [12, 1.6],
+      [12, 22.4],
+      [1.6, 12],
+      [22.4, 12],
+    ].map(([x, y]) => (
+      <circle key={`c${x}${y}`} cx={x} cy={y} r=".8" opacity=".35" />
+    ))}
+  </svg>
+);
+
+/** Interrupteur segmenté net / flou (menu), jumeau du sélecteur jour / nuit. */
+export function FlouToggle({ className }: { className?: string }) {
+  const on = useFlou();
+  const btn = (v: boolean, label: string, icon: React.ReactNode) => (
+    <button
+      type="button"
+      onClick={() => applyFlou(v)}
+      aria-pressed={on === v}
+      aria-label={label}
+      title={label}
+      className={cn(
+        "grid size-9 cursor-pointer place-items-center rounded-full",
+        on === v ? "bg-sand text-ink" : "opacity-70 hover:opacity-100",
+      )}
+    >
+      {icon}
+    </button>
+  );
+  return (
+    <div
+      role="group"
+      aria-label="Mode flou"
+      className={cn(
+        "flex items-center gap-0.5 rounded-full border-[1.5px] border-current p-[3px]",
+        className,
+      )}
+    >
+      {btn(false, "Flou coupé", <Net />)}
+      {btn(true, "Flou actif", <Flou />)}
+    </div>
+  );
+}
+
+/**
+ * Sélecteur jour / nuit (soleil, lune), à la manière d'un interrupteur segmenté.
+ * `withFlou` (en-tête ordinateur) : ajoute derrière un trait fin le bouton net ⇄ flou, dans la même pastille.
+ */
+export function ThemeToggle({
+  className,
+  onDark = false,
+  withFlou = false,
+}: {
+  className?: string;
+  onDark?: boolean;
+  withFlou?: boolean;
+}) {
   const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
+  const flou = useFlou();
+  const on = onDark ? "bg-sand text-ink" : "bg-(--hfg) text-(--hbg)";
   const btn = (t: Theme, label: string, icon: React.ReactNode) => (
     <button
       type="button"
@@ -63,11 +175,7 @@ export function ThemeToggle({ className, onDark = false }: { className?: string;
       title={label}
       className={cn(
         "grid size-9 cursor-pointer place-items-center rounded-full",
-        theme === t
-          ? onDark
-            ? "bg-sand text-ink"
-            : "bg-(--hfg) text-(--hbg)"
-          : "opacity-70 hover:opacity-100",
+        theme === t ? on : "opacity-70 hover:opacity-100",
       )}
     >
       {icon}
@@ -84,6 +192,24 @@ export function ThemeToggle({ className, onDark = false }: { className?: string;
     >
       {btn("light", "Mode jour", <Sun />)}
       {btn("dark", "Mode nuit", <Moon />)}
+      {withFlou && (
+        <>
+          <span aria-hidden="true" className="mx-1 h-[22px] w-[1.5px] bg-current opacity-35" />
+          <button
+            type="button"
+            onClick={() => applyFlou(!flou)}
+            aria-pressed={flou}
+            aria-label="Mode flou"
+            title={flou ? "Mode flou : actif" : "Mode flou : coupé"}
+            className={cn(
+              "grid size-9 cursor-pointer place-items-center rounded-full",
+              flou ? on : "opacity-70 hover:opacity-100",
+            )}
+          >
+            {flou ? <Flou /> : <Net />}
+          </button>
+        </>
+      )}
     </div>
   );
 }

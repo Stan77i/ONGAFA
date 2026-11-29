@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AfaChrome } from "@/components/afa/AfaChrome";
+import { Spotlight } from "@/components/afa/Spotlight";
 import { AppHeader } from "@/components/app/AppHeader";
 import { InstallPrompt } from "@/components/app/InstallPrompt";
 import { SearchPalette } from "@/components/search/SearchPalette";
@@ -34,6 +35,9 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       </Suspense>
       <Suspense fallback={null}>
         <AfaChrome />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Spotlight />
       </Suspense>
       <SearchPalette />
       <InstallPrompt />
