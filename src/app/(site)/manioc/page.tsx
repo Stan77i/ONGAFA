@@ -6,6 +6,7 @@ import { ValueFan } from "@/components/brand/ValueFan";
 import { ResultStamps } from "@/components/afa/ResultStamps";
 import { VarietyBasket } from "@/components/afa/VarietyBasket";
 import { FoldList } from "@/components/afa/FoldList";
+import { PilePliante } from "@/components/afa/PilePliante";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
 import { cassava } from "@/content/afa";
@@ -273,7 +274,36 @@ export default function CassavaPage() {
           title="Une plante, des dizaines de produits"
           intro="Le manioc ne nourrit pas seulement : son amidon entre dans des médicaments et des cosmétiques, et chaque partie de la plante peut être valorisée."
         />
-        <div className="grid gap-4 lg:grid-cols-2">
+        {/* Téléphone : une pile pliante, une famille de dérivés ouverte à la fois. */}
+        <PilePliante
+          className="hidden app:flex"
+          plis={cassava.derivatives.map((g) => ({
+            id: g.group,
+            titre: g.group,
+            sous: `${g.items.length} ${g.group === "Toute la plante" ? "usages" : "dérivés"}`,
+            visuel: (
+              <span className="grid size-12 place-items-center rounded-full border-[1.5px] border-ink bg-cream">
+                <AfaIcon name={groupIcons[g.group]} size={28} />
+              </span>
+            ),
+            contenu: (
+              <div className="flex flex-col gap-3.5">
+                {"intro" in g && g.intro && <p className="text-[15px] leading-normal">{g.intro}</p>}
+                <ul className="flex flex-wrap gap-2">
+                  {g.items.map((it) => (
+                    <li
+                      key={it}
+                      className="rounded-2xl bg-sand px-3.5 py-2 text-[14px] leading-[1.3] font-semibold text-ink"
+                    >
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          }))}
+        />
+        <div className="grid gap-4 lg:grid-cols-2 app:hidden">
           {cassava.derivatives.map((g) => (
             <article
               key={g.group}

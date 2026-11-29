@@ -25,7 +25,12 @@ function Pills({
 }) {
   const items = [{ slug: null as string | null, name: all }, ...options];
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+    // Téléphone : une seule ligne qu'on fait glisser, au lieu d'un mur de pastilles.
+    <div
+      role="group"
+      aria-label={label}
+      className="flex flex-wrap gap-2 app:w-full app:flex-nowrap app:overflow-x-auto app:pb-1 app:[scrollbar-width:none]"
+    >
       {items.map((it) => {
         const active = it.slug === value;
         return (

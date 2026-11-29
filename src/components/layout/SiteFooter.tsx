@@ -155,9 +155,11 @@ export function SiteFooter({ newsletter }: { newsletter?: ReactNode } = {}) {
       const avail = b.clientWidth;
       const cap = Math.min(240, window.innerWidth * 0.2, avail);
       setSizes(
-        [...m.children].map((c) =>
-          Math.max(24, Math.min(cap, ((avail * 100) / c.getBoundingClientRect().width) * 0.97)),
-        ),
+        [...m.children].map((c) => {
+          // Mot pas encore mesurable (0 px) : taille maximale, sinon 0/0 donne NaN.
+          const largeur = c.getBoundingClientRect().width;
+          return largeur > 0 ? Math.max(24, Math.min(cap, ((avail * 100) / largeur) * 0.97)) : cap;
+        }),
       );
     };
     document.fonts.load("100px Shrikhand").then(fit);
