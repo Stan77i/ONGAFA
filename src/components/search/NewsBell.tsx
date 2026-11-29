@@ -79,7 +79,7 @@ export function NewsBell({ className }: { className?: string }) {
           />
         </svg>
         {fresh > 0 && (
-          <span className="absolute top-1.5 right-1 grid min-w-[18px] place-items-center rounded-full border-[1.5px] border-(--hbg) bg-accent px-1 text-[10px] leading-[15px] font-extrabold text-ink">
+          <span className="absolute top-1.5 right-1 grid min-w-[18px] place-items-center rounded-full border-[1.5px] border-(--hbg) bg-accent px-1 text-[10px] leading-[15px] font-semibold text-ink">
             {fresh > 99 ? "99+" : fresh}
           </span>
         )}
@@ -90,9 +90,9 @@ export function NewsBell({ className }: { className?: string }) {
           style={{ animation: "afaPop .3s cubic-bezier(.2,.8,.2,1) both" }}
         >
           <div className="flex items-center justify-between gap-3 border-b-[1.5px] border-ink/12 px-5 py-3.5">
-            <p className="text-[15px] font-extrabold">Nouveautés de la veille</p>
+            <p className="text-[15px] font-semibold">Nouveautés de la veille</p>
             {fresh > 0 && (
-              <span className="rounded-full bg-accent px-2.5 py-0.5 text-[12px] font-extrabold">
+              <span className="rounded-lg bg-accent px-2.5 py-0.5 text-[12px] font-semibold">
                 {fresh} nouvelles
               </span>
             )}
@@ -134,7 +134,7 @@ export function NewsBell({ className }: { className?: string }) {
           <Link
             href="/veille"
             onClick={() => setOpen(false)}
-            className="flex min-h-12 items-center justify-between border-t-[1.5px] border-ink/12 px-5 text-[14px] font-extrabold hover:bg-ink/6"
+            className="flex min-h-12 items-center justify-between border-t-[1.5px] border-ink/12 px-5 text-[14px] font-semibold hover:bg-ink/6"
           >
             Toute la veille <span aria-hidden="true">→</span>
           </Link>

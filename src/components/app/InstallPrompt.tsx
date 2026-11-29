@@ -104,7 +104,7 @@ export function InstallPrompt() {
                 ]
             ).map((t, i) => (
               <li key={t} className="flex items-start gap-2.5">
-                <span className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-black">
+                <span className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-semibold">
                   {i + 1}
                 </span>
                 {t}
@@ -117,7 +117,7 @@ export function InstallPrompt() {
               <li key={t} className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-black"
+                  className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-semibold"
                 >
                   ✓
                 </span>
@@ -139,7 +139,7 @@ export function InstallPrompt() {
             <button
               type="button"
               onClick={install}
-              className="min-h-14 flex-1 cursor-pointer rounded-full border-[1.5px] border-ink bg-accent text-[17px] font-extrabold hover:bg-accent-hover"
+              className="min-h-14 flex-1 cursor-pointer rounded-full border-[1.5px] border-ink bg-accent text-[17px] font-semibold hover:bg-accent-hover"
             >
               Installer
             </button>

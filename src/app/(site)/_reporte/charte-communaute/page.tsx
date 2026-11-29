@@ -39,7 +39,7 @@ export default function CharterPage() {
     <div className="py-10 sm:py-16">
       <Container className="max-w-3xl space-y-8">
         <header className="space-y-2">
-          <p className="text-meta font-semibold tracking-[0.12em] text-accent-text uppercase">Communauté</p>
+          <p className="text-meta font-semibold text-accent-text">Communauté</p>
           <h1 className="font-display text-h1 font-semibold text-forest">Charte de la communauté</h1>
           <p className="text-ink-soft">Un espace utile et sûr pour tous, grâce à quelques règles simples.</p>
         </header>

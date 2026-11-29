@@ -18,11 +18,7 @@ export function NarrowPage({
       <Container className="max-w-xl">
         <div className="space-y-6 rounded-card bg-white p-5 text-ink ring-1 ring-rule sm:p-8">
           <header className="space-y-2">
-            {eyebrow && (
-              <p className="text-meta font-semibold tracking-[0.12em] text-accent-text uppercase">
-                {eyebrow}
-              </p>
-            )}
+            {eyebrow && <p className="text-meta font-semibold text-accent-text">{eyebrow}</p>}
             <h1 className="font-display text-h2 font-semibold text-forest">{title}</h1>
             {intro && <div className="text-ink-soft">{intro}</div>}
           </header>

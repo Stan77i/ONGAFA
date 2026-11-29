@@ -51,13 +51,13 @@ export default function MapPage() {
           <SectionHead
             id="t-chronologie"
             eyebrow="Chronologie"
-            title="Les étapes du déploiement."
+            title="Les étapes du déploiement"
             intro="La carte s'enrichira à chaque nouvelle implantation."
           />
           <DeploymentBar className="mb-8 max-w-[640px]" />
           <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
             <li className="afa-card sticker on-dark flex flex-col gap-3 bg-afa p-[26px] text-white">
-              <span className="text-[13px] font-extrabold tracking-[0.1em] text-sand uppercase">
+              <span className="text-[13px] font-semibold text-sand">
                 <time dateTime={site.foundedOn}>{formatDate(site.foundedOn)}</time>
               </span>
               <span className="text-[clamp(24px,2.4vw,28px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
@@ -69,9 +69,7 @@ export default function MapPage() {
               </span>
             </li>
             <li className="afa-card flex flex-col gap-3 rounded-[22px] border-[1.5px] border-dashed border-ink bg-white p-[26px]">
-              <span className="text-[13px] font-extrabold tracking-[0.1em] text-accent-text uppercase">
-                Prochaine étape
-              </span>
+              <span className="text-[13px] font-semibold text-accent-text">Prochaine étape</span>
               <span className="text-[clamp(24px,2.4vw,28px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
                 Région de la Nawa
               </span>
@@ -80,9 +78,7 @@ export default function MapPage() {
               </span>
             </li>
             <li className="afa-card flex flex-col gap-3 rounded-[22px] border-[1.5px] border-dashed border-ink bg-cream p-[26px]">
-              <span className="text-[13px] font-extrabold tracking-[0.1em] text-accent-text uppercase">
-                Ensuite
-              </span>
+              <span className="text-[13px] font-semibold text-accent-text">Ensuite</span>
               <span className="text-[clamp(24px,2.4vw,28px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
                 Les autres régions de Côte d&apos;Ivoire
               </span>

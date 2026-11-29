@@ -20,7 +20,7 @@ export function ResultStamps() {
             className="relative flex flex-col gap-2 rounded-[18px] border-[2.5px] border-accent px-[22px] pt-[22px] pb-5"
             style={{ rotate: `${(app ? ROT_APP : ROT)[i % ROT.length]}deg` }}
           >
-            <span className="absolute -top-[13px] left-[18px] bg-forest px-2 text-[11px] app:text-[10px] font-extrabold tracking-[0.16em] text-mint uppercase">
+            <span className="absolute -top-[13px] left-[18px] bg-forest px-2 text-[11px] app:text-[10px] font-semibold text-mint">
               Déclaré · ONG AFA
             </span>
             <p className="font-ink text-[clamp(34px,3.4vw,52px)] leading-[1.05] text-accent app:text-[36px]">

@@ -154,7 +154,7 @@ export function PhotoStory({
             <span
               aria-hidden="true"
               className={cn(
-                "relative grid size-[26px] place-items-center rounded-full border-[2.5px] border-ink text-[15px] leading-none font-extrabold transition-[background-color,color,scale] duration-300",
+                "relative grid size-[26px] place-items-center rounded-full border-[2.5px] border-ink text-[15px] leading-none font-semibold transition-[background-color,color,scale] duration-300",
                 lit ? "scale-[1.18] bg-ink text-sand" : "bg-sand text-ink",
               )}
             >
@@ -185,9 +185,7 @@ export function PhotoStory({
               opacity: seen ? undefined : 0,
             }}
           >
-            <span className="text-[12px] font-bold tracking-[0.1em] uppercase opacity-75">
-              {s.tag ?? "Ce que fait AFA"}
-            </span>
+            <span className="text-[12px] font-bold opacity-75">{s.tag ?? "Ce que fait AFA"}</span>
             <span className="text-[21px] leading-[1.05] font-extrabold tracking-[-0.02em]">{s.t}</span>
             {on && <span className="text-[15.5px] leading-[1.4]">{s.d}</span>}
             {on && s.src && (
@@ -206,9 +204,7 @@ export function PhotoStory({
           className="absolute inset-x-2 bottom-2 z-[5] flex flex-col gap-1.5 rounded-[18px] border-2 border-ink bg-ink px-4 pt-2.5 pb-3 text-sand shadow-[0_6px_0_rgba(29,36,23,.9)] sm:hidden"
           style={{ animation: "afaPop .35s both" }}
         >
-          <span className="text-[12px] font-bold tracking-[0.1em] uppercase opacity-75">
-            {openSpot.tag ?? "Ce que fait AFA"}
-          </span>
+          <span className="text-[12px] font-bold opacity-75">{openSpot.tag ?? "Ce que fait AFA"}</span>
           <span className="text-[20px] leading-[1.05] font-extrabold">{openSpot.t}</span>
           <span className="text-[15px] leading-[1.4]">{openSpot.d}</span>
           {openSpot.src && (

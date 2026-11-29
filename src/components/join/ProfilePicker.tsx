@@ -44,7 +44,7 @@ export function ProfilePicker() {
                   "flex size-full cursor-pointer flex-col gap-3 rounded-[22px] border-[1.5px] border-ink p-[22px] text-left text-ink transition-[transform,box-shadow,background-color] duration-200",
                   on
                     ? "translate-y-1 bg-accent shadow-[0_2px_0_#1d2417]"
-                    : "bg-white shadow-[0_6px_0_#1d2417] hover:-translate-y-1 hover:shadow-[0_10px_0_#1d2417]",
+                    : "bg-white shadow-[0_6px_0_#1d2417] hover:shadow-[0_10px_0_#1d2417]",
                 )}
               >
                 <span className="grid size-[68px] place-items-center rounded-full border-[1.5px] border-ink bg-sand">

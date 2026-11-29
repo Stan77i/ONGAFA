@@ -62,7 +62,7 @@ export function SiteHeader({
             href="/"
             aria-current={current === "/" ? "page" : undefined}
             className={cn(
-              "flex min-h-10 items-center gap-1.5 rounded-full px-3.5 pl-2.5 text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200",
+              "flex min-h-10 items-center gap-1.5 rounded-full px-3.5 pl-2.5 text-[12.5px] font-bold whitespace-nowrap transition-colors duration-200",
               current === "/" ? "bg-(--hfg) text-(--hbg)" : "hover:bg-(--hring)",
             )}
           >
@@ -91,7 +91,7 @@ export function SiteHeader({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-10 items-center rounded-full px-3.5 text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200",
+                  "flex min-h-10 items-center rounded-full px-3.5 text-[12.5px] font-bold whitespace-nowrap transition-colors duration-200",
                   active ? "bg-(--hfg) text-(--hbg)" : "hover:bg-(--hring)",
                 )}
               >
@@ -112,7 +112,7 @@ export function SiteHeader({
             href={links.join}
             aria-current={isActive(current, links.join) ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-12 items-center rounded-full px-4 text-[12.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200 sm:px-[22px] sm:text-[13px]",
+              "inline-flex min-h-12 items-center rounded-full px-4 text-[12.5px] font-semibold whitespace-nowrap transition-colors duration-200 sm:px-[22px] sm:text-[13px]",
               join === "ink"
                 ? "bg-ink text-sand hover:bg-forest"
                 : "border-[1.5px] border-ink bg-accent text-ink hover:bg-accent-hover",

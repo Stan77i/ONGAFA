@@ -56,12 +56,7 @@ export function SectionHeading({
     <div className="mb-8 flex flex-col gap-4 sm:mb-10 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl space-y-3">
         {eyebrow && (
-          <p
-            className={cn(
-              "text-meta font-semibold tracking-[0.12em] uppercase",
-              onDark ? "text-leaf-light" : "text-accent-text",
-            )}
-          >
+          <p className={cn("text-meta font-semibold", onDark ? "text-leaf-light" : "text-accent-text")}>
             {eyebrow}
           </p>
         )}

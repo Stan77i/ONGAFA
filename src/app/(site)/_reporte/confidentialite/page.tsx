@@ -21,9 +21,7 @@ export default function PrivacyPage() {
       <Container className="max-w-3xl">
         <article className="space-y-6 text-body [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-1">
           <header className="space-y-2">
-            <p className="text-meta font-semibold tracking-[0.12em] text-accent-text uppercase">
-              Vos données
-            </p>
+            <p className="text-meta font-semibold text-accent-text">Vos données</p>
             <h1 className="font-display text-h1 font-semibold text-forest">Politique de confidentialité</h1>
             <p className="text-meta text-ink-soft">Version du {formatDate(CONSENT_VERSION)}</p>
           </header>

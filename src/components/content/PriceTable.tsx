@@ -69,7 +69,7 @@ export function PriceTable({ rows, caption }: { rows: PriceRow[]; caption: strin
       <div className="hidden overflow-x-auto rounded-[22px] border-[1.5px] border-ink shadow-[0_8px_0_#1d2417] md:block">
         <table className="w-full border-collapse bg-sand text-left">
           <caption className="sr-only">{caption}</caption>
-          <thead className="bg-ink text-[13px] font-extrabold tracking-[0.08em] text-sand uppercase">
+          <thead className="bg-ink text-[13px] font-semibold text-sand">
             <tr>
               <th scope="col" className="px-4 py-3">
                 Produit

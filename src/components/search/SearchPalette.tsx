@@ -179,7 +179,7 @@ export function SearchPalette() {
                 )}
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[16px] font-extrabold tracking-[-0.01em]">{it.t}</span>
+                  <span className="block truncate text-[16px] font-semibold tracking-[-0.01em]">{it.t}</span>
                   {it.s && (
                     <span
                       className={cn(

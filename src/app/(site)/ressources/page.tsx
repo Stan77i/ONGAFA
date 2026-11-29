@@ -36,7 +36,7 @@ export default async function ResourcesPage() {
       <VivrierHero
         current="/ressources"
         crumb="Ressources"
-        title="Ressources."
+        title="Ressources"
         intro="Des documents utiles pour produire, transformer et vendre : guides, fiches techniques, études. Chacun avec sa source."
       />
       {resources.length === 0 ? (
@@ -71,7 +71,7 @@ export default async function ResourcesPage() {
         </Panel>
       ) : (
         <Panel id="ressources" tone="sand" labelledBy="t-ressources">
-          <SectionHead id="t-ressources" eyebrow="Bibliothèque" title="Les documents." />
+          <SectionHead id="t-ressources" eyebrow="Bibliothèque" title="Les documents" />
           <ul className="grid gap-4 md:grid-cols-2">
             {resources.map((r) => (
               <li key={r.slug}>

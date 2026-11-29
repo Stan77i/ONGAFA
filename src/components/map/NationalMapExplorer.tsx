@@ -55,7 +55,7 @@ export function NationalMapExplorer({ points, children }: { points: AfaMapPoint[
             <article className="space-y-4 rounded-card bg-white p-5 text-ink shadow-raised ring-1 ring-rule">
               <StatusPill status={current.status} />
               <div>
-                <p className="text-meta font-semibold tracking-[0.12em] text-accent-text uppercase">Région</p>
+                <p className="text-meta font-semibold text-accent-text">Région</p>
                 <h3 className="font-display text-h3 font-semibold text-forest">{current.name}</h3>
               </div>
               {current.sinceDate && (

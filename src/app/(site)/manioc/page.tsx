@@ -138,7 +138,7 @@ export default function CassavaPage() {
           id="t-chaine"
           tone="forest"
           eyebrow="Chaîne de valeur"
-          title="Du champ à l'autonomie des producteurs."
+          title="Du champ à l'autonomie des producteurs"
           intro="AFA veut agir à chaque étape, pour que la valeur créée par le manioc profite d'abord à celles et ceux qui le cultivent."
         />
         <ValueFan />
@@ -178,8 +178,8 @@ export default function CassavaPage() {
                   <span
                     className={
                       i === 0
-                        ? "self-start rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-[12px] font-extrabold tracking-[0.12em] uppercase"
-                        : "self-start rounded-full bg-ink px-3 py-1.5 text-[12px] font-extrabold tracking-[0.12em] text-sand uppercase"
+                        ? "self-start rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-[12px] font-semibold"
+                        : "self-start rounded-full bg-ink px-3 py-1.5 text-[12px] font-semibold text-sand"
                     }
                   >
                     {i === 0 ? "Se cuisine vite" : "Traitement obligatoire"}
@@ -229,7 +229,7 @@ export default function CassavaPage() {
           id="t-varietes"
           eyebrow="Variétés"
           maxWidth="760px"
-          title="Les variétés cultivées en Côte d'Ivoire."
+          title="Les variétés cultivées en Côte d'Ivoire"
           intro={
             <p className="max-w-[36ch] text-[14px] text-ink-soft">
               Rendements volontairement absents tant qu&apos;ils ne sont pas sourcés (CNRA).
@@ -270,7 +270,7 @@ export default function CassavaPage() {
           id="t-derives"
           eyebrow="Transformation"
           maxWidth="880px"
-          title="Une plante, des dizaines de produits."
+          title="Une plante, des dizaines de produits"
           intro="Le manioc ne nourrit pas seulement : son amidon entre dans des médicaments et des cosmétiques, et chaque partie de la plante peut être valorisée."
         />
         <div className="grid gap-4 lg:grid-cols-2">

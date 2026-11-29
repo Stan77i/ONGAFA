@@ -80,13 +80,13 @@ export function AppHeader() {
           </Link>
         )}
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
-          <span className="text-[17px] font-black tracking-[-0.02em]">{site.shortName}</span>
+          <span className="text-[17px] font-semibold tracking-[-0.02em]">{site.shortName}</span>
           <span className="truncate text-[11px] font-semibold text-mint">{title}</span>
         </span>
         {path !== links.join && (
           <Link
             href={links.join}
-            className="inline-flex min-h-11 items-center rounded-full bg-accent px-3.5 text-[14px] font-extrabold text-ink"
+            className="inline-flex min-h-11 items-center rounded-full bg-accent px-3.5 text-[14px] font-semibold text-ink"
           >
             Rejoindre
           </Link>

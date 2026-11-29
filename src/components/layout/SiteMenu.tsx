@@ -117,7 +117,7 @@ export function SiteMenu({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-full border-[1.5px] border-sand/40 px-5 text-[12.5px] font-bold tracking-[0.06em] uppercase hover:bg-sand hover:text-ink"
+              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-full border-[1.5px] border-sand/40 px-5 text-[12.5px] font-bold hover:bg-sand hover:text-ink"
             >
               Fermer
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
@@ -185,7 +185,7 @@ export function SiteMenu({
                   setOpen(false);
                   window.dispatchEvent(new Event(OPEN_INSTALL));
                 }}
-                className="hidden min-h-[52px] cursor-pointer items-center rounded-full border-[1.5px] border-sand/50 px-6 text-[16px] font-extrabold app:inline-flex"
+                className="hidden min-h-[52px] cursor-pointer items-center rounded-full border-[1.5px] border-sand/50 px-6 text-[16px] font-semibold app:inline-flex"
               >
                 Installer l&apos;application
               </button>

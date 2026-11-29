@@ -115,7 +115,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-3.5">
           <p className="eyebrow text-accent-text">Notre histoire</p>
           <h2 id="t-histoire" className="h-section">
-            Née dans le N&apos;Zi en 2016.
+            Née dans le N&apos;Zi en 2016
           </h2>
           <div className="mt-2.5 flex max-w-[58ch] flex-col gap-4 text-[17px] leading-[1.6] sm:text-[18px]">
             <p>
@@ -137,7 +137,7 @@ export default function AboutPage() {
         <ol aria-label="Repères" className="relative flex flex-col self-center">
           {[
             {
-              mark: <span className="text-[15px] font-extrabold text-white">2016</span>,
+              mark: <span className="text-[15px] font-semibold text-white">2016</span>,
               ring: "bg-afa border-solid",
               title: "Création, le 3 juin",
               text: "Dans la région du N'Zi, zone de naissance d'AFA.",
@@ -149,13 +149,13 @@ export default function AboutPage() {
               text: "Plantations, transformation, coopératives.",
             },
             {
-              mark: <span className="text-[13px] font-extrabold">Nawa</span>,
+              mark: <span className="text-[13px] font-semibold">Nawa</span>,
               ring: "bg-white border-dashed",
               title: "Prochaine étape : la Nawa",
               text: "Chef-lieu : Soubré.",
             },
             {
-              mark: <span className="text-[13px] font-extrabold">CI</span>,
+              mark: <span className="text-[13px] font-semibold">CI</span>,
               ring: "bg-cream border-dashed",
               title: "Puis toute la Côte d'Ivoire",
               hand: "pas à pas",
@@ -192,7 +192,7 @@ export default function AboutPage() {
             <SectionHead
               id="t-objet"
               eyebrow="Notre objet"
-              title="Ce pour quoi AFA a été créée."
+              title="Ce pour quoi AFA a été créée"
               intro={<p className="text-[16px]">Extrait de l&apos;objet de l&apos;association.</p>}
               className="mb-0!"
             />
@@ -205,7 +205,7 @@ export default function AboutPage() {
           id="t-realisations"
           tone="forest"
           eyebrow="Nos réalisations"
-          title="Le bilan d'AFA dans le N'Zi."
+          title="Le bilan d'AFA dans le N'Zi"
           intro="Résultats obtenus après une dizaine d'années d'activité, tels que déclarés par l'ONG."
         />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
@@ -237,7 +237,7 @@ export default function AboutPage() {
           id="t-perspectives"
           eyebrow="Nos perspectives"
           maxWidth="880px"
-          title="Structurer toute la filière manioc."
+          title="Structurer toute la filière manioc"
           intro="Après le N'Zi, AFA prévoit de se déployer dans la Nawa puis progressivement dans les autres régions, en travaillant sur toute la chaîne de valeur avec les structures d'encadrement du secteur."
         />
         <div className="grid gap-4 lg:grid-cols-2">
@@ -279,7 +279,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-3.5">
           <p className="eyebrow text-accent-text">Gouvernance</p>
           <h2 id="t-gouvernance" className="h-section">
-            La présidence de l&apos;ONG.
+            La présidence de l&apos;ONG
           </h2>
         </div>
         <figure className="afa-card sticker flex flex-wrap items-center gap-6 bg-white p-7">

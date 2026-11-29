@@ -155,7 +155,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
         {items[k]}
       </p>
       <span
-        className="mt-auto -rotate-4 self-start whitespace-nowrap rounded-lg border-2 border-[#8c4a2f] bg-[rgba(251,247,238,.85)] px-2.5 py-1.5 font-extrabold tracking-[0.14em] text-[#8c4a2f] uppercase"
+        className="mt-auto -rotate-4 self-start whitespace-nowrap rounded-lg border-2 border-[#8c4a2f] bg-[rgba(251,247,238,.85)] px-2.5 py-1.5 font-extrabold text-[#8c4a2f]"
         style={{ fontSize: G.stfs }}
       >
         Objet de l&apos;association
@@ -172,7 +172,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
             type="button"
             onClick={() => pick(cur - 1)}
             aria-label="Article précédent"
-            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-ink text-ink transition-transform hover:-translate-y-0.5"
+            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-ink text-ink transition-transform"
           >
             {arrow("M19 12H5M11 6l-6 6 6 6")}
           </button>
@@ -180,7 +180,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
             type="button"
             onClick={() => pick(cur + 1)}
             aria-label="Article suivant"
-            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-[#1d2417] bg-accent text-[#1d2417] transition-transform hover:-translate-y-0.5 hover:bg-accent-hover"
+            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-[#1d2417] bg-accent text-[#1d2417] transition-transform hover:bg-accent-hover"
           >
             {arrow("M5 12h14M13 6l6 6-6 6")}
           </button>

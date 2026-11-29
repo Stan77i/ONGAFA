@@ -307,9 +307,9 @@ export function TerritoryMap({
             >
               <span
                 className={cn(
-                  "grid size-14 place-items-center overflow-hidden rounded-full border-[3px] bg-sand shadow-[0_8px_18px_rgba(29,36,23,.28)] transition-transform duration-300 group-hover:scale-110",
+                  "grid size-14 place-items-center overflow-hidden rounded-full border-[3px] bg-sand shadow-[0_8px_18px_rgba(29,36,23,.28)] transition-transform duration-300",
                   p.status === "active" ? "border-white ring-2 ring-afa" : "border-dashed border-accent",
-                  on && "scale-110",
+                  on && "ring-4",
                 )}
               >
                 {p.photo ? (
@@ -333,7 +333,7 @@ export function TerritoryMap({
                   </svg>
                 )}
               </span>
-              <span className="rounded-full bg-ink px-2.5 py-0.5 text-[12px] font-extrabold text-sand">
+              <span className="rounded-lg bg-ink px-2.5 py-0.5 text-[12px] font-semibold text-sand">
                 {p.pin}
               </span>
             </button>
@@ -362,7 +362,7 @@ export function TerritoryMap({
           {cur.photo && !small && (
             <div className="relative h-[150px] border-b-[1.5px] border-ink">
               <img src={cur.photo.src} alt={cur.photo.alt} className="size-full object-cover" />
-              <span className="absolute top-2.5 right-2.5 rounded-full bg-white px-2.5 py-1 text-[12px] font-extrabold">
+              <span className="absolute top-2.5 right-2.5 rounded-lg bg-white px-2.5 py-1 text-[12px] font-semibold">
                 {statusText[cur.status]}
               </span>
             </div>
@@ -371,7 +371,7 @@ export function TerritoryMap({
             {(!cur.photo || small) && (
               <span
                 className={cn(
-                  "self-start rounded-full px-2.5 py-1 text-[12px] font-extrabold",
+                  "self-start rounded-full px-2.5 py-1 text-[12px] font-semibold",
                   cur.status === "active" ? "bg-afa text-white" : "border-[1.5px] border-dashed border-ink",
                 )}
               >
@@ -395,7 +395,7 @@ export function TerritoryMap({
             {cur.status === "active" && (
               <ul className="flex flex-wrap gap-1.5" aria-label="Bilan déclaré">
                 {cur.facts.map((f) => (
-                  <li key={f} className="rounded-full bg-cream px-2.5 py-1 text-[12.5px] font-bold">
+                  <li key={f} className="rounded-lg bg-cream px-2.5 py-1 text-[12.5px] font-bold">
                     {f}
                   </li>
                 ))}
@@ -407,7 +407,7 @@ export function TerritoryMap({
               </span>
               <Link
                 href={cur.cta.href}
-                className="inline-flex min-h-11 flex-none items-center rounded-full border-[1.5px] border-ink px-4 text-[14px] font-extrabold hover:bg-ink hover:text-sand"
+                className="inline-flex min-h-11 flex-none items-center rounded-full border-[1.5px] border-ink px-4 text-[14px] font-semibold hover:bg-ink hover:text-sand"
               >
                 {cur.cta.label}
               </Link>

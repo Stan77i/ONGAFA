@@ -58,7 +58,7 @@ export function Signpost({ blades, interval = 3600 }: { blades: SignBlade[]; int
   const g = list.map((_, i) => geo(i));
   const internal = cur.href.startsWith("/");
   const ctaClass =
-    "mt-0.5 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-accent px-4 text-[14px] font-extrabold text-ink hover:bg-accent-hover";
+    "mt-0.5 inline-flex min-h-11 items-center gap-2 self-start rounded-full bg-accent px-4 text-[14px] font-semibold text-ink hover:bg-accent-hover";
 
   const news = list.filter((b) => b.tag !== "Rubrique");
 
@@ -192,7 +192,7 @@ export function Signpost({ blades, interval = 3600 }: { blades: SignBlade[]; int
                   {p.left ? "←" : "→"}
                 </span>
                 <span
-                  className="min-w-0 leading-[1.02] font-black tracking-[-0.015em] uppercase [text-wrap:balance]"
+                  className="min-w-0 leading-[1.02] font-black tracking-[-0.015em] [text-wrap:balance]"
                   style={{ fontSize: p.left ? "clamp(12px,3.3cqw,21px)" : "clamp(11px,3cqw,19px)" }}
                 >
                   {b.label}
@@ -203,10 +203,6 @@ export function Signpost({ blades, interval = 3600 }: { blades: SignBlade[]; int
                 className="pointer-events-none absolute z-[7] -mt-[13px] -ml-[13px] grid size-[26px] place-items-center"
                 style={{ left: pct(p.dx, W), top: pct(p.dy, H) }}
               >
-                <span
-                  className="ps-pulse absolute size-[22px] rounded-full"
-                  style={{ ["--ps-lit" as string]: "#df8433" }}
-                />
                 <span
                   className="relative size-[18px] rounded-full border-[2.5px] border-ink"
                   style={{ background: on ? "#df8433" : "#f7f2e8" }}
@@ -221,7 +217,7 @@ export function Signpost({ blades, interval = 3600 }: { blades: SignBlade[]; int
           className="absolute left-0 z-[8] flex w-[58%] flex-col gap-2 rounded-[18px] border-2 border-ink bg-ink px-4 pt-3.5 pb-4 text-sand shadow-[0_6px_0_rgba(29,36,23,.9)]"
           style={{ top: pct(CARD.y, H) }}
         >
-          <span className="flex justify-between gap-2 text-[12px] font-bold tracking-[0.1em] text-leaf-light uppercase">
+          <span className="flex justify-between gap-2 text-[12px] font-bold text-leaf-light">
             <span>{cur.tag}</span>
             <span>
               {active + 1} / {list.length}

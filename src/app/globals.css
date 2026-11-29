@@ -152,12 +152,11 @@
     }
   }
 
+  /* Surtitre : casse de phrase, sans espacement élargi (audit unslop du 2026-11-29). */
   .eyebrow {
     margin: 0;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.3;
   }
   .h-section {
@@ -225,23 +224,6 @@
     scrollbar-width: none;
   }
   .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Grain papier : très léger, en multiplication, sur toute la page. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.07;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .14 0 0 0 0 .09 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@media print {
-  body::after {
     display: none;
   }
 }
@@ -393,64 +375,25 @@ body::after {
   animation: afaFloat 7s ease-in-out infinite;
 }
 
-/* ───────── Cartes « fiches » : zoom, reflet qui suit le pointeur, écrasement au clic ───────── */
+/* ───────── Cartes « fiches » : survol discret (pas de zoom, de saut ni de reflet), légère pression au clic ───────── */
 .afa-card {
   position: relative;
   transition:
-    scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
-    rotate 0.3s,
-    filter 0.4s;
-}
-.afa-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(255 255 255 / 0.38),
-    transparent 45%
-  );
-  mix-blend-mode: soft-light;
-}
-.afa-card :where(img) {
-  transition: scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.afa-card [data-card-icon] {
-  transition:
-    rotate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4),
-    scale 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+    background-color 0.2s,
+    box-shadow 0.2s,
+    scale 0.15s;
 }
 @media (hover: hover) {
-  .afa-card:hover {
-    scale: 1.035;
-    translate: 0 -6px;
-    z-index: 2;
-    filter: drop-shadow(0 18px 22px rgb(29 36 23 / 0.22));
+  .afa-card.sticker:hover {
+    box-shadow: 0 8px 0 var(--color-ink);
   }
-  .afa-card:hover::after {
-    opacity: 1;
-  }
-  .afa-card:hover :where(img) {
-    scale: 1.07;
-  }
-  .afa-card:hover [data-card-icon] {
-    rotate: -8deg;
-    scale: 1.14;
-  }
-  .afa-card:active {
-    scale: 0.985;
-    translate: 0 0;
-  }
+}
+.afa-card:active {
+  scale: 0.99;
 }
 
 [data-magnetic] {
   transition:
-    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     background-color 0.2s,
     color 0.2s;
 }
@@ -621,16 +564,6 @@ html[data-theme="dark"] .afa-search {
   --color-accent-text: #f0a25e;
 }
 
-/* ───────── Annonce défilante de la veille (NewsTicker) ───────── */
-@keyframes afaTicker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ───────── Photos racontées (PhotoStory) : points et fils ───────── */
 @keyframes afaDrawFrom {
   from {
@@ -654,10 +587,6 @@ html[data-theme="dark"] .afa-search {
   stroke: var(--ps-lit);
   stroke-width: 3;
   opacity: 1;
-}
-.ps-pulse {
-  border: 2.5px solid var(--ps-lit);
-  animation: afaPulse 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
 .ps-spot:focus-visible {
   outline-offset: 0;
@@ -703,7 +632,7 @@ html[data-theme="dark"] .afa-search {
     padding: 28px 16px 32px;
   }
   [data-device="mobile"] .app-flat .eyebrow {
-    font-size: 12px;
+    font-size: 14px;
   }
   [data-device="mobile"] .app-flat .h-section {
     font-size: 34px;
@@ -747,7 +676,7 @@ html[data-theme="dark"] .afa-search {
   transform: translateX(var(--tx));
   filter: brightness(0.93);
   transition:
-    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    transform 0.35s cubic-bezier(0.2, 0.75, 0.2, 1),
     filter 0.3s;
 }
 .binder-tab[data-on] {
@@ -778,7 +707,7 @@ html[data-theme="dark"] .afa-search {
   box-shadow: 5px 5px 0 #1d2417;
   transform-origin: left center;
   transition:
-    transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.1),
+    transform 0.42s cubic-bezier(0.2, 0.75, 0.2, 1),
     opacity 0.25s,
     box-shadow 0.5s;
 }

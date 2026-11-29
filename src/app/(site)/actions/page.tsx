@@ -43,7 +43,7 @@ export default function ActionsPage() {
                     href={`#${d.slug}`}
                     aria-label={d.title}
                     title={d.title}
-                    className="relative grid aspect-square place-items-center rounded-full border-[1.5px] border-ink shadow-[0_5px_0_#1d2417] transition-transform duration-[250ms] ease-(--ease-afa) hover:-translate-y-1 hover:rotate-0!"
+                    className="relative grid aspect-square place-items-center rounded-full border-[1.5px] border-ink shadow-[0_5px_0_#1d2417] transition-transform duration-[250ms] ease-(--ease-afa) hover:rotate-0!"
                     style={{ background: tileBg[i], rotate: `${tileRot[i]}deg` }}
                   >
                     {hasDomainPhoto(d.slug) ? (
@@ -87,7 +87,7 @@ export default function ActionsPage() {
                   <Link
                     href={d.href}
                     data-magnetic=""
-                    className="inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-afa px-[22px] text-[15px] font-extrabold whitespace-nowrap text-white hover:bg-forest"
+                    className="inline-flex min-h-12 items-center gap-2.5 rounded-full border-[1.5px] border-ink bg-afa px-[22px] text-[15px] font-semibold whitespace-nowrap text-white hover:bg-forest"
                   >
                     Explorer l&apos;espace manioc <Arrow />
                   </Link>
@@ -102,7 +102,7 @@ export default function ActionsPage() {
         <SectionHead
           id="t-prepare"
           eyebrow="Prochaines étapes"
-          title="Ce qu'AFA prépare."
+          title="Ce qu'AFA prépare"
           intro="Les chantiers annoncés par l'ONG pour accompagner son déploiement national."
         />
         <FolderStack items={perspectives} />
@@ -110,7 +110,7 @@ export default function ActionsPage() {
 
       <CtaBand
         id="t-cta-actions"
-        title="Agir avec AFA."
+        title="Agir avec AFA"
         note="Et vous, que cultivez-vous ?"
         href={links.join}
         label="Rejoindre le réseau"

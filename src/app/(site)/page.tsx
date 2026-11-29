@@ -53,7 +53,7 @@ export default async function HomePage() {
                 </p>
                 <Link
                   href="/a-propos#histoire"
-                  className="flex min-h-11 items-center gap-2 text-[13px] font-extrabold tracking-[0.04em] text-forest uppercase hover:underline"
+                  className="flex min-h-11 items-center gap-2 text-[13px] font-semibold text-forest hover:underline"
                 >
                   Lire notre histoire <Arrow />
                 </Link>
@@ -109,7 +109,7 @@ export default async function HomePage() {
           <div className="flex min-w-0 flex-[1.6_1_340px] flex-col gap-5">
             <p className="eyebrow text-accent-text">Notre devise</p>
             <h2 className="m-0 text-[clamp(40px,5.4vw,88px)] leading-[0.94] font-extrabold tracking-[-0.035em]">
-              {site.slogan}.
+              {site.slogan}
             </h2>
             <p className="self-end text-[14px] font-semibold text-ink-soft">
               Région du N&apos;Zi · {site.country}
@@ -139,7 +139,7 @@ export default async function HomePage() {
           id="t-domaines"
           tone="cream"
           eyebrow="Ce que fait AFA"
-          title="Le manioc d'abord. Et tout ce qui permet d'en vivre."
+          title="Le manioc d'abord, et tout ce qui permet d'en vivre"
           maxWidth="760px"
           action={
             <PillLink href="/actions" variant="outline" size="md">
@@ -160,7 +160,7 @@ export default async function HomePage() {
                   {featured.title}
                 </h3>
                 <p className="max-w-[46ch] text-[17px] leading-[1.55]">{featured.text}</p>
-                <span className="mt-auto inline-flex items-center gap-2.5 text-[14px] font-extrabold tracking-[0.06em] text-mint uppercase group-hover:underline">
+                <span className="mt-auto inline-flex items-center gap-2.5 text-[14px] font-semibold text-mint group-hover:underline">
                   Explorer l&apos;espace manioc <Arrow color="#a9c98f" />
                 </span>
               </div>
@@ -187,7 +187,7 @@ export default async function HomePage() {
                   ].map((step) => (
                     <li
                       key={step}
-                      className="rounded-full border-[1.5px] border-sand/45 px-3.5 py-[7px] text-[13px] font-bold"
+                      className="rounded-lg border-[1.5px] border-sand/45 px-3.5 py-[7px] text-[13px] font-bold"
                     >
                       {step}
                     </li>
@@ -218,8 +218,7 @@ export default async function HomePage() {
           eyebrow="Filière manioc"
           title={
             <>
-              Du champ aux produits finis,{" "}
-              <span className="hand text-[1.15em] text-accent">un seul fil.</span>
+              Du champ aux produits finis, <span className="hand text-[1.15em] text-accent">un seul fil</span>
             </>
           }
           intro="AFA veut agir sur toute la chaîne de valeur du manioc, pour que la valeur créée profite d'abord aux productrices et aux producteurs."
@@ -253,7 +252,7 @@ export default async function HomePage() {
         <TerritoryMap variant="section">
           <p className="eyebrow">Déploiement national</p>
           <h2 id="t-carte" className="h-section max-w-[16ch]">
-            Du N&apos;Zi à toute la Côte d&apos;Ivoire.
+            Du N&apos;Zi à toute la Côte d&apos;Ivoire
           </h2>
           <p className="max-w-[52ch] text-[17px] leading-[1.55]">
             Après sa région d&apos;origine, AFA prévoit de se déployer dans la Nawa, puis progressivement dans
@@ -279,7 +278,7 @@ export default async function HomePage() {
           <SectionHead
             id="t-veille"
             eyebrow="Veille du vivrier"
-            title="Les dernières informations agricoles."
+            title="Les dernières informations agricoles"
             intro="Collectées toutes les deux heures auprès de l'AIP, du CNRA, de l'ANADER et de la presse ivoirienne. Chaque information renvoie vers sa source."
             action={
               <PillLink href="/veille" variant="outline" size="md">

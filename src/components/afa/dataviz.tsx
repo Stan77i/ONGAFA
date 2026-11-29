@@ -19,7 +19,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
       k: "upcoming",
       label: "Prochaine étape",
       v: n.upcoming,
-      cls: "text-ink border-ink bg-[repeating-linear-gradient(45deg,#df8433_0_6px,#eb9652_6px_12px)]",
+      cls: "text-ink border-ink bg-accent",
     },
     {
       k: "later",
@@ -36,7 +36,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
           dark ? "text-mint" : "text-ink-soft",
         )}
       >
-        <span className="tracking-[0.12em] uppercase">Déploiement national</span>
+        <span className="">Déploiement national</span>
         <span>
           {n.active} / {total} régions
         </span>
@@ -50,7 +50,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
           <span
             key={s.k}
             className={cn(
-              "grid min-w-12 place-items-center rounded-full border-[1.5px] text-[15px] font-extrabold transition-[flex-grow] duration-700",
+              "grid min-w-12 place-items-center rounded-full border-[1.5px] text-[15px] font-semibold transition-[flex-grow] duration-700",
               s.cls,
             )}
             style={{ flexGrow: s.k === "later" ? s.v : Math.max(s.v, 1) * 3 }}
@@ -131,12 +131,12 @@ export function VeillePulse({ items, builtAt = new Date() }: { items: NewsEntry[
           const h = Math.max(14, (w.n / max) * 100);
           return (
             <li key={w.start.toISOString()} className="flex h-full flex-col items-center justify-end gap-2">
-              <span className="text-[12px] font-extrabold text-sand">{w.n}</span>
+              <span className="text-[12px] font-semibold text-sand">{w.n}</span>
               <span
                 className={cn(
                   "w-full max-w-16 rounded-full border-[1.5px] transition-[height] duration-700",
                   current
-                    ? "border-accent bg-[repeating-linear-gradient(45deg,#df8433_0_5px,transparent_5px_10px)]"
+                    ? "border-accent bg-accent"
                     : i % 2 === 0
                       ? "border-sand/20 bg-sand/85"
                       : "border-sand/20 bg-mint/70",

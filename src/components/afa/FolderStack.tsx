@@ -112,9 +112,9 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                     chantier {pad(i)} sur {pad(last)}
                   </span>
                 </div>
-                <span className="text-[12px] font-extrabold tracking-[0.14em] uppercase">{f.tab}</span>
+                <span className="text-[12px] font-semibold">{f.tab}</span>
                 <p className="text-[20px] leading-[1.25] font-extrabold text-pretty">{t}</p>
-                <span className="self-start rounded-full border-[1.5px] border-current px-3 py-1.5 text-[11px] font-extrabold tracking-[0.12em] uppercase">
+                <span className="self-start rounded-lg border-[1.5px] border-current px-3 py-1.5 text-[11px] font-semibold">
                   Annoncé par l&apos;ONG AFA
                 </span>
               </div>
@@ -142,7 +142,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                   <p className="text-[clamp(21px,2.3vw,32px)] leading-[1.2] font-extrabold tracking-[-0.015em] text-pretty">
                     {t}
                   </p>
-                  <span className="self-start rounded-full border-[1.5px] border-current px-3 py-1.5 text-[12px] font-extrabold tracking-[0.12em] uppercase">
+                  <span className="self-start rounded-lg border-[1.5px] border-current px-3 py-1.5 text-[12px] font-semibold">
                     Annoncé par l&apos;ONG AFA
                   </span>
                 </div>

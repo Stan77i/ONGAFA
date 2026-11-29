@@ -26,7 +26,7 @@ const CLIP = "polygon(0 0,100% 0,93% 100%,7% 100%)";
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 const BTN =
-  "min-h-12 cursor-pointer rounded-full border-[1.5px] border-ink px-[18px] text-[14px] font-extrabold transition-colors hover:bg-ink hover:text-sand active:bg-ink active:text-sand";
+  "min-h-12 cursor-pointer rounded-full border-[1.5px] border-ink px-[18px] text-[14px] font-semibold transition-colors hover:bg-ink hover:text-sand active:bg-ink active:text-sand";
 
 /**
  * Variétés de manioc dans un grand panier (Manioc #varietes) : on pioche une carte, elle sort
@@ -65,7 +65,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
       {/* Panier */}
       <div ref={ref} className="relative self-end app:self-stretch" style={{ height: Math.round(640 * s) }}>
         <div
-          className="absolute top-0 left-1/2 h-[640px] w-[560px] origin-[50%_0] transition-transform duration-[180ms] ease-[cubic-bezier(.3,1.8,.5,1)]"
+          className="absolute top-0 left-1/2 h-[640px] w-[560px] origin-[50%_0] transition-transform duration-[180ms] ease-[cubic-bezier(.2,.75,.2,1)]"
           style={{ transform: `translateX(-50%) scale(${s.toFixed(3)}) rotate(${jig}deg)` }}
         >
           <div
@@ -112,7 +112,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
                 onClick={() => pick(i)}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setHov(i)}
                 onPointerLeave={() => setHov(null)}
-                className="absolute bottom-10 flex w-[118px] cursor-pointer flex-col items-start gap-1 rounded-[12px] border-[1.5px] border-ink px-2.5 py-3 text-left shadow-[0_4px_0_#1d2417,0_14px_24px_rgba(11,15,8,.2)] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.9,.25,1.15)]"
+                className="absolute bottom-10 flex w-[118px] cursor-pointer flex-col items-start gap-1 rounded-[12px] border-[1.5px] border-ink px-2.5 py-3 text-left shadow-[0_4px_0_#1d2417,0_14px_24px_rgba(11,15,8,.2)] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.75,.2,1)]"
                 style={{
                   left: L.left,
                   height: L.h,
@@ -159,7 +159,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
             style={{ background: C.rim }}
           />
           <span
-            className="pointer-events-none absolute bottom-[72px] left-11 z-[22] rounded-full border-[1.5px] border-ink bg-mint font-extrabold tracking-[0.1em] text-ink uppercase"
+            className="pointer-events-none absolute bottom-[72px] left-11 z-[22] rounded-full border-[1.5px] border-ink bg-mint font-extrabold text-ink"
             style={app ? { fontSize: 20, padding: "10px 20px" } : { fontSize: 14, padding: "9px 18px" }}
           >
             {n} variétés · 1 panier
@@ -213,7 +213,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
                 <button
                   type="button"
                   onClick={() => setSel(null)}
-                  className="min-h-12 cursor-pointer rounded-full bg-afa px-[18px] text-[14px] font-extrabold text-white transition-colors hover:bg-forest active:bg-forest app:col-span-2"
+                  className="min-h-12 cursor-pointer rounded-full bg-afa px-[18px] text-[14px] font-semibold text-white transition-colors hover:bg-forest active:bg-forest app:col-span-2"
                 >
                   Remettre dans le panier
                 </button>
@@ -234,7 +234,7 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
               setSpill((x) => !x);
               setSel(null);
             }}
-            className="mt-2 min-h-14 cursor-pointer self-start rounded-full app:min-h-[54px] app:self-stretch border-[1.5px] border-ink bg-accent px-[26px] text-[16px] font-extrabold text-ink shadow-[0_4px_0_#1d2417] transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-[3px] active:shadow-[0_1px_0_#1d2417]"
+            className="mt-2 min-h-14 cursor-pointer self-start rounded-full app:min-h-[54px] app:self-stretch border-[1.5px] border-ink bg-accent px-[26px] text-[16px] font-semibold text-ink shadow-[0_4px_0_#1d2417] transition-[transform,background-color] duration-150 hover:bg-accent-hover active:translate-y-[3px] active:shadow-[0_1px_0_#1d2417]"
           >
             {spill ? "Tout ranger dans le panier" : "Renverser le panier"}
           </button>

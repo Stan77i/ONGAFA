@@ -39,7 +39,7 @@ function EmptyPrices() {
     <div className="overflow-hidden rounded-[22px] border-[1.5px] border-ink bg-sand shadow-[0_8px_0_#1d2417]">
       <div
         aria-hidden="true"
-        className="hidden grid-cols-[1.4fr_1fr_.7fr_.8fr_.9fr_1fr] gap-3 bg-ink px-6 py-4 text-[13px] font-extrabold tracking-[0.08em] text-sand uppercase md:grid"
+        className="hidden grid-cols-[1.4fr_1fr_.7fr_.8fr_.9fr_1fr] gap-3 bg-ink px-6 py-4 text-[13px] font-semibold text-sand md:grid"
       >
         {columns.map((c) => (
           <span key={c}>{c}</span>
@@ -87,7 +87,7 @@ export default function PricesPage() {
         title={
           <>
             <span className="block">Prix du</span>
-            <span className="block">vivrier.</span>
+            <span className="block">vivrier</span>
           </>
         }
         intro="Suivre les prix du manioc, de l'attiéké et des autres produits vivriers, marché par marché, pour mieux vendre et mieux acheter."
@@ -97,7 +97,7 @@ export default function PricesPage() {
           id="t-prix"
           tone="orange"
           eyebrow="Marchés"
-          title="Les prix relevés."
+          title="Les prix relevés"
           intro="Chaque prix est daté, sourcé et vérifié par AFA avant publication."
         />
         <Suspense fallback={<CardSkeleton />}>
