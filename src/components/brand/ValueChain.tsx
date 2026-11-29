@@ -1,15 +1,78 @@
 import { cn } from "@/lib/cn";
 
 /** Les étapes de la filière, dans l'ordre défini par l'ONG AFA. */
+/**
+ * Étapes de la chaîne de valeur. `text` : rédigé à partir de src/content/afa.ts (à faire valider par l'ONG).
+ * `short` / `sub` : libellé coupé pour la roue ; `tag` et `img` : cartes de l'éventail (Manioc).
+ */
 export const VALUE_CHAIN_STEPS = [
-  { key: "production", label: "Production" },
-  { key: "collecte", label: "Collecte" },
-  { key: "transformation", label: "Transformation" },
-  { key: "valorisation", label: "Valorisation" },
-  { key: "commercialisation", label: "Commercialisation" },
-  { key: "debouches", label: "Débouchés" },
-  { key: "autonomisation", label: "Autonomisation des producteurs" },
-] as const;
+  {
+    key: "production",
+    label: "Production",
+    short: "Production",
+    tag: "Champ",
+    img: "manioc-detoure.webp",
+    text: "Planter et cultiver le manioc. AFA déclare 4 000 ha de plantations réalisées depuis 2016.",
+  },
+  {
+    key: "collecte",
+    label: "Collecte",
+    short: "Collecte",
+    tag: "Coopératives",
+    img: "camion-detoure.webp",
+    text: "Rassembler les récoltes avec les coopératives, structurées et accompagnées dans une dizaine de sous-préfectures du N'Zi.",
+  },
+  {
+    key: "transformation",
+    label: "Transformation",
+    short: "Transformation",
+    tag: "Unités",
+    text: "Transformer les racines en produits finis : une demi-dizaine d'unités de transformation construites.",
+  },
+  {
+    key: "valorisation",
+    label: "Valorisation",
+    short: "Valorisation",
+    tag: "Dérivés",
+    text: "Tirer parti de toute la plante : alimentation, pharmacie, cosmétique, feuilles, épluchures et tiges.",
+  },
+  {
+    key: "commercialisation",
+    label: "Commercialisation",
+    short: "Commercialisation",
+    tag: "Marchés",
+    img: "femme-detoure.webp",
+    text: "Soutenir une structure d'achat et de distribution, et la bancarisation des commerçantes et des productrices.",
+  },
+  {
+    key: "debouches",
+    label: "Débouchés",
+    short: "Débouchés",
+    tag: "Export",
+    text: "Approvisionner les marchés régional et international, avec des centrales d'achat en Côte d'Ivoire et à l'étranger.",
+  },
+  {
+    key: "autonomisation",
+    label: "Autonomisation des producteurs",
+    short: "Autonomisation",
+    sub: "des producteurs",
+    tag: "Le but",
+    img: "femmes-groupe.webp",
+    text: "Que la valeur créée par le manioc profite d'abord aux productrices et aux producteurs, aux femmes et aux jeunes.",
+  },
+] as const satisfies readonly {
+  key: string;
+  label: string;
+  short: string;
+  sub?: string;
+  tag: string;
+  img?: string;
+  text: string;
+}[];
+
+export type ValueChainStepDef = (typeof VALUE_CHAIN_STEPS)[number];
+export const stepImg = (s: ValueChainStepDef) => ("img" in s ? s.img : undefined);
+export const stepSub = (s: ValueChainStepDef) => ("sub" in s ? s.sub : undefined);
 
 export type ValueChainStep = (typeof VALUE_CHAIN_STEPS)[number]["key"];
 

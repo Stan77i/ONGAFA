@@ -104,7 +104,7 @@ export function AfaChrome() {
         aria-hidden={!top}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className={cn(
-          "fixed right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[70] grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-ink bg-sand text-ink shadow-[0_5px_0_#1d2417] transition-[opacity,transform] duration-300 ease-(--ease-afa) lg:right-5 lg:bottom-5",
+          "fixed right-3 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-[70] grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-ink bg-sand text-ink shadow-[0_5px_0_#1d2417] transition-[opacity,transform] duration-300 ease-(--ease-afa) lg:right-5 lg:bottom-5 app:hidden",
           top
             ? "translate-y-0 opacity-100 hover:-translate-y-[3px]"
             : "pointer-events-none translate-y-5 opacity-0",

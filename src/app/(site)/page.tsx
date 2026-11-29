@@ -4,7 +4,7 @@ import { DeploymentBar } from "@/components/afa/dataviz";
 import { domainIcon } from "@/components/afa/domains";
 import { AfaIcon, Arrow } from "@/components/afa/icons";
 import { Declared, Notebook, Panel, PillLink, SectionHead } from "@/components/afa/ui";
-import { ValueChain } from "@/components/brand/ValueChain";
+import { ValueWheel } from "@/components/brand/ValueWheel";
 import { NewsListItem } from "@/components/content/NewsListItem";
 import { HeroJeSuisAfa } from "@/components/home/HeroJeSuisAfa";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -246,7 +246,7 @@ export default async function HomePage() {
           }
           intro="AFA veut agir sur toute la chaîne de valeur du manioc, pour que la valeur créée profite d'abord aux productrices et aux producteurs."
         />
-        <ValueChain variant="dark" />
+        <ValueWheel />
         <ul className="mt-[clamp(36px,4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4">
           {cassava.derivatives.map((g) => (
             <li key={g.group}>
