@@ -3,6 +3,7 @@ import { VeillePulse } from "@/components/afa/dataviz";
 import { Signpost, type SignBlade } from "@/components/afa/Signpost";
 import { formatDate } from "@/lib/format";
 import { Panel } from "@/components/afa/ui";
+import { PilePliante } from "@/components/afa/PilePliante";
 import { NewsExplorer } from "@/components/content/NewsExplorer";
 import { VivrierHero } from "@/components/layout/VivrierHero";
 import { getNewsFilters, getNewsSources, getRecentNews } from "@/lib/content/data";
@@ -86,66 +87,60 @@ export default async function VeillePage() {
       <Panel id="veille" tone="sand" labelledBy="t-veille">
         <NewsExplorer items={items} categories={categories} crops={crops} headingId="t-veille" />
 
-        <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-4">
-          <div className="sticker flex flex-col bg-white p-2.5 text-ink">
-            <div className="on-dark flex flex-1 flex-col gap-[18px] rounded-[15px] rounded-br-none bg-forest p-[clamp(20px,2vw,28px)] text-sand">
-              <ul className="flex flex-wrap gap-2">
-                {sources.length > 0
-                  ? sources.map((s) => (
-                      <li key={s.siteUrl}>
-                        <a
-                          href={s.siteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-sand/45 px-4 text-[15px] font-bold hover:bg-sand hover:text-ink"
-                        >
-                          {s.name}
-                          <span className="sr-only"> (nouvel onglet)</span>
-                        </a>
-                      </li>
-                    ))
-                  : announcedSources.map((s) => (
-                      <li
-                        key={s}
-                        className="rounded-lg border-[1.5px] border-sand/45 px-4 py-2 text-[15px] font-bold"
-                      >
-                        {s}
-                      </li>
-                    ))}
-              </ul>
-              <p className="text-[16px] leading-normal">
-                Les sujets issus de la presse généraliste sont relus avant publication.
-              </p>
-            </div>
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
-              <h3 className="pt-[18px] pr-2 pb-2 pl-2.5 text-[clamp(30px,3vw,44px)] leading-[0.95] font-black tracking-[-0.04em]">
-                Nos sources
-              </h3>
-              <span className="self-start rounded-b-[15px] bg-forest px-3.5 pt-2 pb-3 text-[12px] font-semibold text-leaf-light">
-                Transparence
-              </span>
-            </div>
-          </div>
-          <div role="note" className="sticker flex flex-col bg-white p-2.5 text-ink">
-            <div className="flex flex-1 items-center rounded-[15px] rounded-br-none bg-cream p-[clamp(20px,2vw,28px)]">
-              <p className="text-[17px] leading-[1.55]">
-                AFA ne reproduit jamais les articles : seuls le titre, un court extrait et le lien vers la
-                source sont affichés. Pour lire l&apos;article complet, rendez-vous sur le site de son auteur.
-              </p>
-            </div>
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
-              <h3 className="pt-[18px] pr-2 pb-2 pl-2.5 text-[clamp(30px,3vw,44px)] leading-[0.95] font-black tracking-[-0.04em]">
-                Droits des auteurs
-              </h3>
-              <span
-                aria-hidden="true"
-                className="self-start rounded-b-[15px] bg-cream px-4 pt-0.5 pb-2 font-ink text-[40px] leading-none text-laterite"
-              >
-                “
-              </span>
-            </div>
-          </div>
-        </div>
+        <PilePliante
+          className="mt-8"
+          ouvertParDefaut={null}
+          plis={[
+            {
+              id: "sources",
+              titre: "Nos sources",
+              sous: "Transparence",
+              contenu: (
+                <div className="flex flex-col gap-4">
+                  <ul className="flex flex-wrap gap-2">
+                    {sources.length > 0
+                      ? sources.map((s) => (
+                          <li key={s.siteUrl}>
+                            <a
+                              href={s.siteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-11 items-center rounded-full border-[1.5px] border-current/45 px-4 text-[15px] font-bold hover:bg-sand hover:text-ink"
+                            >
+                              {s.name}
+                              <span className="sr-only"> (nouvel onglet)</span>
+                            </a>
+                          </li>
+                        ))
+                      : announcedSources.map((s) => (
+                          <li
+                            key={s}
+                            className="rounded-lg border-[1.5px] border-current/45 px-4 py-2 text-[15px] font-bold"
+                          >
+                            {s}
+                          </li>
+                        ))}
+                  </ul>
+                  <p className="text-[16px] leading-normal">
+                    Les sujets issus de la presse généraliste sont relus avant publication.
+                  </p>
+                </div>
+              ),
+            },
+            {
+              id: "droits",
+              titre: "Droits des auteurs",
+              sous: "Jamais de copie d'article",
+              contenu: (
+                <p className="max-w-[62ch] text-[16px] leading-[1.55] lg:text-[17px]">
+                  AFA ne reproduit jamais les articles : seuls le titre, un court extrait et le lien vers la
+                  source sont affichés. Pour lire l&apos;article complet, rendez-vous sur le site de son
+                  auteur.
+                </p>
+              ),
+            },
+          ]}
+        />
       </Panel>
     </>
   );

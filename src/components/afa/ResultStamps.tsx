@@ -1,36 +1,29 @@
-"use client";
-
-import { useAppMode } from "@/components/app/appMode";
 import { results } from "@/content/afa";
 import { Declared } from "./ui";
 
-const ROT = [-1.5, 1, -0.8];
-/** Téléphone : tampons empilés, rotations plus discrètes. */
-const ROT_APP = [-1.2, 0.8, -0.6];
-
-/** Résultats déclarés par l'ONG, en « tampons » (Manioc, panneau forêt). */
+/**
+ * Résultats déclarés par l'ONG (Manioc, panneau forêt), compilés dans un seul « tampon » :
+ * trois lignes sur téléphone, trois colonnes sur ordinateur.
+ */
 export function ResultStamps() {
-  const app = useAppMode();
   return (
     <>
-      <div className="mt-[clamp(40px,5vw,64px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-[clamp(18px,2.5vw,32px)] border-t-[1.5px] border-sand/20 pt-[clamp(32px,3.5vw,48px)] app:mt-8 app:flex app:flex-col app:gap-[26px] app:pt-[30px]">
-        {results.items.map((r, i) => (
-          <div
-            key={r.label}
-            className="relative flex flex-col gap-2 rounded-[18px] border-[2.5px] border-accent px-[22px] pt-[22px] pb-5"
-            style={{ rotate: `${(app ? ROT_APP : ROT)[i % ROT.length]}deg` }}
-          >
-            <span className="absolute -top-[13px] left-[18px] bg-forest px-2 text-[11px] app:text-[10px] font-semibold text-mint">
-              Déclaré · ONG AFA
-            </span>
-            <p className="font-ink text-[clamp(34px,3.4vw,52px)] leading-[1.05] text-accent app:text-[36px]">
-              {r.value}
-            </p>
-            <p className="text-[17px] leading-[1.4] app:text-[16px]">{r.label}</p>
-          </div>
-        ))}
+      <div className="relative mt-[clamp(40px,5vw,64px)] -rotate-[0.6deg] rounded-[18px] border-[2.5px] border-accent app:mt-9">
+        <span className="absolute -top-[11px] left-[18px] bg-forest px-2 text-[11px] font-semibold text-mint">
+          Déclaré · ONG AFA
+        </span>
+        <dl className="grid divide-y-[1.5px] divide-dashed divide-accent/60 md:grid-cols-3 md:divide-x-[1.5px] md:divide-y-0">
+          {results.items.map((r) => (
+            <div key={r.label} className="flex flex-col gap-1 px-5 py-4 md:px-6 md:py-6">
+              <dt className="order-2 text-[15px] leading-[1.35] md:text-[17px]">{r.label}</dt>
+              <dd className="order-1 font-ink text-[28px] leading-[1.05] text-accent md:text-[clamp(30px,3vw,46px)]">
+                {r.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <Declared className="mt-[22px] text-[14px] text-mint app:text-[13px]" />
+      <Declared className="mt-[18px] text-[14px] text-mint app:text-[13px]" />
     </>
   );
 }

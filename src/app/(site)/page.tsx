@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Arrow } from "@/components/afa/icons";
 import { Declared, Notebook, Panel, PillLink, SectionHead } from "@/components/afa/ui";
 import { ValueWheel } from "@/components/brand/ValueWheel";
-import { NewsListItem } from "@/components/content/NewsListItem";
+import { NewsPile } from "@/components/content/NewsPile";
 import { HeroJeSuisAfa } from "@/components/home/HeroJeSuisAfa";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TerritoryMap } from "@/components/map/TerritoryMap";
@@ -288,13 +288,7 @@ export default async function HomePage() {
               </PillLink>
             }
           />
-          <ul className="grid gap-4 md:grid-cols-2">
-            {news.map((it) => (
-              <li key={it.id} className="flex">
-                <NewsListItem item={it} />
-              </li>
-            ))}
-          </ul>
+          <NewsPile items={news} />
         </Panel>
       )}
 

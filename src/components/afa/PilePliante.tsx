@@ -30,10 +30,13 @@ const TEINTES = [
 export function PilePliante({
   plis,
   ouvertParDefaut = 0,
+  titresLongs = false,
   className,
 }: {
   plis: Pli[];
   ouvertParDefaut?: number | null;
+  /** Titres de plusieurs lignes (articles) : taille stable, deux lignes au plus une fois replié. */
+  titresLongs?: boolean;
   className?: string;
 }) {
   const base = useId();
@@ -80,9 +83,14 @@ export function PilePliante({
                   <span
                     className={cn(
                       "font-extrabold tracking-[-0.02em] transition-[font-size] duration-500",
-                      ouv
-                        ? "text-[26px] leading-[1.05] lg:text-[44px]"
-                        : "text-[19px] leading-[1.15] lg:text-[28px]",
+                      titresLongs
+                        ? cn(
+                            "text-[18px] leading-[1.2] text-balance lg:text-[24px]",
+                            ouv ? "lg:text-[28px]" : "line-clamp-2",
+                          )
+                        : ouv
+                          ? "text-[26px] leading-[1.05] lg:text-[44px]"
+                          : "text-[19px] leading-[1.15] lg:text-[28px]",
                     )}
                   >
                     {p.titre}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DeploymentBar } from "@/components/afa/dataviz";
+import { PilePliante } from "@/components/afa/PilePliante";
 import { Crumbs, CtaBand, Panel, SectionHead } from "@/components/afa/ui";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TerritoryMap } from "@/components/map/TerritoryMap";
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
 
 /**
  * Carte nationale : la carte (TerritoryMap) occupe tout le premier écran, titre et filtres au-dessus ;
- * chiffres dessous, puis la chronologie. Fond de carte CARTO / OpenStreetMap, crédité sur la carte.
+ * texte et chiffres dessous, puis la chronologie en pile pliante. Fond de carte CARTO / OpenStreetMap,
+ * crédité dans le bouton ⓘ de la carte.
  */
 export default function MapPage() {
   return (
@@ -31,16 +33,17 @@ export default function MapPage() {
               <div className="app:hidden">
                 <Crumbs items={[{ href: "/", label: "Accueil" }, { label: "Carte nationale" }]} />
               </div>
-              <h1 className="ink-title text-[clamp(44px,6vw,96px)] leading-[0.92] app:text-[40px]">
+              <h1 className="ink-title text-[clamp(36px,3.6vw,56px)] leading-[0.92] [filter:url(#afa-goo-sm)] app:text-[30px]">
                 Le territoire AFA
               </h1>
-              <p className="max-w-[52ch] text-[17px] leading-[1.55]">
-                Implantée dans la région du N&apos;Zi depuis 2016, AFA prépare son déploiement dans la Nawa,
-                puis sur l&apos;ensemble du pays.
-              </p>
             </div>
           </TerritoryMap>
           <div className="territory border-t-[1.5px] border-ink/15">
+            {/* Le texte d'introduction vit sous la carte : la carte reste lisible. */}
+            <p className="max-w-[60ch] px-[clamp(20px,4vw,64px)] pt-[clamp(22px,2.6vw,36px)] text-[17px] leading-[1.55] font-medium">
+              Implantée dans la région du N&apos;Zi depuis 2016, AFA prépare son déploiement dans la Nawa,
+              puis sur l&apos;ensemble du pays.
+            </p>
             <TerritoryStats />
           </div>
         </div>
@@ -55,38 +58,41 @@ export default function MapPage() {
             intro="La carte s'enrichira à chaque nouvelle implantation."
           />
           <DeploymentBar className="mb-8 max-w-[640px]" />
-          <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
-            <li className="afa-card sticker on-dark flex flex-col gap-3 bg-afa p-[26px] text-white">
-              <span className="text-[13px] font-semibold text-sand">
-                <time dateTime={site.foundedOn}>{formatDate(site.foundedOn)}</time>
-              </span>
-              <span className="text-[clamp(24px,2.4vw,28px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
-                Création d&apos;AFA dans le N&apos;Zi
-              </span>
-              <span className="text-[16px] leading-normal text-sand">
-                Plantations de manioc, unités de transformation et coopératives accompagnées dans une dizaine
-                de sous-préfectures.
-              </span>
-            </li>
-            <li className="afa-card flex flex-col gap-3 rounded-[22px] border-[1.5px] border-dashed border-ink bg-white p-[26px]">
-              <span className="text-[13px] font-semibold text-accent-text">Prochaine étape</span>
-              <span className="text-[clamp(24px,2.4vw,28px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
-                Région de la Nawa
-              </span>
-              <span className="text-[16px] leading-normal text-ink-soft">
-                Chef-lieu : Soubré. Première étape du déploiement national annoncé par AFA.
-              </span>
-            </li>
-            <li className="afa-card flex flex-col gap-3 rounded-[22px] border-[1.5px] border-dashed border-ink bg-cream p-[26px]">
-              <span className="text-[13px] font-semibold text-accent-text">Ensuite</span>
-              <span className="text-[clamp(24px,2.4vw,28px)] leading-[1.05] font-extrabold tracking-[-0.02em]">
-                Les autres régions de Côte d&apos;Ivoire
-              </span>
-              <span className="text-[16px] leading-normal text-ink-soft">
-                Un déploiement progressif sur l&apos;ensemble du territoire national.
-              </span>
-            </li>
-          </ol>
+          <PilePliante
+            plis={[
+              {
+                id: "creation",
+                titre: "Création d'AFA dans le N'Zi",
+                sous: formatDate(site.foundedOn),
+                contenu: (
+                  <p className="max-w-[60ch] text-[16px] leading-normal lg:text-[18px]">
+                    Plantations de manioc, unités de transformation et coopératives accompagnées dans une
+                    dizaine de sous-préfectures.
+                  </p>
+                ),
+              },
+              {
+                id: "nawa",
+                titre: "Région de la Nawa",
+                sous: "Prochaine étape",
+                contenu: (
+                  <p className="max-w-[60ch] text-[16px] leading-normal lg:text-[18px]">
+                    Chef-lieu : Soubré. Première étape du déploiement national annoncé par AFA.
+                  </p>
+                ),
+              },
+              {
+                id: "ensuite",
+                titre: "Les autres régions de Côte d'Ivoire",
+                sous: "Ensuite",
+                contenu: (
+                  <p className="max-w-[60ch] text-[16px] leading-normal lg:text-[18px]">
+                    Un déploiement progressif sur l&apos;ensemble du territoire national.
+                  </p>
+                ),
+              },
+            ]}
+          />
         </Panel>
 
         <CtaBand

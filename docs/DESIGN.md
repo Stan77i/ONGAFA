@@ -85,8 +85,8 @@ Refonte v2 : `afa/` (`Panel`, `SectionHead`, `PillLink`, `AnchorPills`, `CtaBand
 `AfaIcon`, `InkFilter`, `AfaChrome`), `home/HeroJeSuisAfa`, `layout/HeroPanel`, `layout/SiteMenu`,
 `layout/VivrierHero`, `map/TerritoryMap` + `map/TerritoryStats`, `join/ProfilePicker`, `search/` (`SearchPalette`, `SearchButton`, `NewsBadge`),
 `afa/dataviz` (`DeploymentBar`, `VeillePulse`), `afa/Signpost` (carrefour de la veille ; simple liste des dernières informations sur téléphone),
-`content/NewsListItem` (feuille tenue par un scotch : source, date, titre, extrait, lien ; pas d'en-tête de journal répété,
-sans fond coloré, deux mises en page alternées selon `index`). Photos de l'ONG dans `public/photos/` (WebP, variante
+`content/NewsPile` (veille en pile pliante : titre, source et date repliés ; fiche papier dépliée avec thème,
+cultures, extrait court et lien vers la source). Photos de l'ONG dans `public/photos/` (WebP, variante
 560 px pour le mobile) ; photos détourées `manioc-detoure.webp` et `mais-detoure.webp`, collées aux cartes « affiche ».
 
 Sections interactives (refonte du 2026-11-29) :
@@ -99,8 +99,15 @@ Sections interactives (refonte du 2026-11-29) :
   les dossiers suivants glissent vers le bas (`top` .75 s).
 - `brand/ValueFan` + `afa/ResultStamps` (Manioc #chaine) : éventail de 7 cartes (glisser ou pastilles) et résultats
   déclarés en « tampons ».
-- `afa/VarietyBasket` (Manioc #varietes) : panier tressé de 7 cartes-variétés ; une carte piochée sort du panier,
-  « Renverser le panier » les étale. Illustration `femme-manioc-tete.webp` fournie par l'ONG.
+- `afa/VarietyBasket` (Manioc #varietes) : panier tressé de 7 cartes-variétés ; une carte piochée sort du panier et
+  sa fiche s'ouvre en petite fenêtre posée sur le panier ; consigne et « Renverser le panier » en petit au-dessus, pour
+  laisser toute la place à l'illustration `femme-manioc-tete.webp` (fournie par l'ONG).
+- `afa/PilePliante` (« pliant-dépliant », 2026-11-29) : cartes teintées (forêt, latérite, feuille claire, orange) qui se
+  chevauchent, une seule ouverte à la fois, téléphone et ordinateur (en grand). Règle : toute liste de blocs longs
+  (domaines, dérivés, doux/amer, veille, sources, chronologie) se range en pile plutôt qu'en mur de cartes.
+  `titresLongs` pour les titres d'articles. `content/NewsPile` l'applique à la veille.
+- Carte nationale : titre seul et filtres sur la carte, texte d'introduction dessous ; crédits OpenStreetMap / CARTO
+  repliés dans le bouton ⓘ (obligation de licence, toujours accessibles).
   Textes des étapes : `VALUE_CHAIN_STEPS.text` (rédigés depuis `afa.ts`, à faire valider par l'ONG).
 
 ## Règles d'usage

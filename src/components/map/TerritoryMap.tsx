@@ -197,6 +197,10 @@ export function TerritoryMap({
           m.on("resize", project);
           m.once("load", () => {
             if (!alive) return;
+            // Crédits repliés dans le bouton ⓘ (licences OpenStreetMap et CARTO : toujours accessibles).
+            const attrib = m.getContainer().querySelector(".maplibregl-ctrl-attrib");
+            attrib?.classList.remove("maplibregl-compact-show");
+            attrib?.removeAttribute("open");
             setState("ready");
             // Ordinateur : la fiche du N'Zi s'ouvre d'emblée ; téléphone : on touche une épingle.
             if (m.getContainer().clientWidth >= 640) setOpen("nzi");
@@ -269,7 +273,10 @@ export function TerritoryMap({
       {/* Fondu du haut : le titre reste lisible sur la carte. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[min(58%,520px)] bg-[linear-gradient(var(--tm-bg)_35%,transparent)]"
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 z-[1] bg-[linear-gradient(var(--tm-bg)_35%,transparent)]",
+          page ? "h-[min(36%,300px)] app:h-[min(30%,190px)]" : "h-[min(58%,520px)]",
+        )}
       />
 
       {/* Itinéraire N'Zi → Nawa */}
@@ -431,7 +438,7 @@ export function TerritoryMap({
         ref={headRef}
         className={cn(
           "pointer-events-none relative z-[5] mx-auto flex max-w-[900px] flex-col items-center gap-4 px-[clamp(16px,4vw,48px)] text-center",
-          page ? "pt-[clamp(110px,10vw,140px)] app:pt-6" : "pt-[clamp(28px,5vw,72px)]",
+          page ? "gap-3 pt-[clamp(104px,8vw,120px)] app:pt-4" : "pt-[clamp(28px,5vw,72px)]",
         )}
       >
         <div className="pointer-events-auto flex flex-col items-center gap-3.5">{children}</div>

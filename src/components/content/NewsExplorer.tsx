@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { markVeilleSeen, veilleSeenAt } from "@/lib/search/client";
-import { NewsListItem } from "@/components/content/NewsListItem";
+import { NewsPile } from "@/components/content/NewsPile";
 import type { NewsEntry, Option } from "@/lib/content/data";
 import { cn } from "@/lib/cn";
 
@@ -25,12 +25,7 @@ function Pills({
 }) {
   const items = [{ slug: null as string | null, name: all }, ...options];
   return (
-    // Téléphone : une seule ligne qu'on fait glisser, au lieu d'un mur de pastilles.
-    <div
-      role="group"
-      aria-label={label}
-      className="flex flex-wrap gap-2 app:w-full app:flex-nowrap app:overflow-x-auto app:pb-1 app:[scrollbar-width:none]"
-    >
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {items.map((it) => {
         const active = it.slug === value;
         return (
@@ -72,6 +67,8 @@ export function NewsExplorer({
   const [category, setCategory] = useState<string | null>(null);
   const [crop, setCrop] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
+  // Filtres repliés par défaut : une ligne de résumé, le détail se déplie.
+  const [filtresOuverts, setFiltresOuverts] = useState(false);
   // Informations parues depuis la dernière visite de la veille (mémoire de ce navigateur).
   const [seenAt, setSeenAt] = useState<number | null>(null);
   useEffect(() => {
@@ -98,37 +95,88 @@ export function NewsExplorer({
   const cropLabel = crop
     ? (crops.find((c) => c.slug === crop)?.name ?? "Toutes les cultures")
     : "Toutes les cultures";
+  const categoryLabel = category
+    ? (categories.find((c) => c.slug === category)?.name ?? "Tous les thèmes")
+    : "Tous les thèmes";
   const filteredOut = filtered.length === 0 && items.length > 0;
 
   return (
     <div>
-      <div className="mb-[clamp(24px,3vw,40px)] flex flex-wrap items-end justify-between gap-5">
-        <div className="flex max-w-[760px] flex-col gap-3.5">
-          <p className="eyebrow text-accent-text">Information agricole</p>
-          <h2 id={headingId} className="h-section">
-            La veille du vivrier
-          </h2>
-        </div>
-        {crops.length > 0 && (
-          <Pills
-            label="Filtrer par culture"
-            all="Toutes les cultures"
-            options={crops}
-            value={crop}
-            onChange={(v) => reset(() => setCrop(v))}
-          />
-        )}
+      <div className="mb-[clamp(20px,2.5vw,32px)] flex max-w-[760px] flex-col gap-3.5">
+        <p className="eyebrow text-accent-text">Information agricole</p>
+        <h2 id={headingId} className="h-section">
+          La veille du vivrier
+        </h2>
       </div>
-      {categories.length > 0 && items.length > 0 && (
-        <div className="mb-6">
-          <Pills
-            size="sm"
-            label="Filtrer par thème"
-            all="Tous les thèmes"
-            options={categories}
-            value={category}
-            onChange={(v) => reset(() => setCategory(v))}
-          />
+      {items.length > 0 && (crops.length > 0 || categories.length > 0) && (
+        <div className="mb-6 rounded-[22px] border-[1.5px] border-ink bg-white text-ink">
+          <button
+            type="button"
+            aria-expanded={filtresOuverts}
+            aria-controls="filtres-veille"
+            onClick={() => setFiltresOuverts(!filtresOuverts)}
+            className="flex min-h-14 w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 px-5 py-2.5 text-left"
+          >
+            <span className="text-[16px] font-extrabold">Filtrer</span>
+            <span className="order-last basis-full text-[14px] font-semibold text-ink-soft sm:order-none sm:basis-auto sm:flex-1">
+              {cropLabel} · {categoryLabel}
+            </span>
+            <span className="ml-auto text-[14px] font-semibold sm:ml-0">
+              {filtered.length} information{filtered.length > 1 ? "s" : ""}
+            </span>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className={cn("flex-none transition-transform duration-300", filtresOuverts && "rotate-180")}
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+          <div
+            className={cn(
+              "rm-fast grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.2,.85,.2,1)]",
+              filtresOuverts ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+            )}
+          >
+            <div id="filtres-veille" className="overflow-hidden" inert={!filtresOuverts}>
+              <div className="flex flex-col gap-4 border-t-[1.5px] border-rule px-5 pt-4 pb-5">
+                {crops.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    <p className="text-[13px] font-semibold text-ink-soft">Culture</p>
+                    <Pills
+                      label="Filtrer par culture"
+                      all="Toutes les cultures"
+                      options={crops}
+                      value={crop}
+                      onChange={(v) => reset(() => setCrop(v))}
+                    />
+                  </div>
+                )}
+                {categories.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    <p className="text-[13px] font-semibold text-ink-soft">Thème</p>
+                    <Pills
+                      size="sm"
+                      label="Filtrer par thème"
+                      all="Tous les thèmes"
+                      options={categories}
+                      value={category}
+                      onChange={(v) => reset(() => setCategory(v))}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       )}
       <p className="sr-only" aria-live="polite">
@@ -173,17 +221,11 @@ export function NewsExplorer({
           </ul>
         </div>
       ) : (
-        <ul className="grid gap-5 md:grid-cols-2">
-          {filtered.slice(0, shown).map((it, i) => (
-            <li key={it.id} className="flex">
-              <NewsListItem
-                index={i}
-                item={it}
-                isNew={seenAt !== null && Date.parse(it.publishedAt) > seenAt}
-              />
-            </li>
-          ))}
-        </ul>
+        <NewsPile
+          key={`${crop ?? ""}-${category ?? ""}`}
+          items={filtered.slice(0, shown)}
+          isNew={(it) => seenAt !== null && Date.parse(it.publishedAt) > seenAt}
+        />
       )}
       {shown < filtered.length && (
         <div className="mt-8 text-center">
