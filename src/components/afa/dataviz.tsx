@@ -17,7 +17,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
     { k: "active", label: "Implantée", v: n.active, cls: "bg-afa text-white border-ink" },
     {
       k: "upcoming",
-      label: "Prochaine étape",
+      label: "En cours",
       v: n.upcoming,
       cls: "text-ink border-ink bg-accent",
     },
@@ -44,7 +44,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
       <div
         className="flex h-12 gap-1.5"
         role="img"
-        aria-label={`${n.active} région implantée, ${n.upcoming} prochaine étape, ${n.later} régions à venir, sur ${total}.`}
+        aria-label={`${n.active} région implantée, ${n.upcoming} en cours, ${n.later} régions à venir, sur ${total}.`}
       >
         {seg.map((s) => (
           <span

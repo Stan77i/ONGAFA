@@ -451,6 +451,24 @@ export function TerritoryMap({
               </span>
               <Link
                 href={cur.cta.href}
+                onClick={(e) => {
+                  // Page /carte : les étapes vivent dans le panneau pliant ; on l'ouvre au bon volet.
+                  const volet = page ? document.getElementById("chronologie") : null;
+                  if (cur.cta.href.endsWith("#chronologie") && volet instanceof HTMLDetailsElement) {
+                    e.preventDefault();
+                    volet.open = true;
+                    setDeplie(true);
+                    if (small) setOpen(null);
+                    // Après le dépliage du panneau (0,5 s) : le volet en vue.
+                    // Défilement limité au panneau (la page et la carte ne bougent pas).
+                    window.setTimeout(() => {
+                      const box = volet.closest<HTMLElement>("[data-panneau-defile]");
+                      if (!box) return;
+                      const dy = volet.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+                      box.scrollBy({ top: dy, behavior: "smooth" });
+                    }, 550);
+                  }
+                }}
                 className="inline-flex min-h-11 flex-none items-center rounded-full border-[1.5px] border-ink px-4 text-[14px] font-semibold hover:bg-ink hover:text-sand"
               >
                 {cur.cta.label}
@@ -524,7 +542,10 @@ export function TerritoryMap({
             )}
           >
             <div id="carte-details" className="min-h-0 overflow-hidden" inert={!deplie}>
-              <div className="flex max-h-[min(62svh,600px)] flex-col gap-4 overflow-y-auto border-t border-current/12 px-4 pt-4 pb-8 [mask-image:linear-gradient(#000_calc(100%-28px),transparent)] app:max-h-[calc(100svh-300px)]">
+              <div
+                data-panneau-defile=""
+                className="flex max-h-[min(62svh,600px)] flex-col gap-4 overflow-y-auto border-t border-current/12 px-4 pt-4 pb-8 [mask-image:linear-gradient(#000_calc(100%-28px),transparent)] app:max-h-[calc(100svh-300px)]"
+              >
                 <form
                   role="search"
                   aria-label="Filtrer les lieux AFA"
@@ -676,7 +697,12 @@ export function TerritoryMap({
 
       {/* Zoom */}
       {state === "ready" && !small && (
-        <div className="absolute bottom-10 left-4 z-[5] flex flex-col gap-2">
+        <div
+          className={cn(
+            "absolute z-[5] flex flex-col gap-2",
+            page ? "right-4 bottom-12" : "bottom-10 left-4",
+          )}
+        >
           <MapButton label="Zoomer" onClick={() => zoom(0.8)}>
             +
           </MapButton>
