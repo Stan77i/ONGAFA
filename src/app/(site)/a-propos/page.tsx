@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AfaIconDark, Check } from "@/components/afa/icons";
 import { PhotoStory, type StorySpot } from "@/components/afa/PhotoStory";
 import { AnchorPills, Crumbs, CtaBand, Declared, Notebook, Panel, SectionHead } from "@/components/afa/ui";
+import { BinderTabs } from "@/components/afa/BinderTabs";
 import { FoldList } from "@/components/afa/FoldList";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
@@ -185,28 +186,18 @@ export default function AboutPage() {
       </Panel>
 
       <Panel id="objet" tone="cream" labelledBy="t-objet">
-        <SectionHead
-          id="t-objet"
-          eyebrow="02 — Notre objet"
-          title="Ce pour quoi AFA a été créée."
-          intro={<p className="text-[16px]">Extrait de l&apos;objet de l&apos;association.</p>}
+        <BinderTabs
+          items={purpose}
+          head={
+            <SectionHead
+              id="t-objet"
+              eyebrow="02 — Notre objet"
+              title="Ce pour quoi AFA a été créée."
+              intro={<p className="text-[16px]">Extrait de l&apos;objet de l&apos;association.</p>}
+              className="mb-0!"
+            />
+          }
         />
-        <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {purpose.map((t, i) => (
-            <li
-              key={t}
-              className={`afa-card sticker grid grid-cols-[auto_1fr] items-start gap-[18px] bg-white px-6 py-[22px] ${i === 0 ? "md:col-span-2" : ""}`}
-            >
-              <span
-                aria-hidden="true"
-                className="min-w-11 font-ink text-[40px] leading-none text-accent-deep"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-[17px] leading-normal">{t}</span>
-            </li>
-          ))}
-        </ol>
       </Panel>
 
       <Panel id="realisations" tone="forest" labelledBy="t-realisations">
