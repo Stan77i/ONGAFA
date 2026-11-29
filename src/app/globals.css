@@ -49,6 +49,7 @@
   --font-display: var(--font-archivo), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-ink: var(--font-shrikhand), "Arial Black", Georgia, serif;
   --font-hand: var(--font-reenie), "Comic Sans MS", cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Échelle fluide mobile → ordinateur */
   --text-display: clamp(2.25rem, 1.6rem + 3.2vw, 4rem);
@@ -781,4 +782,62 @@ html[data-theme="dark"] .territory .eyebrow {
 }
 .territory .maplibregl-ctrl-attrib {
   font-size: 11px;
+}
+/* ───────── Pied de page « Je suis … » (SiteFooter) ───────── */
+@keyframes afaWalkIn {
+  from {
+    transform: translateX(-90px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes afaBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.5deg);
+  }
+}
+.footer-card {
+  background-color: var(--color-forest);
+  background-image:
+    radial-gradient(rgb(247 242 232 / 0.07) 1px, transparent 1.3px),
+    radial-gradient(rgb(0 0 0 / 0.25) 1px, transparent 1.3px);
+  background-size:
+    5px 5px,
+    7px 7px;
+  background-position:
+    0 0,
+    2px 3px;
+}
+.footer-band {
+  background: var(--color-sand);
+}
+html[data-theme="dark"] .footer-band {
+  background: #1c2217;
+}
+html[data-theme="dark"] .footer-card {
+  background-color: #141d0e;
+}
+.footer-note {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(90deg, transparent 22px, rgb(192 57 43 / 0.45) 22px 23px, transparent 23px),
+    repeating-linear-gradient(180deg, transparent 0 23px, rgb(159 179 217 / 0.7) 23px 24px);
+  box-shadow: var(--shadow-paper);
+}
+/* L'ancien mot n'est visible que pendant afaMeltOut. */
+.footer-word-out {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-walk,
+  .footer-bob {
+    animation: none !important;
+  }
 }

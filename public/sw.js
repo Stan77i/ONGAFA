@@ -4,7 +4,7 @@
  * - Fichiers statiques (_next, photos, polices, icônes) : cache puis mise à jour en arrière-plan.
  * Changer VERSION pour purger les anciens caches.
  */
-const VERSION = "afa-v1";
+const VERSION = "afa-v2";
 const SCOPE = self.registration.scope; // ex. https://stan77i.github.io/ONGAFA/
 const PRECACHE = [
   "",

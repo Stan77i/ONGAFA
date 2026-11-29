@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { site } from "@/config/site";
 import { InkFilter } from "@/components/afa/InkFilter";
 import { RegisterServiceWorker } from "@/components/app/RegisterServiceWorker";
-import { archivo, reenieBeanie, shrikhand } from "./fonts";
+import { archivo, jetbrainsMono, reenieBeanie, shrikhand } from "./fonts";
 import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fr"
       suppressHydrationWarning
-      className={`${archivo.variable} ${shrikhand.variable} ${reenieBeanie.variable} h-full antialiased`}
+      className={`${archivo.variable} ${shrikhand.variable} ${reenieBeanie.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         {/* Thème jour/nuit appliqué avant l'affichage (pas de flash) : choix mémorisé, sinon réglage de l'appareil. */}
