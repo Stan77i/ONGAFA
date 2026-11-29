@@ -13,7 +13,7 @@ export function SearchButton({ className, label = false }: { className?: string;
       aria-keyshortcuts="Control+K Meta+K /"
       title="Rechercher (/ ou Ctrl+K)"
       className={cn(
-        "flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full text-[12.5px] font-bold tracking-[0.06em] uppercase",
+        "flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full text-[12.5px] font-bold",
         className,
       )}
     >

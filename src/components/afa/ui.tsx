@@ -1,5 +1,4 @@
 import { Rature } from "@/components/brand/Rature";
-import { Fireflies } from "@/components/theme/NightSky";
 import Link from "next/link";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { results } from "@/content/afa";
@@ -64,7 +63,6 @@ export function Panel({
         data-tone={tone}
         style={style}
       >
-        {tone === "forest" && <Fireflies />}
         {children}
       </div>
     </Tag>
@@ -162,14 +160,14 @@ const pillVariants: Record<PillVariant, string> = {
   outline: "border-[1.5px] border-ink text-ink hover:bg-ink hover:text-sand",
   "outline-light": "border-[1.5px] border-sand/70 text-sand hover:bg-sand hover:text-ink",
   ink: "bg-ink text-sand hover:bg-forest",
-  orange: "cta-glow border-[1.5px] border-ink bg-accent text-ink hover:bg-accent-hover",
+  orange: "border-[1.5px] border-ink bg-accent text-ink hover:bg-accent-hover",
   cream: "border-[1.5px] border-ink bg-sand text-ink hover:bg-white",
 };
 const pillSizes: Record<PillSize, string> = {
-  sm: "min-h-11 px-[18px] text-[15px] font-bold",
-  md: "min-h-[52px] px-[26px] text-[15px] font-bold sm:text-base",
-  lg: "min-h-[60px] px-7 text-[17px] font-extrabold",
-  xl: "min-h-[64px] px-8 text-[18px] font-extrabold sm:min-h-[68px] sm:text-[19px]",
+  sm: "min-h-11 px-[18px] text-[15px] font-semibold",
+  md: "min-h-[52px] px-[26px] text-[15px] font-semibold sm:text-base",
+  lg: "min-h-[60px] px-7 text-[17px] font-semibold",
+  xl: "min-h-[64px] px-8 text-[18px] font-semibold sm:min-h-[68px] sm:text-[19px]",
 };
 
 export function pillClass(variant: PillVariant = "outline", size: PillSize = "md", className?: string) {
@@ -195,7 +193,7 @@ export function PillLink({
 export function Crumbs({ items }: { items: { href?: string; label: string }[] }) {
   return (
     <nav aria-label="Fil d'Ariane">
-      <ol className="flex flex-wrap items-center gap-2 text-[13px] font-bold tracking-[0.08em] uppercase">
+      <ol className="flex flex-wrap items-center gap-2 text-[13px] font-bold">
         {items.map((c, i) => (
           <li key={c.label} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden="true">/</span>}

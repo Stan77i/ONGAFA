@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { site } from "@/config/site";
-import { INTRO_DONE, OPEN_INSTALL, isAppMode, isIos, isStandalone, store } from "./appMode";
+import { OPEN_INSTALL, isIos, isStandalone, store } from "./appMode";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
@@ -11,21 +11,19 @@ const BENEFITS = ["Ouverture en un geste, en plein écran", "Pages déjà consul
 
 /**
  * Panneau bas « Installer AFA ». Android/Chrome : vraie invite (`beforeinstallprompt`).
- * iOS : explication « Partager → Sur l'écran d'accueil ». Proposé ~3 s après l'entrée dans l'app,
- * plus jamais après « Plus tard » ; toujours accessible depuis le menu (événement OPEN_INSTALL).
+ * iOS : explication « Partager → Sur l'écran d'accueil ». Jamais ouvert d'office : seulement depuis
+ * le menu (événement OPEN_INSTALL), pour ne pas interrompre l'arrivée sur une page.
  */
 export function InstallPrompt() {
   const [open, setOpen] = useState(false);
   const [deferred, setDeferred] = useState<InstallEvent | null>(null);
   const ios = useSyncExternalStore(noop, isIos, () => false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const deferredRef = useRef<InstallEvent | null>(null);
 
   useEffect(() => {
     if (isStandalone()) return;
     const onPrompt = (e: Event) => {
       e.preventDefault();
-      deferredRef.current = e as InstallEvent;
       setDeferred(e as InstallEvent);
     };
     const onInstalled = () => {
@@ -33,24 +31,13 @@ export function InstallPrompt() {
       setOpen(false);
     };
     const onOpen = () => setOpen(true);
-    let timer = 0;
-    const schedule = () => {
-      if (!isAppMode() || store.get("afa:install")) return;
-      // Proposé d'office seulement si l'installation est réellement possible (invite reçue ou iOS).
-      timer = window.setTimeout(() => (isIos() || deferredRef.current) && setOpen(true), 3000);
-    };
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     window.addEventListener(OPEN_INSTALL, onOpen);
-    if (document.documentElement.dataset.intro === "1")
-      window.addEventListener(INTRO_DONE, schedule, { once: true });
-    else schedule();
     return () => {
-      window.clearTimeout(timer);
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
       window.removeEventListener(OPEN_INSTALL, onOpen);
-      window.removeEventListener(INTRO_DONE, schedule);
     };
   }, []);
 
@@ -117,7 +104,7 @@ export function InstallPrompt() {
                 ]
             ).map((t, i) => (
               <li key={t} className="flex items-start gap-2.5">
-                <span className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-black">
+                <span className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-semibold">
                   {i + 1}
                 </span>
                 {t}
@@ -130,7 +117,7 @@ export function InstallPrompt() {
               <li key={t} className="flex items-start gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-black"
+                  className="grid size-[22px] flex-none place-items-center rounded-full border-[1.5px] border-ink bg-accent text-[12px] font-semibold"
                 >
                   ✓
                 </span>
@@ -152,7 +139,7 @@ export function InstallPrompt() {
             <button
               type="button"
               onClick={install}
-              className="min-h-14 flex-1 cursor-pointer rounded-full border-[1.5px] border-ink bg-accent text-[17px] font-extrabold hover:bg-accent-hover"
+              className="min-h-14 flex-1 cursor-pointer rounded-full border-[1.5px] border-ink bg-accent text-[17px] font-semibold hover:bg-accent-hover"
             >
               Installer
             </button>

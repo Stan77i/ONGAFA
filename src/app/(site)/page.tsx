@@ -1,14 +1,13 @@
-import { DomainMedallion, hasDomainPhoto } from "@/components/afa/DomainMedallion";
+import { DomainMedallion } from "@/components/afa/DomainMedallion";
 import Link from "next/link";
-import { DeploymentBar } from "@/components/afa/dataviz";
-import { domainIcon } from "@/components/afa/domains";
-import { AfaIcon, Arrow } from "@/components/afa/icons";
+import { Arrow } from "@/components/afa/icons";
 import { Declared, Notebook, Panel, PillLink, SectionHead } from "@/components/afa/ui";
 import { ValueWheel } from "@/components/brand/ValueWheel";
 import { NewsListItem } from "@/components/content/NewsListItem";
 import { HeroJeSuisAfa } from "@/components/home/HeroJeSuisAfa";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { AfaMap } from "@/components/map/AfaMap";
+import { TerritoryMap } from "@/components/map/TerritoryMap";
+import { TerritoryStats } from "@/components/map/TerritoryStats";
 import { links } from "@/config/navigation";
 import { site } from "@/config/site";
 import { cassava, domains, results } from "@/content/afa";
@@ -42,26 +41,11 @@ export default async function HomePage() {
     <>
       <HeroJeSuisAfa header={<SiteHeader variant="home" current="/" />} />
 
-      {/* 02 — Devise */}
+      {/* 02 · Devise */}
       <Panel id="histoire" tone="sand" label="Notre devise" bare className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-[clamp(20px,3vw,48px)] px-[clamp(20px,4vw,64px)] pt-[clamp(24px,4vw,64px)] pb-[clamp(20px,3vw,40px)]">
           <div className="flex max-w-[300px] flex-[1_1_230px] flex-col justify-between gap-[18px] self-stretch">
             <div className="flex items-start gap-2.5">
-              <svg
-                width="30"
-                height="30"
-                viewBox="0 0 30 30"
-                aria-hidden="true"
-                className="-mt-1.5 flex-none"
-              >
-                <path
-                  d="M15 2 V9 M4 8 L10 13 M26 8 L20 13 M2 20 H9"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
               <div className="flex flex-col gap-2">
                 <p className="text-[16px] leading-normal">
                   Depuis le 3 juin 2016, l&apos;ONG {site.name} structure la filière manioc, de la plantation
@@ -69,7 +53,7 @@ export default async function HomePage() {
                 </p>
                 <Link
                   href="/a-propos#histoire"
-                  className="flex min-h-11 items-center gap-2 text-[13px] font-extrabold tracking-[0.04em] text-forest uppercase hover:underline"
+                  className="flex min-h-11 items-center gap-2 text-[13px] font-semibold text-forest hover:underline"
                 >
                   Lire notre histoire <Arrow />
                 </Link>
@@ -125,7 +109,7 @@ export default async function HomePage() {
           <div className="flex min-w-0 flex-[1.6_1_340px] flex-col gap-5">
             <p className="eyebrow text-accent-text">Notre devise</p>
             <h2 className="m-0 text-[clamp(40px,5.4vw,88px)] leading-[0.94] font-extrabold tracking-[-0.035em]">
-              {site.slogan}.
+              {site.slogan}
             </h2>
             <p className="self-end text-[14px] font-semibold text-ink-soft">
               Région du N&apos;Zi · {site.country}
@@ -149,13 +133,13 @@ export default async function HomePage() {
         </div>
       </Panel>
 
-      {/* 03 — Domaines */}
+      {/* 03 · Domaines */}
       <Panel tone="cream" labelledBy="t-domaines">
         <SectionHead
           id="t-domaines"
           tone="cream"
-          eyebrow="03 — Ce que fait AFA"
-          title="Le manioc d'abord. Et tout ce qui permet d'en vivre."
+          eyebrow="Ce que fait AFA"
+          title="Le manioc d'abord, et tout ce qui permet d'en vivre"
           maxWidth="760px"
           action={
             <PillLink href="/actions" variant="outline" size="md">
@@ -176,7 +160,7 @@ export default async function HomePage() {
                   {featured.title}
                 </h3>
                 <p className="max-w-[46ch] text-[17px] leading-[1.55]">{featured.text}</p>
-                <span className="mt-auto inline-flex items-center gap-2.5 text-[14px] font-extrabold tracking-[0.06em] text-mint uppercase group-hover:underline">
+                <span className="mt-auto inline-flex items-center gap-2.5 text-[14px] font-semibold text-mint group-hover:underline">
                   Explorer l&apos;espace manioc <Arrow color="#a9c98f" />
                 </span>
               </div>
@@ -203,7 +187,7 @@ export default async function HomePage() {
                   ].map((step) => (
                     <li
                       key={step}
-                      className="rounded-full border-[1.5px] border-sand/45 px-3.5 py-[7px] text-[13px] font-bold"
+                      className="rounded-lg border-[1.5px] border-sand/45 px-3.5 py-[7px] text-[13px] font-bold"
                     >
                       {step}
                     </li>
@@ -215,13 +199,7 @@ export default async function HomePage() {
           {others.map((d, i) => (
             <li key={d.slug} className={i === others.length - 1 ? "md:col-span-2 lg:col-span-1" : undefined}>
               <div className="afa-card sticker flex h-full flex-col gap-3 bg-white p-6">
-                <div className="flex h-[88px] items-end">
-                  {hasDomainPhoto(d.slug) ? (
-                    <DomainMedallion slug={d.slug} className="size-[88px]" />
-                  ) : (
-                    <AfaIcon name={domainIcon[d.slug]} size={56} data-card-icon="" />
-                  )}
-                </div>
+                <DomainMedallion slug={d.slug} className="size-[88px]" />
                 <h3 className="mt-2 text-[23px] leading-[1.1] font-extrabold tracking-[-0.02em]">
                   {d.title}
                 </h3>
@@ -232,22 +210,21 @@ export default async function HomePage() {
         </ul>
       </Panel>
 
-      {/* 04 — Chaîne de valeur */}
+      {/* 04 · Chaîne de valeur */}
       <Panel frameClassName="app-flat" tone="forest" labelledBy="t-chaine" className="overflow-hidden">
         <SectionHead
           id="t-chaine"
           tone="forest"
-          eyebrow="04 — Filière manioc"
+          eyebrow="Filière manioc"
           title={
             <>
-              Du champ aux produits finis,{" "}
-              <span className="hand text-[1.15em] text-accent">un seul fil.</span>
+              Du champ aux produits finis, <span className="hand text-[1.15em] text-accent">un seul fil</span>
             </>
           }
           intro="AFA veut agir sur toute la chaîne de valeur du manioc, pour que la valeur créée profite d'abord aux productrices et aux producteurs."
         />
         <ValueWheel />
-        <p className="eyebrow mt-9 mb-3 hidden text-mint app:block">Les dérivés · faites glisser →</p>
+        <p className="eyebrow mt-9 mb-3 hidden text-mint app:block">Les dérivés</p>
         <ul className="app-rail mt-[clamp(36px,4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4 app:mt-0">
           {cassava.derivatives.map((g) => (
             <li key={g.group}>
@@ -270,30 +247,28 @@ export default async function HomePage() {
         </ul>
       </Panel>
 
-      {/* 05 — Carte (aperçu vivant) */}
-      <Panel tone="night" labelledBy="t-carte" bare className="min-h-[max(640px,88svh)] overflow-hidden">
-        <AfaMap mode="teaser" className="absolute inset-0" />
-        <div className="pointer-events-none relative z-[2] flex max-w-[560px] flex-col gap-[18px] px-[clamp(20px,4vw,64px)] py-[clamp(28px,4.5vw,72px)] max-sm:bg-[linear-gradient(rgba(20,26,16,.92),rgba(20,26,16,.6)_75%,transparent)]">
-          <p className="eyebrow text-mint">05 — Déploiement national</p>
-          <h2 id="t-carte" className="h-section text-white">
-            Du N&apos;Zi à toute la Côte d&apos;Ivoire.
+      {/* Carte du territoire, plein cadre */}
+      <Panel tone="sand" labelledBy="t-carte" bare className="overflow-hidden">
+        <TerritoryMap variant="section">
+          <p className="eyebrow">Déploiement national</p>
+          <h2 id="t-carte" className="h-section max-w-[16ch]">
+            Du N&apos;Zi à toute la Côte d&apos;Ivoire
           </h2>
-          <p className="max-w-[46ch] text-[17px] leading-[1.55] text-sand sm:text-[18px]">
+          <p className="max-w-[52ch] text-[17px] leading-[1.55]">
             Après sa région d&apos;origine, AFA prévoit de se déployer dans la Nawa, puis progressivement dans
             les autres régions du pays.
           </p>
-          <p className="hand text-[clamp(30px,2.6vw,40px)] text-accent">
-            On ne regarde pas la carte. On entre dans le territoire.
-          </p>
+        </TerritoryMap>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t-[1.5px] border-ink/15">
+          <TerritoryStats className="flex-1" />
           <PillLink
             href="/carte"
             variant="orange"
             size="lg"
-            className="pointer-events-auto mt-1.5 self-start"
+            className="mx-[clamp(20px,4vw,64px)] mb-[clamp(24px,3vw,40px)] self-end"
           >
             Entrer dans le territoire <Arrow />
           </PillLink>
-          <DeploymentBar dark className="pointer-events-auto mt-4 w-full max-w-[420px]" />
         </div>
       </Panel>
 
@@ -303,7 +278,7 @@ export default async function HomePage() {
           <SectionHead
             id="t-veille"
             eyebrow="Veille du vivrier"
-            title="Les dernières informations agricoles."
+            title="Les dernières informations agricoles"
             intro="Collectées toutes les deux heures auprès de l'AIP, du CNRA, de l'ANADER et de la presse ivoirienne. Chaque information renvoie vers sa source."
             action={
               <PillLink href="/veille" variant="outline" size="md">
@@ -321,14 +296,14 @@ export default async function HomePage() {
         </Panel>
       )}
 
-      {/* 06 — Rejoindre */}
+      {/* 06 · Rejoindre */}
       <Panel
         tone="orange"
         labelledBy="t-rejoindre"
         className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-[clamp(28px,4vw,64px)] overflow-hidden py-[clamp(32px,5vw,80px)]"
       >
         <div className="relative flex flex-col gap-5">
-          <p className="eyebrow">06 — Le réseau AFA</p>
+          <p className="eyebrow">Le réseau AFA</p>
           <h2 id="t-rejoindre" className="ink-title text-[clamp(76px,11vw,190px)]">
             Et vous<span className="ml-[0.12em]">?</span>
           </h2>

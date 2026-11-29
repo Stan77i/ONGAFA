@@ -54,12 +54,6 @@ function NewspaperArt() {
           />
         </g>
       </g>
-      <g transform="translate(300 330) rotate(-10)">
-        <rect width="150" height="74" rx="3" fill="#fbf7ee" filter="url(#vp-sh)" />
-        <text x="16" y="50" fill="#1f3f9e" style={{ font: "400 40px var(--font-reenie)" }}>
-          daté &amp; sourcé
-        </text>
-      </g>
     </svg>
   );
 }

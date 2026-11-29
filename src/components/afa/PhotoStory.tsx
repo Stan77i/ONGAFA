@@ -24,8 +24,8 @@ export type StorySpot = {
 /**
  * Photo racontée : des points sur la photo, reliés par des fils animés à des étiquettes qui donnent
  * une information réelle (même logique que le hero de l'accueil). Les fils se tracent à l'arrivée à
- * l'écran, une lumière les parcourt ensuite ; survol ou clic les allument. Sur mobile, la fiche
- * s'ouvre sous la photo.
+ * l'écran, puis les points s'activent tour à tour (fil coloré, étiquette ouverte) ; survol ou clic
+ * mettent le parcours en pause. Aucune lumière. Sur mobile, la fiche s'ouvre sous la photo.
  */
 export function PhotoStory({
   spots,
@@ -39,7 +39,7 @@ export function PhotoStory({
   className?: string;
   /** Couleur des fils au repos. */
   ink?: string;
-  /** Couleur d'un fil allumé et de la lumière. */
+  /** Couleur du fil actif. */
   lit?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -47,7 +47,7 @@ export function PhotoStory({
   const [seen, setSeen] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const [hov, setHov] = useState<number | null>(null);
-  const motions = useRef<(SVGAnimateMotionElement | null)[]>([]);
+  const [tour, setTour] = useState(0);
 
   useEffect(() => {
     const el = box.current;
@@ -70,22 +70,14 @@ export function PhotoStory({
     };
   }, []);
 
-  // Lumière sur chaque fil, une fois le fil tracé (décalée d'un fil à l'autre).
+  // Parcours : une fois les fils tracés, chaque point s'active à son tour ; survol ou choix = pause.
+  const paused = hov !== null || open !== null;
   useEffect(() => {
-    if (!seen) return;
-    const timers = spots.map((_, j) =>
-      window.setTimeout(
-        () => {
-          const m = motions.current[j];
-          if (!m) return;
-          (m.parentElement as SVGElement | null)?.style.setProperty("opacity", "1");
-          m.beginElement();
-        },
-        (1.6 + j * 0.7) * 1000,
-      ),
-    );
-    return () => timers.forEach((t) => window.clearTimeout(t));
-  }, [seen, spots]);
+    if (!seen || paused || spots.length < 2) return;
+    const t = window.setInterval(() => setTour((k) => (k + 1) % spots.length), 3400);
+    return () => window.clearInterval(t);
+  }, [seen, paused, spots.length]);
+  const active = hov ?? open ?? (seen ? tour : null);
 
   const { w, h } = size;
   const openSpot = open !== null ? spots[open] : null;
@@ -114,7 +106,7 @@ export function PhotoStory({
             const ay = (s.ly / 100) * h + 26;
             const b = s.bend ?? 40;
             const d = `M${x},${y} C${x + b},${y - (y - ay) * 0.5} ${ax + b * 0.3},${ay + (y - ay) * 0.5} ${ax},${ay}`;
-            const on = hov === j || open === j;
+            const on = active === j;
             return (
               <g key={j} className={cn("ps-thread", on && "is-lit")}>
                 <path
@@ -130,21 +122,6 @@ export function PhotoStory({
                       : undefined
                   }
                 />
-                <circle r={4.5} className="ps-dot">
-                  <animateMotion
-                    ref={(el) => {
-                      motions.current[j] = el as SVGAnimateMotionElement | null;
-                    }}
-                    dur="2.4s"
-                    begin="indefinite"
-                    repeatCount="indefinite"
-                    calcMode="spline"
-                    keyTimes="0;1"
-                    keySplines=".45 0 .25 1"
-                  >
-                    <mpath href={`#ps-${j}-${Math.round(w)}`} />
-                  </animateMotion>
-                </circle>
               </g>
             );
           })}
@@ -154,6 +131,7 @@ export function PhotoStory({
       {/* Points */}
       {spots.map((s, j) => {
         const on = open === j;
+        const lit = active === j;
         return (
           <button
             key={`p${j}`}
@@ -173,12 +151,11 @@ export function PhotoStory({
               opacity: seen ? undefined : 0,
             }}
           >
-            <span aria-hidden="true" className="ps-pulse absolute size-[22px] rounded-full" />
             <span
               aria-hidden="true"
               className={cn(
-                "relative grid size-[26px] place-items-center rounded-full border-[2.5px] border-ink text-[15px] leading-none font-extrabold",
-                on ? "bg-ink text-sand" : "bg-sand text-ink",
+                "relative grid size-[26px] place-items-center rounded-full border-[2.5px] border-ink text-[15px] leading-none font-semibold transition-[background-color,color,scale] duration-300",
+                lit ? "scale-[1.18] bg-ink text-sand" : "bg-sand text-ink",
               )}
             >
               {on ? "–" : "+"}
@@ -189,7 +166,7 @@ export function PhotoStory({
 
       {/* Étiquettes (grand écran) */}
       {spots.map((s, j) => {
-        const on = open === j;
+        const on = active === j;
         return (
           <div
             key={`l${j}`}
@@ -208,9 +185,7 @@ export function PhotoStory({
               opacity: seen ? undefined : 0,
             }}
           >
-            <span className="text-[12px] font-bold tracking-[0.1em] uppercase opacity-75">
-              {s.tag ?? "Ce que fait AFA"}
-            </span>
+            <span className="text-[12px] font-bold opacity-75">{s.tag ?? "Ce que fait AFA"}</span>
             <span className="text-[21px] leading-[1.05] font-extrabold tracking-[-0.02em]">{s.t}</span>
             {on && <span className="text-[15.5px] leading-[1.4]">{s.d}</span>}
             {on && s.src && (
@@ -229,9 +204,7 @@ export function PhotoStory({
           className="absolute inset-x-2 bottom-2 z-[5] flex flex-col gap-1.5 rounded-[18px] border-2 border-ink bg-ink px-4 pt-2.5 pb-3 text-sand shadow-[0_6px_0_rgba(29,36,23,.9)] sm:hidden"
           style={{ animation: "afaPop .35s both" }}
         >
-          <span className="text-[12px] font-bold tracking-[0.1em] uppercase opacity-75">
-            {openSpot.tag ?? "Ce que fait AFA"}
-          </span>
+          <span className="text-[12px] font-bold opacity-75">{openSpot.tag ?? "Ce que fait AFA"}</span>
           <span className="text-[20px] leading-[1.05] font-extrabold">{openSpot.t}</span>
           <span className="text-[15px] leading-[1.4]">{openSpot.d}</span>
           {openSpot.src && (

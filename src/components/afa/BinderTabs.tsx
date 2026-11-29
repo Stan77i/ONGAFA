@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { useAppMode } from "@/components/app/appMode";
 
 const TAB_BG = ["#e9b44c", "#a9c98f", "#f0c9a0", "#efe6d2", "#df8433"];
 /** Géométrie choisie selon la largeur mesurée du classeur (ONG-OBJET-ET-NUIT.md §A et §A-bis). */
@@ -69,7 +68,6 @@ const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect
  * flèches). Distinct de `FolderStack` (chemises à onglets en haut).
  */
 export function BinderTabs({ items, head }: { items: readonly string[]; head: ReactNode }) {
-  const app = useAppMode();
   const n = items.length;
   const [cur, setCur] = useState(0);
   const [flip, setFlip] = useState(false);
@@ -143,7 +141,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
   const page = (k: number, cls: string) => (
     <div className={`relative flex flex-col ${cls}`} style={{ padding: G.pad }}>
       <div className="flex flex-wrap items-end gap-x-3" style={{ minHeight: G.hdr }}>
-        <span className="num-glow font-ink leading-[.9] text-[#c26418]" style={{ fontSize: G.nfs }}>
+        <span className="font-ink leading-[.9] text-[#c26418]" style={{ fontSize: G.nfs }}>
           {pad(k)}
         </span>
         <span className="hand pb-1 whitespace-nowrap text-[#1f3f9e]" style={{ fontSize: G.afs }}>
@@ -157,7 +155,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
         {items[k]}
       </p>
       <span
-        className="mt-auto -rotate-4 self-start whitespace-nowrap rounded-lg border-2 border-[#8c4a2f] bg-[rgba(251,247,238,.85)] px-2.5 py-1.5 font-extrabold tracking-[0.14em] text-[#8c4a2f] uppercase"
+        className="mt-auto -rotate-4 self-start whitespace-nowrap rounded-lg border-2 border-[#8c4a2f] bg-[rgba(251,247,238,.85)] px-2.5 py-1.5 font-extrabold text-[#8c4a2f]"
         style={{ fontSize: G.stfs }}
       >
         Objet de l&apos;association
@@ -169,15 +167,12 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-start gap-[clamp(24px,4vw,64px)]">
       <div className="flex max-w-[520px] flex-col gap-3.5">
         {head}
-        <p className="hand mt-[clamp(4px,2vw,28px)] -rotate-3 self-start text-[clamp(28px,2.6vw,38px)] text-pen">
-          {app ? "touchez un intercalaire →" : "feuilletez le classeur →"}
-        </p>
-        <div className="mt-1 flex gap-2">
+        <div className="mt-[clamp(4px,2vw,28px)] flex gap-2">
           <button
             type="button"
             onClick={() => pick(cur - 1)}
             aria-label="Article précédent"
-            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-ink text-ink transition-transform hover:-translate-y-0.5"
+            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-ink text-ink transition-transform"
           >
             {arrow("M19 12H5M11 6l-6 6 6 6")}
           </button>
@@ -185,7 +180,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
             type="button"
             onClick={() => pick(cur + 1)}
             aria-label="Article suivant"
-            className="cta-glow grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-[#1d2417] bg-accent text-[#1d2417] transition-transform hover:-translate-y-0.5 hover:bg-accent-hover"
+            className="grid size-[52px] cursor-pointer place-items-center rounded-full border-[1.5px] border-[#1d2417] bg-accent text-[#1d2417] transition-transform hover:bg-accent-hover"
           >
             {arrow("M5 12h14M13 6l6 6-6 6")}
           </button>

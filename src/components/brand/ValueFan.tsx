@@ -74,7 +74,7 @@ export function ValueFan() {
               key={s.key}
               aria-hidden={i !== act}
               onClick={() => !dragged.current && setAct(i)}
-              className="absolute left-1/2 flex cursor-pointer flex-col gap-2 overflow-hidden rounded-[22px] border-[1.5px] border-ink p-[clamp(16px,2vw,24px)] app:rounded-[20px] app:p-4 text-ink shadow-[0_6px_0_#0b0f08,0_24px_40px_rgba(11,15,8,.35)] transition-[transform,filter] duration-[600ms,400ms] ease-[cubic-bezier(.2,.85,.25,1.08)]"
+              className="absolute left-1/2 flex cursor-pointer flex-col gap-2 overflow-hidden rounded-[22px] border-[1.5px] border-ink p-[clamp(16px,2vw,24px)] app:rounded-[20px] app:p-4 text-ink shadow-[0_6px_0_#0b0f08,0_24px_40px_rgba(11,15,8,.35)] transition-[transform,filter] duration-[600ms,400ms] ease-[cubic-bezier(.2,.75,.2,1)]"
               style={{
                 top: G.top,
                 width: W,
@@ -94,7 +94,7 @@ export function ValueFan() {
                 >
                   {pad(i)}
                 </span>
-                <span className="rounded-full border-[1.5px] border-ink px-[9px] py-[5px] text-[11px] font-extrabold app:text-[10px] tracking-[0.14em] uppercase">
+                <span className="rounded-lg border-[1.5px] border-ink px-[9px] py-[5px] text-[11px] font-semibold app:text-[10px]">
                   {s.tag}
                 </span>
               </div>

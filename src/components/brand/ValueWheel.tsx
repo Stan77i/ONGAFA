@@ -155,24 +155,6 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
 
   return (
     <div className="rm-fast relative mx-auto mt-[clamp(12px,2vw,24px)] max-w-[1040px] app:mt-3">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none -mb-1 flex items-end justify-end gap-1.5 text-mint"
-      >
-        <span className="hand -rotate-4 text-[clamp(24px,2.4vw,34px)] app:text-[24px]">
-          {app ? "faites tourner la roue" : "attrapez la roue, faites-la tourner"}
-        </span>
-        <svg width={app ? 32 : 46} height={app ? 28 : 40} viewBox="0 0 46 40">
-          <path
-            d="M40 4 C34 22 22 30 6 32 M12 25 L5 32 L13 37"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
       <svg
         ref={svgRef}
         viewBox={VB.join(" ")}
@@ -206,7 +188,7 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
           style={{
             transform: `rotate(${rot.toFixed(2)}deg)`,
             transformOrigin: "500px 600px",
-            transition: drag ? "none" : "transform .75s cubic-bezier(.22,1.25,.36,1)",
+            transition: drag ? "none" : "transform .75s cubic-bezier(.2,.75,.2,1)",
           }}
         >
           <circle
@@ -307,7 +289,7 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
           style={{
             transform: bump ? "translateY(-6px) scale(1.035)" : "none",
             transformOrigin: "500px 300px",
-            transition: "transform .22s cubic-bezier(.3,1.6,.5,1)",
+            transition: "transform .22s cubic-bezier(.2,.75,.2,1)",
           }}
         >
           <path d={PATCH.shape} fill="url(#vw-patch)" filter="url(#vw-sh)" />
@@ -380,7 +362,7 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
             aria-live="polite"
             className="relative -mt-1.5 flex min-h-[156px] flex-col gap-1.5 rounded-[20px] border-[1.5px] border-ink bg-sand p-[18px] text-ink shadow-[0_5px_0_#0b0f08]"
           >
-            <span className="text-[12px] font-bold tracking-[0.12em] text-accent-text uppercase">
+            <span className="text-[12px] font-bold text-accent-text">
               Étape {pad(active)} sur {pad(N - 1)}
             </span>
             <span className="text-[23px] leading-[1.05] font-extrabold tracking-[-0.02em]">{S.label}</span>

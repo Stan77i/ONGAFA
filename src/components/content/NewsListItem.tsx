@@ -13,8 +13,9 @@ const kickers: Record<string, string> = {
 };
 
 /**
- * Élément de veille externe en « une de journal » : titre, extrait court, source, date, lien vers
- * l'article d'origine, tenu par un scotch (comme la feuille du hero). Pas d'image (droits). `index` alterne la mise en page.
+ * Élément de veille externe sur papier : source, date, titre, extrait court, lien vers l'article
+ * d'origine, tenu par un scotch. Pas d'en-tête de journal répété (le titre de la rubrique suffit).
+ * Pas d'image (droits). `index` alterne la mise en page.
  */
 export function NewsListItem({
   item,
@@ -32,40 +33,20 @@ export function NewsListItem({
     <article className="group relative w-full px-[clamp(14px,2.4vw,30px)] pt-[clamp(30px,3.4vw,44px)] pb-[clamp(30px,3.6vw,48px)] text-ink">
       <div className="relative">
         <div
-          aria-hidden="true"
-          className={`absolute inset-0 translate-x-4 translate-y-[18px] opacity-70 ${rot}`}
-          style={{
-            backgroundImage: "radial-gradient(#1d2417 1.2px,transparent 1.7px)",
-            backgroundSize: "6px 6px",
-          }}
-        />
-        <div
           className={`relative flex flex-col gap-3 rounded-[3px] border-2 border-ink bg-paper p-[clamp(16px,2vw,24px)] pt-[clamp(26px,2.6vw,34px)] shadow-[5px_5px_0_-1px_#fbf7ee,5px_5px_0_1px_#1d2417,10px_10px_0_-1px_#fbf7ee,10px_10px_0_1px_#1d2417,0_26px_30px_-14px_rgba(29,36,23,.35)] transition-transform duration-300 ease-(--ease-afa) group-hover:translate-y-[-4px] group-hover:rotate-0 ${rot}`}
         >
           <Tape />
-          <p
-            aria-hidden="true"
-            className="border-t-2 border-b-[1.5px] border-ink pt-1.5 pb-0.5 text-center font-ink text-[clamp(24px,2.6vw,36px)] leading-[1.15]"
-          >
-            La Veille du Vivrier
-          </p>
-          <p className="-mt-1 flex flex-wrap justify-between gap-2.5 border-b-4 border-ink pb-2 text-[12px] font-semibold text-ink-soft">
+          <p className="flex flex-wrap justify-between gap-2.5 border-b-2 border-ink pb-2 text-[13px] font-semibold text-ink-soft">
             <span>{item.source}</span>
-            {isNew ? (
-              <span className="rounded-full bg-accent px-2 font-extrabold text-ink uppercase">Nouveau</span>
-            ) : (
-              <span>Daté &amp; sourcé</span>
-            )}
-            <span>
-              Édition du <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
+            <span className="flex items-center gap-2">
+              {isNew && <span className="rounded-lg bg-accent px-2 font-extrabold text-ink">Nouveau</span>}
+              <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
             </span>
           </p>
 
           {alt ? (
             <>
-              <p className="text-center text-[13px] font-extrabold tracking-[0.14em] text-accent-text uppercase">
-                — {kicker} —
-              </p>
+              <p className="text-center text-[13px] font-semibold text-accent-text">{kicker}</p>
               <h3 className="text-center text-[clamp(26px,2.6vw,38px)] leading-[1.02] font-black tracking-[-0.035em] [text-wrap:balance]">
                 {item.title}
               </h3>
@@ -88,7 +69,7 @@ export function NewsListItem({
               {item.crops.map((c) => (
                 <li
                   key={c.slug}
-                  className="rounded-full border-[1.5px] border-afa px-3 py-0.5 text-[12px] font-bold text-afa"
+                  className="rounded-lg border-[1.5px] border-afa px-3 py-0.5 text-[12px] font-bold text-afa"
                 >
                   {c.name}
                 </li>
@@ -104,9 +85,9 @@ export function NewsListItem({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-extrabold text-[#1d2417] underline decoration-[#59883c] decoration-2 underline-offset-4 after:absolute after:inset-0"
+            className="inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-[#1d2417] underline decoration-[#59883c] decoration-2 underline-offset-4 after:absolute after:inset-0"
           >
-            Lire l&apos;article sur {item.source.split(" — ")[0]} <span aria-hidden="true">{"↗\uFE0E"}</span>
+            Lire l&apos;article sur {item.source.split(" · ")[0]} <span aria-hidden="true">{"↗\uFE0E"}</span>
             <span className="sr-only"> (ouvre le site de la source dans un nouvel onglet)</span>
           </a>
         </div>

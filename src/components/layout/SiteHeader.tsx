@@ -39,7 +39,7 @@ export function SiteHeader({
       <div className="flex min-w-0 items-center gap-3.5 rounded-full border-[1.5px] border-current py-[5px] pr-[6px] pl-2 lg:max-w-[860px] lg:flex-[1_1_auto]">
         <Link
           href="/"
-          aria-label={`${site.shortName} — accueil`}
+          aria-label={`${site.shortName}, accueil`}
           className="flex flex-none items-center gap-2.5 rounded-full pr-2"
         >
           <Image
@@ -62,7 +62,7 @@ export function SiteHeader({
             href="/"
             aria-current={current === "/" ? "page" : undefined}
             className={cn(
-              "flex min-h-10 items-center gap-1.5 rounded-full px-3.5 pl-2.5 text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200",
+              "flex min-h-10 items-center gap-1.5 rounded-full px-3.5 pl-2.5 text-[12.5px] font-bold whitespace-nowrap transition-colors duration-200",
               current === "/" ? "bg-(--hfg) text-(--hbg)" : "hover:bg-(--hring)",
             )}
           >
@@ -91,7 +91,7 @@ export function SiteHeader({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-10 items-center rounded-full px-3.5 text-[12.5px] font-bold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200",
+                  "flex min-h-10 items-center rounded-full px-3.5 text-[12.5px] font-bold whitespace-nowrap transition-colors duration-200",
                   active ? "bg-(--hfg) text-(--hbg)" : "hover:bg-(--hring)",
                 )}
               >
@@ -112,7 +112,7 @@ export function SiteHeader({
             href={links.join}
             aria-current={isActive(current, links.join) ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-12 items-center rounded-full px-4 text-[12.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase transition-colors duration-200 sm:px-[22px] sm:text-[13px]",
+              "inline-flex min-h-12 items-center rounded-full px-4 text-[12.5px] font-semibold whitespace-nowrap transition-colors duration-200 sm:px-[22px] sm:text-[13px]",
               join === "ink"
                 ? "bg-ink text-sand hover:bg-forest"
                 : "border-[1.5px] border-ink bg-accent text-ink hover:bg-accent-hover",

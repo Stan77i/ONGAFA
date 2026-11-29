@@ -46,12 +46,10 @@ Toute nouvelle couleur doit être vérifiée (WCAG AA : 4,5:1 texte, 3:1 grands 
 marqués `data-tone` sand/cream passent en sombre ; les fiches (`.sticker`, `bg-white`, papier) gardent leurs couleurs.
 Toute nouvelle carte claire doit porter `.sticker` ou un fond `bg-white`/`bg-sand` pour rester lisible la nuit.
 
-« La nuit au village » : les panneaux forêt passent en `#141d0e`, l'en-tête et la barre de l'app en `#0b0f08`
-(onglet actif « lanterne » doré). Les papiers reçoivent la lampe (`--lamp`, halo doré) ; `.num-glow` et les
-chiffres Shrikhand orange s'éclairent ; `.cta-glow` pour les boutons orange. Étoiles dans l'en-tête de l'app
-et lucioles dans les panneaux forêt (`theme/NightSky`, suspendues hors écran). Le changement de thème passe
-par un voile « Bonsoir. / Bonjour. » qui s'ouvre depuis le bouton touché (`switchTheme` dans
-`theme/ThemeToggle`, 1,25 s) ; jamais au chargement, aucun voile avec `prefers-reduced-motion`.
+Nuit : les panneaux forêt passent en `#141d0e`, l'en-tête et la barre de l'app en `#0b0f08` ; l'onglet actif
+reste orange comme le jour. **Jour et nuit, rien de plus** : changement immédiat, sans voile, sans message
+(« Bonsoir »), sans animation d'icône, sans étoiles, lucioles, halo ni lueur (retirés le 2026-11-29, trop
+« IA » pour une institution).
 
 ## Typographie
 
@@ -60,7 +58,7 @@ par un voile « Bonsoir. / Bonjour. » qui s'ouvre depuis le bouton touché (`sw
   remplacé par `#afa-goo-sm` sous 768 px, sinon les lettres sont rongées). Jamais de fondu d'opacité sur ces titres.
 - **Reenie Beanie** (`.hand`) : notes manuscrites, en `pen` sur papier ou en menthe / orange sur fond sombre.
 - Polices chargées par `src/app/fonts.ts`, auto-hébergées au build.
-- Surtitres `.eyebrow` (13 px, 700, `.12em`, majuscules) : brique `accent-text` sur clair, menthe sur sombre, encre sur orange.
+- Surtitres `.eyebrow` (15 px, 600, casse de phrase, sans espacement élargi ; audit unslop du 2026-11-29) : brique `accent-text` sur clair, menthe sur sombre, encre sur orange. Pas de petits libellés en majuscules espacées.
 - Titres de section `.h-section` : 800, `clamp(34px, 4.4vw, 68px)`, interligne 0,98.
 
 ## Signature visuelle
@@ -85,9 +83,9 @@ par un voile « Bonsoir. / Bonjour. » qui s'ouvre depuis le bouton touché (`sw
 
 Refonte v2 : `afa/` (`Panel`, `SectionHead`, `PillLink`, `AnchorPills`, `CtaBand`, `Crumbs`, `Notebook`, `Declared`,
 `AfaIcon`, `InkFilter`, `AfaChrome`), `home/HeroJeSuisAfa`, `layout/HeroPanel`, `layout/SiteMenu`,
-`layout/VivrierHero`, `map/AfaMap`, `join/ProfilePicker`, `search/` (`SearchPalette`, `SearchButton`, `NewsBadge`),
-`afa/dataviz` (`DeploymentBar`, `VeillePulse`, `UsesRing`), `afa/Signpost` (carrefour de la veille),
-`content/NewsTicker` (annonce défilante), `content/NewsListItem` (carte « une de journal » tenue par un scotch,
+`layout/VivrierHero`, `map/TerritoryMap` + `map/TerritoryStats`, `join/ProfilePicker`, `search/` (`SearchPalette`, `SearchButton`, `NewsBadge`),
+`afa/dataviz` (`DeploymentBar`, `VeillePulse`), `afa/Signpost` (carrefour de la veille ; simple liste des dernières informations sur téléphone),
+`content/NewsListItem` (feuille tenue par un scotch : source, date, titre, extrait, lien ; pas d'en-tête de journal répété,
 sans fond coloré, deux mises en page alternées selon `index`). Photos de l'ONG dans `public/photos/` (WebP, variante
 560 px pour le mobile) ; photos détourées `manioc-detoure.webp` et `mais-detoure.webp`, collées aux cartes « affiche ».
 
@@ -126,14 +124,17 @@ Sections interactives (refonte du 2026-11-29) :
 
 - Hero « Je suis AFA » (`HeroJeSuisAfa`) : trois femmes sur fond blanc ; le mot après « Je suis » change toutes les 2,4 s
   (fonte d'encre, lettres qui montent), sa couleur suit la photo ; fils animés vers les fiches.
-- `AfaChrome` + `useAfaFx` : barre flottante (ordinateur), progression, retour en haut, apparitions en cascade,
-  icônes qui se dessinent, compteur « 4 000 ha » (`data-count`), cartes inclinables, pilules magnétiques, pollen.
-- Carte nationale (`AfaMap`, SVG 2,5D) : inclinaison qui suit la souris, régions qui se soulèvent au survol, zoom doux,
-  glisser une fois zoomé ; tracés chargés à l'approche. Pas de radar ni d'éclairage.
+- `AfaChrome` + `useAfaFx` : retour en haut, compteur « 4 000 ha »
+  (`data-count`), cartes inclinables, pilules magnétiques. Le texte, les images et les icônes s'affichent tout
+  de suite : ni apparition en cascade, ni icône qui se dessine, ni pollen lumineux (retirés le 2026-11-29).
+- Carte du territoire (`TerritoryMap`, décision T59) : vrai fond de carte plein cadre (clair le jour, sombre la nuit),
+  épingles photo sur les lieux réels, itinéraire pointillé N'Zi → Nawa, fiche à côté de l'épingle (panneau bas sur
+  téléphone), barre de filtres région / statut qui recentre la carte, zoom. Chargée à l'approche ; états de
+  chargement et d'erreur. Pas d'inclinaison, de halo ni de radar.
+- Photos racontées (`PhotoStory`) : fils tracés à l'arrivée, puis les points s'activent tour à tour (fil coloré,
+  étiquette ouverte) ; survol ou toucher = pause. Aucune lumière.
 - Carrefour de la veille (`Signpost`) : plaques qui pivotent tour à tour (pause au survol, choix au clic), fil animé
   vers une fiche ; plaques « actualité » alimentées par les vraies dernières informations (`getRecentNews()`).
-- Annonce défilante (`NewsTicker`, `@keyframes afaTicker`) : fixée en bas de l'écran tant que `#veille` est visible,
-  au-dessus de la barre mobile ; pause au survol ou au focus.
 - **Animations complètes pour tous** (décision T45), y compris si le système demande de réduire les animations.
 
 ## Responsive
@@ -155,3 +156,12 @@ Budget : photo d'accueil ≤ 120 Ko sur mobile ; carte interactive chargée à l
 
 Chaque image publiée doit avoir : texte alternatif, crédit, et **droit à l'image obtenu** (champ obligatoire
 de la future table `media`, phase 3). Optimisation automatique par `next/image`.
+
+## Sobriété (audit unslop du 2026-11-29)
+
+- Survol des cartes : l'ombre dure s'allonge un peu, rien d'autre (pas de zoom, de saut, d'inclinaison ni de reflet).
+- Une seule courbe d'animation (`--ease-afa`), jamais de rebond. Pas de boucle sur ce qui n'est pas vivant.
+- Pas de grain, de trame ni de rayures décoratives. Pas de barre de navigation flottante ni de bandeau défilant.
+- Pilule réservée aux boutons ; étiquettes et puces en coins arrondis (8 px).
+- Graisses : 800 pour les grands titres, 600 pour les petits textes, libellés et boutons.
+- Pas de point final aux titres, surtitres, libellés et boutons.

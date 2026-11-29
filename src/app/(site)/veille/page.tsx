@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { VeillePulse } from "@/components/afa/dataviz";
 import { Signpost, type SignBlade } from "@/components/afa/Signpost";
-import { NewsTicker } from "@/components/content/NewsTicker";
 import { formatDate } from "@/lib/format";
 import { Panel } from "@/components/afa/ui";
 import { NewsExplorer } from "@/components/content/NewsExplorer";
@@ -71,7 +70,7 @@ export default async function VeillePage() {
         title={
           <>
             <span className="block">Le vivrier,</span>
-            <span className="block">en vrai.</span>
+            <span className="block">en vrai</span>
           </>
         }
         intro="L'actualité agricole de Côte d'Ivoire et les prix des marchés, collectés auprès de sources identifiées. Chaque information est datée et renvoie vers son origine."
@@ -108,7 +107,7 @@ export default async function VeillePage() {
                   : announcedSources.map((s) => (
                       <li
                         key={s}
-                        className="rounded-full border-[1.5px] border-sand/45 px-4 py-2 text-[15px] font-bold"
+                        className="rounded-lg border-[1.5px] border-sand/45 px-4 py-2 text-[15px] font-bold"
                       >
                         {s}
                       </li>
@@ -120,9 +119,9 @@ export default async function VeillePage() {
             </div>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
               <h3 className="pt-[18px] pr-2 pb-2 pl-2.5 text-[clamp(30px,3vw,44px)] leading-[0.95] font-black tracking-[-0.04em]">
-                Nos sources.
+                Nos sources
               </h3>
-              <span className="self-start rounded-b-[15px] bg-forest px-3.5 pt-2 pb-3 text-[12px] font-extrabold tracking-[0.12em] text-leaf-light uppercase">
+              <span className="self-start rounded-b-[15px] bg-forest px-3.5 pt-2 pb-3 text-[12px] font-semibold text-leaf-light">
                 Transparence
               </span>
             </div>
@@ -136,7 +135,7 @@ export default async function VeillePage() {
             </div>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
               <h3 className="pt-[18px] pr-2 pb-2 pl-2.5 text-[clamp(30px,3vw,44px)] leading-[0.95] font-black tracking-[-0.04em]">
-                Droits des auteurs.
+                Droits des auteurs
               </h3>
               <span
                 aria-hidden="true"
@@ -148,7 +147,6 @@ export default async function VeillePage() {
           </div>
         </div>
       </Panel>
-      <NewsTicker items={items} />
     </>
   );
 }

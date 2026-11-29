@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AfaIcon, type AfaIconName } from "@/components/afa/icons";
 import { PhotoStory, type StorySpot } from "@/components/afa/PhotoStory";
 import { AnchorPills, Crumbs, CtaBand, Notebook, Panel, SectionHead } from "@/components/afa/ui";
-import { UsesRing } from "@/components/afa/dataviz";
 import { ValueFan } from "@/components/brand/ValueFan";
 import { ResultStamps } from "@/components/afa/ResultStamps";
 import { VarietyBasket } from "@/components/afa/VarietyBasket";
@@ -138,8 +137,8 @@ export default function CassavaPage() {
         <SectionHead
           id="t-chaine"
           tone="forest"
-          eyebrow="01 — Chaîne de valeur"
-          title="Du champ à l'autonomie des producteurs."
+          eyebrow="Chaîne de valeur"
+          title="Du champ à l'autonomie des producteurs"
           intro="AFA veut agir à chaque étape, pour que la valeur créée par le manioc profite d'abord à celles et ceux qui le cultivent."
         />
         <ValueFan />
@@ -149,7 +148,7 @@ export default function CassavaPage() {
       <Panel id="categories" tone="sand" labelledBy="t-categories">
         <SectionHead
           id="t-categories"
-          eyebrow="02 — Bien le connaître"
+          eyebrow="Bien le connaître"
           maxWidth="880px"
           title={
             <>
@@ -179,8 +178,8 @@ export default function CassavaPage() {
                   <span
                     className={
                       i === 0
-                        ? "self-start rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-[12px] font-extrabold tracking-[0.12em] uppercase"
-                        : "self-start rounded-full bg-ink px-3 py-1.5 text-[12px] font-extrabold tracking-[0.12em] text-sand uppercase"
+                        ? "self-start rounded-full border-[1.5px] border-ink bg-white px-3 py-1.5 text-[12px] font-semibold"
+                        : "self-start rounded-full bg-ink px-3 py-1.5 text-[12px] font-semibold text-sand"
                     }
                   >
                     {i === 0 ? "Se cuisine vite" : "Traitement obligatoire"}
@@ -228,9 +227,9 @@ export default function CassavaPage() {
       >
         <SectionHead
           id="t-varietes"
-          eyebrow="03 — Variétés"
+          eyebrow="Variétés"
           maxWidth="760px"
-          title="Les variétés cultivées en Côte d'Ivoire."
+          title="Les variétés cultivées en Côte d'Ivoire"
           intro={
             <p className="max-w-[36ch] text-[14px] text-ink-soft">
               Rendements volontairement absents tant qu&apos;ils ne sont pas sourcés (CNRA).
@@ -242,7 +241,7 @@ export default function CassavaPage() {
 
       <Panel frameClassName="app-flat" id="usages" tone="orange" labelledBy="t-usages">
         <div className="mb-[clamp(28px,3.5vw,48px)] flex max-w-[820px] flex-col gap-3.5">
-          <p className="eyebrow">04 — Dans l&apos;assiette</p>
+          <p className="eyebrow">Dans l&apos;assiette</p>
           <h2 id="t-usages" className="ink-title text-[clamp(56px,7vw,120px)] leading-[0.95] app:text-[56px]">
             Bon appétit.
           </h2>
@@ -269,14 +268,11 @@ export default function CassavaPage() {
       <Panel id="derives" tone="sand" labelledBy="t-derives">
         <SectionHead
           id="t-derives"
-          eyebrow="05 — Transformation"
+          eyebrow="Transformation"
           maxWidth="880px"
-          title="Une plante, des dizaines de produits."
+          title="Une plante, des dizaines de produits"
           intro="Le manioc ne nourrit pas seulement : son amidon entre dans des médicaments et des cosmétiques, et chaque partie de la plante peut être valorisée."
         />
-        <div className="mb-8">
-          <UsesRing groups={cassava.derivatives.map((g) => ({ group: g.group, count: g.items.length }))} />
-        </div>
         <div className="grid gap-4 lg:grid-cols-2">
           {cassava.derivatives.map((g) => (
             <article

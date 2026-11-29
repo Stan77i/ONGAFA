@@ -27,7 +27,7 @@ export const results = {
 
 /** Objet statutaire de l'association. */
 export const purpose = [
-  "Participer à la conception et à la mise en œuvre des politiques de développement local : agriculture — en particulier la production du manioc et du maïs et leur transformation en produits finis —, industrie alimentaire, formation et éducation, transport, équipements, infrastructures urbaines et commerce.",
+  "Participer à la conception et à la mise en œuvre des politiques de développement local : agriculture (en particulier la production du manioc et du maïs et leur transformation en produits finis), industrie alimentaire, formation et éducation, transport, équipements, infrastructures urbaines et commerce.",
   "Soutenir les initiatives locales par le transfert de technologies, la recherche et un fonds d'aide au financement.",
   "Faciliter la signature de conventions ou de concessions avec d'autres ONG et partenaires.",
   "Œuvrer à l'insertion professionnelle et économique des jeunes et des femmes.",
@@ -132,7 +132,7 @@ export const cassava = {
     },
     {
       name: "Manioc amer",
-      text: "Plus riche en glucosides cyanogènes, il exige un traitement rigoureux — râpage, fermentation, pressage, séchage ou cuisson prolongée — pour éliminer sa toxicité. C'est la forme la plus utilisée pour les produits transformés de longue conservation.",
+      text: "Plus riche en glucosides cyanogènes, il exige un traitement rigoureux (râpage, fermentation, pressage, séchage ou cuisson prolongée) pour éliminer sa toxicité. C'est la forme la plus utilisée pour les produits transformés de longue conservation.",
     },
   ],
   varieties: [

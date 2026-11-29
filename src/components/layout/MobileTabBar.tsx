@@ -58,7 +58,7 @@ export function MobileTabBarView({ pathname = "" }: { pathname?: string }) {
                     strokeWidth={active ? 2.4 : 2}
                   />
                   {tab.href === "/veille" && (
-                    <NewsBadge className="absolute -top-1.5 -right-3 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] leading-[18px] font-extrabold text-ink" />
+                    <NewsBadge className="absolute -top-1.5 -right-3 grid min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] leading-[18px] font-semibold text-ink" />
                   )}
                 </span>
                 {tab.label}

@@ -27,7 +27,7 @@ export function EventCard({ event }: { event: EventSummary }) {
         className="flex w-16 shrink-0 flex-col items-center justify-center rounded-field bg-forest py-2 text-white"
       >
         <span className="font-display text-2xl leading-none font-semibold">{d.day}</span>
-        <span className="text-meta uppercase">{d.month}</span>
+        <span className="text-meta">{d.month}</span>
       </time>
       <div className="min-w-0 space-y-1">
         <div className="flex flex-wrap gap-2">

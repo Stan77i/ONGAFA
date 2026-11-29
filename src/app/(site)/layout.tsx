@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { AfaChrome } from "@/components/afa/AfaChrome";
 import { AppHeader } from "@/components/app/AppHeader";
-import { AppIntro } from "@/components/app/AppIntro";
 import { InstallPrompt } from "@/components/app/InstallPrompt";
 import { SearchPalette } from "@/components/search/SearchPalette";
 import { MobileTabBar, MobileTabBarView } from "@/components/layout/MobileTabBar";
@@ -12,7 +11,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
  * (ses couleurs suivent ce panneau) ; ici : lien d'évitement, pied de page, barre basse mobile
  * et habillage vivant (barre flottante, progression, retour en haut).
  * L'espace en bas est réservé à la barre de navigation mobile.
- * Téléphone (variante `app:`) : en-tête d'application fixe, lancement/présentation, invite d'installation.
+ * Téléphone (variante `app:`) : en-tête d'application fixe, invite d'installation (depuis le menu).
  *
  * Comptes mis de côté (site statique) : voir src/components/layout/AccountLink.tsx et docs/DEPLOIEMENT.md.
  */
@@ -38,7 +37,6 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       </Suspense>
       <SearchPalette />
       <InstallPrompt />
-      <AppIntro />
     </div>
   );
 }

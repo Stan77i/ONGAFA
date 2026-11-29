@@ -141,7 +141,7 @@ Descriptions courtes des pages dans les résultats :
 Étiquette par défaut des fils : « Ce que fait AFA ».
 
 **Accroche** : « Des femmes qui font pousser l'avenir »
-**Bas de l'écran** : « Défiler pour explorer » · « ONG ivoirienne reconnue depuis 2016, présidée par
+**Bas de l'écran** : « ONG ivoirienne reconnue depuis 2016, présidée par
 l'Honorable N'ZI N'DA AFFOUÉ Éliane. » · bouton **Rejoindre AFA**
 **Titre lu par les moteurs et les lecteurs d'écran** : « Je suis AFA, je suis la Côte d'Ivoire : des
 femmes qui font pousser l'avenir. »
@@ -202,7 +202,7 @@ Cartes des dérivés :
 **Du N'Zi à toute la Côte d'Ivoire.**
 Après sa région d'origine, AFA prévoit de se déployer dans la Nawa, puis progressivement dans les autres
 régions du pays.
-_Phrase forte_ : « On ne regarde pas la carte. On entre dans le territoire. » → **Entrer dans le territoire**
+Bouton : **Entrer dans le territoire**
 Barre : Déploiement national · 1 / 33 régions · Implantée (1) · Prochaine étape (1) · À venir (31)
 
 📁 Où modifier : `src/app/(site)/page.tsx` ; barre : `src/components/afa/dataviz.tsx`.
@@ -454,7 +454,6 @@ Rendements volontairement absents tant qu'ils ne sont pas sourcés (CNRA).
 **Une plante, des dizaines de produits.**
 Le manioc ne nourrit pas seulement : son amidon entre dans des médicaments et des cosmétiques, et chaque
 partie de la plante peut être valorisée.
-Anneau : **32 usages** — Alimentation 12 · Pharmacie 7 · Cosmétique 10 · Toute la plante 3
 
 **Alimentation (12)** : Attiéké · Placali · Gari · Tapioca · Farine et semoule de manioc · Cossettes
 séchées · Pain, biscuits, gâteaux et pâtisseries · Amidon alimentaire et fécule · Sirops de glucose et
@@ -484,7 +483,7 @@ variétés, plats et dérivés dans `src/content/afa.ts` → `cassava`.
 ## 6. Veille, Prix, Ressources (les trois onglets du vivrier)
 
 **Onglets communs** : Veille du vivrier · Prix du vivrier · Ressources
-**Dessin de journal** : « VEILLE DU VIVRIER » · _manuscrit_ « daté & sourcé »
+**Dessin de journal** : « VEILLE DU VIVRIER »
 
 📁 Où modifier : `src/components/layout/VivrierHero.tsx`.
 

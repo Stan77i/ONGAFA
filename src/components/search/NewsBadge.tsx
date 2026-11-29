@@ -32,7 +32,7 @@ export function NewsBadge({ className }: { className?: string }) {
     <span
       className={
         className ??
-        "ml-1.5 inline-grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] leading-5 font-extrabold text-ink"
+        "ml-1.5 inline-grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] leading-5 font-semibold text-ink"
       }
     >
       {n > 99 ? "99+" : n}

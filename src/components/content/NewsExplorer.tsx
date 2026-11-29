@@ -101,7 +101,7 @@ export function NewsExplorer({
         <div className="flex max-w-[760px] flex-col gap-3.5">
           <p className="eyebrow text-accent-text">Information agricole</p>
           <h2 id={headingId} className="h-section">
-            La veille du vivrier.
+            La veille du vivrier
           </h2>
         </div>
         {crops.length > 0 && (
@@ -136,7 +136,7 @@ export function NewsExplorer({
       {filtered.length === 0 ? (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-[clamp(20px,3vw,40px)] rounded-[22px] border-[1.5px] border-dashed border-ink bg-white p-[clamp(24px,3vw,44px)]">
           <div className="flex flex-col gap-3">
-            <span className="self-start rounded-full bg-cream px-3.5 py-1.5 text-[13px] font-extrabold tracking-[0.06em] uppercase">
+            <span className="self-start rounded-lg bg-cream px-3.5 py-1.5 text-[13px] font-semibold">
               {cropLabel}
             </span>
             <h3 className="text-[clamp(24px,2.4vw,34px)] leading-[1.1] font-extrabold tracking-[-0.02em]">
@@ -151,7 +151,7 @@ export function NewsExplorer({
             </p>
             <span className="hand mt-1 text-[38px] text-pen">les nouvelles arrivent…</span>
           </div>
-          <ul aria-hidden="true" data-fx-skip="" className="flex flex-col gap-3">
+          <ul aria-hidden="true" className="flex flex-col gap-3">
             {[1, 0.6, 0.3].map((o) => (
               <li
                 key={o}

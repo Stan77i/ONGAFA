@@ -9,8 +9,6 @@ const FOLDERS = [
   { tab: "Centrales d'achat", bg: "#a9c98f", fg: "#1d2417", num: "#2c4520", st: "rgba(29,36,23,.3)" },
   { tab: "Logistique", bg: "#df8433", fg: "#1d2417", num: "#1d2417", st: "rgba(29,36,23,.3)" },
 ] as const;
-const LINEN =
-  "repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)";
 const STEP = 68;
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -59,15 +57,13 @@ export function FolderStack({ items }: { items: readonly string[] }) {
         return (
           <div
             key={t}
-            data-open={isOpen || undefined}
-            className="folder absolute inset-x-0 rounded-[22px] transition-[top] duration-[750ms] ease-[cubic-bezier(.2,.85,.2,1)]"
+            className="absolute inset-x-0 rounded-[22px] transition-[top] duration-[750ms] ease-[cubic-bezier(.2,.85,.2,1)]"
             style={{
               top,
               height: OPEN + STEPX * 2 + 40,
               borderRadius: app ? 20 : undefined,
               zIndex: i + 1,
               backgroundColor: f.bg,
-              backgroundImage: LINEN,
               color: f.fg,
               boxShadow: "0 -14px 30px rgba(11,15,8,.28), inset 0 1px 0 rgba(255,255,255,.22)",
             }}
@@ -84,7 +80,6 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                 width: tabW,
                 fontSize: app ? 34 : mob ? 30 : 36,
                 backgroundColor: f.bg,
-                backgroundImage: LINEN,
                 color: f.fg,
                 boxShadow: "0 -8px 14px rgba(11,15,8,.16), inset 0 1px 0 rgba(255,255,255,.22)",
               }}
@@ -108,7 +103,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                 <div className="flex items-end gap-3">
                   <span
                     aria-hidden="true"
-                    className="num-glow font-ink text-[84px] leading-[.85]"
+                    className="font-ink text-[84px] leading-[.85]"
                     style={{ color: f.num }}
                   >
                     {pad(i)}
@@ -117,9 +112,9 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                     chantier {pad(i)} sur {pad(last)}
                   </span>
                 </div>
-                <span className="text-[12px] font-extrabold tracking-[0.14em] uppercase">{f.tab}</span>
+                <span className="text-[12px] font-semibold">{f.tab}</span>
                 <p className="text-[20px] leading-[1.25] font-extrabold text-pretty">{t}</p>
-                <span className="self-start rounded-full border-[1.5px] border-current px-3 py-1.5 text-[11px] font-extrabold tracking-[0.12em] uppercase">
+                <span className="self-start rounded-lg border-[1.5px] border-current px-3 py-1.5 text-[11px] font-semibold">
                   Annoncé par l&apos;ONG AFA
                 </span>
               </div>
@@ -135,7 +130,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
               >
                 <span
                   aria-hidden="true"
-                  className="num-glow font-ink text-[clamp(110px,15vw,230px)] leading-[.85] [text-shadow:0_3px_0_rgba(11,15,8,.18)]"
+                  className="font-ink text-[clamp(110px,15vw,230px)] leading-[.85] [text-shadow:0_3px_0_rgba(11,15,8,.18)]"
                   style={{ color: f.num }}
                 >
                   {pad(i)}
@@ -147,7 +142,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                   <p className="text-[clamp(21px,2.3vw,32px)] leading-[1.2] font-extrabold tracking-[-0.015em] text-pretty">
                     {t}
                   </p>
-                  <span className="self-start rounded-full border-[1.5px] border-current px-3 py-1.5 text-[12px] font-extrabold tracking-[0.12em] uppercase">
+                  <span className="self-start rounded-lg border-[1.5px] border-current px-3 py-1.5 text-[12px] font-semibold">
                     Annoncé par l&apos;ONG AFA
                   </span>
                 </div>

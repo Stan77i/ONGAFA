@@ -6,7 +6,6 @@ import { useSyncExternalStore } from "react";
 import { links, menuNav } from "@/config/navigation";
 import { site } from "@/config/site";
 import { SiteMenu } from "@/components/layout/SiteMenu";
-import { NightStars } from "@/components/theme/NightSky";
 import { ThemeSwitch } from "@/components/theme/ThemeToggle";
 
 /** Sous-écrans : bouton retour vers leur onglet. */
@@ -49,7 +48,6 @@ export function AppHeader() {
         path === "/carte" ? "bg-[linear-gradient(rgba(20,26,16,.92),rgba(20,26,16,0))] pb-3" : "bg-ink"
       }`}
     >
-      <NightStars />
       <header
         className="relative flex items-center gap-2 px-3 pb-2"
         style={{ "--hfg": "#f7f2e8" } as React.CSSProperties}
@@ -74,7 +72,7 @@ export function AppHeader() {
         ) : (
           <Link
             href="/"
-            aria-label={`${site.shortName} — accueil`}
+            aria-label={`${site.shortName}, accueil`}
             className="grid size-[42px] flex-none place-items-center rounded-full bg-white"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -82,13 +80,13 @@ export function AppHeader() {
           </Link>
         )}
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
-          <span className="text-[17px] font-black tracking-[-0.02em]">{site.shortName}</span>
+          <span className="text-[17px] font-semibold tracking-[-0.02em]">{site.shortName}</span>
           <span className="truncate text-[11px] font-semibold text-mint">{title}</span>
         </span>
         {path !== links.join && (
           <Link
             href={links.join}
-            className="inline-flex min-h-11 items-center rounded-full bg-accent px-3.5 text-[14px] font-extrabold text-ink"
+            className="inline-flex min-h-11 items-center rounded-full bg-accent px-3.5 text-[14px] font-semibold text-ink"
           >
             Rejoindre
           </Link>

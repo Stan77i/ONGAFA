@@ -84,7 +84,7 @@ export function SiteFooter({ newsletter }: { newsletter?: ReactNode }) {
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-sand/20 pt-[22px] text-[13px] text-mint">
           <span>
-            © {site.shortName} — {site.name}
+            © {site.shortName} · {site.name}
           </span>
           {legalNav.length > 0 && (
             <ul className="flex flex-wrap gap-x-5">

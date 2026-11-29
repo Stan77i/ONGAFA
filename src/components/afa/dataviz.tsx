@@ -19,7 +19,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
       k: "upcoming",
       label: "Prochaine étape",
       v: n.upcoming,
-      cls: "text-ink border-ink bg-[repeating-linear-gradient(45deg,#df8433_0_6px,#eb9652_6px_12px)]",
+      cls: "text-ink border-ink bg-accent",
     },
     {
       k: "later",
@@ -36,7 +36,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
           dark ? "text-mint" : "text-ink-soft",
         )}
       >
-        <span className="tracking-[0.12em] uppercase">Déploiement national</span>
+        <span className="">Déploiement national</span>
         <span>
           {n.active} / {total} régions
         </span>
@@ -50,7 +50,7 @@ export function DeploymentBar({ dark = false, className }: { dark?: boolean; cla
           <span
             key={s.k}
             className={cn(
-              "grid min-w-12 place-items-center rounded-full border-[1.5px] text-[15px] font-extrabold transition-[flex-grow] duration-700",
+              "grid min-w-12 place-items-center rounded-full border-[1.5px] text-[15px] font-semibold transition-[flex-grow] duration-700",
               s.cls,
             )}
             style={{ flexGrow: s.k === "later" ? s.v : Math.max(s.v, 1) * 3 }}
@@ -131,12 +131,12 @@ export function VeillePulse({ items, builtAt = new Date() }: { items: NewsEntry[
           const h = Math.max(14, (w.n / max) * 100);
           return (
             <li key={w.start.toISOString()} className="flex h-full flex-col items-center justify-end gap-2">
-              <span className="text-[12px] font-extrabold text-sand">{w.n}</span>
+              <span className="text-[12px] font-semibold text-sand">{w.n}</span>
               <span
                 className={cn(
                   "w-full max-w-16 rounded-full border-[1.5px] transition-[height] duration-700",
                   current
-                    ? "border-accent bg-[repeating-linear-gradient(45deg,#df8433_0_5px,transparent_5px_10px)]"
+                    ? "border-accent bg-accent"
                     : i % 2 === 0
                       ? "border-sand/20 bg-sand/85"
                       : "border-sand/20 bg-mint/70",
@@ -159,84 +159,6 @@ export function VeillePulse({ items, builtAt = new Date() }: { items: NewsEntry[
           );
         })}
       </ol>
-    </figure>
-  );
-}
-
-/** Anneau : répartition des usages du manioc par famille (src/content/afa.ts). */
-export function UsesRing({ groups }: { groups: { group: string; count: number }[] }) {
-  const colors = ["#df8433", "#4a7230", "#1d2417", "#a9c98f"];
-  const total = groups.reduce((a, g) => a + g.count, 0);
-  const R = 70;
-  const C = 2 * Math.PI * R;
-  const offsets = groups.map((_, i) => groups.slice(0, i).reduce((a, g) => a + (g.count / total) * C, 0));
-  return (
-    <figure className="flex flex-wrap items-center gap-6">
-      <svg
-        width="180"
-        height="180"
-        viewBox="0 0 180 180"
-        role="img"
-        aria-label={`${total} usages du manioc répartis en ${groups.length} familles`}
-      >
-        <circle cx="90" cy="90" r={R} fill="none" stroke="#efe6d2" strokeWidth="26" />
-        {groups.map((g, i) => {
-          const len = (g.count / total) * C;
-          const el = (
-            <circle
-              key={g.group}
-              cx="90"
-              cy="90"
-              r={R}
-              fill="none"
-              stroke={colors[i % colors.length]}
-              strokeWidth="26"
-              strokeDasharray={`${Math.max(0, len - 3)} ${C}`}
-              strokeDashoffset={-offsets[i]}
-              transform="rotate(-90 90 90)"
-            />
-          );
-          return el;
-        })}
-        <circle cx="90" cy="90" r={R - 13} fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="90" cy="90" r={R + 13} fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <text
-          x="90"
-          y="88"
-          textAnchor="middle"
-          style={{ font: "400 38px var(--font-ink)" }}
-          fill="currentColor"
-        >
-          {total}
-        </text>
-        <text
-          x="90"
-          y="110"
-          textAnchor="middle"
-          style={{ font: "700 12px var(--font-archivo)", letterSpacing: ".12em" }}
-          fill="currentColor"
-          opacity={0.75}
-        >
-          USAGES
-        </text>
-      </svg>
-      <ul className="flex min-w-[200px] flex-col gap-2">
-        {groups.map((g, i) => (
-          <li
-            key={g.group}
-            className="flex items-center justify-between gap-6 rounded-full bg-white px-4 py-2 text-[15px] font-bold"
-          >
-            <span className="flex items-center gap-2">
-              <span
-                className="size-3 rounded-full border border-ink"
-                style={{ background: colors[i % colors.length] }}
-              />
-              {g.group}
-            </span>
-            <span className="tabular-nums">{g.count}</span>
-          </li>
-        ))}
-      </ul>
     </figure>
   );
 }

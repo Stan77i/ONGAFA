@@ -99,7 +99,7 @@ export default function JoinPage() {
           role="note"
           className="mb-[clamp(32px,4vw,56px)] flex flex-wrap items-center gap-4 rounded-[22px] border-[1.5px] border-dashed border-ink bg-white px-6 py-[18px]"
         >
-          <span className="inline-flex items-center rounded-full bg-afa px-3.5 py-1.5 text-[13px] font-extrabold tracking-[0.06em] whitespace-nowrap text-white uppercase">
+          <span className="inline-flex items-center rounded-lg bg-afa px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-white">
             Bientôt
           </span>
           <p className="flex-[1_1_320px] text-[17px] leading-normal">
@@ -109,7 +109,7 @@ export default function JoinPage() {
           </p>
         </div>
         <div className="mb-[clamp(28px,3.5vw,40px)] flex max-w-[820px] flex-col gap-3.5">
-          <p className="eyebrow text-accent-text">01 — Qui peut rejoindre le réseau</p>
+          <p className="eyebrow text-accent-text">Qui peut rejoindre le réseau</p>
           <h2 id="t-profils" className="h-section">
             Vous êtes…
           </h2>
