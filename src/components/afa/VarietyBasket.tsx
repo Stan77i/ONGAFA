@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { Tape } from "@/components/brand/Rature";
 import { useAppMode } from "@/components/app/appMode";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Habillage des cartes-variétés (l'ordre suit `cassava.varieties`). */
 const LOOK = [
   { bg: "#fbf7ee", fg: "#1d2417", left: 52, h: 385, rot: -13, z: 5 },
@@ -31,7 +30,7 @@ const BTN =
 /**
  * Variétés de manioc dans un grand panier (Manioc #varietes) : on pioche une carte, elle sort
  * du panier et sa fiche s'ouvre en petite fenêtre posée sur le panier ; « Renverser le panier » les
- * étale toutes. Consigne en petit au-dessus, pour laisser toute la place à la photo de la productrice.
+ * étale toutes. Consigne en petit au-dessus. Les photos de la section : `VarietyPhotos`.
  */
 export function VarietyBasket({ varieties }: { varieties: readonly { name: string; text: string }[] }) {
   const app = useAppMode();
@@ -62,25 +61,10 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
   const v = sel !== null ? varieties[sel] : null;
 
   return (
-    <div className="rm-fast relative mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-end gap-[clamp(20px,3vw,48px)] app:flex app:flex-col app:items-stretch app:gap-5">
+    <div className="rm-fast relative z-[3] mt-6 flex w-[min(620px,46%)] flex-col gap-4 max-lg:w-[min(620px,52%)] app:w-full app:gap-5">
       {/* Panier, avec sa consigne en petit au-dessus */}
-      <div className="relative flex flex-col gap-4 self-end app:self-stretch">
-        {/* Téléphone : la productrice en haut à droite, à moitié derrière le panier, consigne à gauche. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-3 -right-3 z-0 hidden w-[66%] [mask-image:linear-gradient(to_bottom,#000_72%,transparent_96%)] app:block"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- export statique */}
-          <img
-            src={`${BASE}/photos/femme-manioc-tete-560.webp`}
-            width={560}
-            height={560}
-            loading="lazy"
-            alt=""
-            className="block h-auto w-full"
-          />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 app:relative app:z-[1] app:flex-col app:items-start app:pr-[46%]">
+      <div className="relative flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 app:relative app:z-[1] app:flex-col app:items-start">
           <p className="max-w-[44ch] text-[14px] leading-snug text-ink-soft">
             <span className="font-semibold text-accent-text">Le panier AFA.</span> Variétés locales
             traditionnelles et variétés améliorées par la recherche agronomique.{" "}
@@ -246,21 +230,6 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
             )}
           </div>
         </div>
-      </div>
-
-      {/* Ordinateur : illustration à côté du panier (téléphone : en haut, voir plus haut). */}
-      <div className="relative z-[1] mx-auto -mb-[34px] w-[min(100%,560px)] app:hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element -- export statique, srcset fait main */}
-        <img
-          src={`${BASE}/photos/femme-manioc-tete.webp`}
-          srcSet={`${BASE}/photos/femme-manioc-tete-560.webp 560w, ${BASE}/photos/femme-manioc-tete.webp 1024w`}
-          sizes="(min-width: 900px) 560px, 100vw"
-          width={1024}
-          height={1024}
-          loading="lazy"
-          alt="Une productrice souriante portant des racines de manioc sur la tête"
-          className="block h-auto w-full"
-        />
       </div>
     </div>
   );

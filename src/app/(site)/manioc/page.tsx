@@ -5,6 +5,7 @@ import { AnchorPills, Crumbs, CtaBand, Notebook, Panel, SectionHead } from "@/co
 import { ValueFan } from "@/components/brand/ValueFan";
 import { ResultStamps } from "@/components/afa/ResultStamps";
 import { VarietyBasket } from "@/components/afa/VarietyBasket";
+import { VarietyPhotos } from "@/components/afa/VarietyPhotos";
 import { PilePliante } from "@/components/afa/PilePliante";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
@@ -198,19 +199,22 @@ export default function CassavaPage() {
         id="varietes"
         tone="cream"
         labelledBy="t-varietes"
-        className="overflow-x-clip"
+        className="relative overflow-clip"
       >
-        <SectionHead
-          id="t-varietes"
-          eyebrow="Variétés"
-          maxWidth="760px"
-          title="Les variétés cultivées en Côte d'Ivoire"
-          intro={
-            <p className="max-w-[36ch] text-[14px] text-ink-soft">
-              Rendements volontairement absents tant qu&apos;ils ne sont pas sourcés (CNRA).
-            </p>
-          }
-        />
+        <VarietyPhotos />
+        <div className="relative z-[2] app:pt-[calc(min(78vw,520px)*.8)]">
+          <SectionHead
+            id="t-varietes"
+            eyebrow="Variétés"
+            maxWidth="760px"
+            title="Les variétés cultivées en Côte d'Ivoire"
+            intro={
+              <p className="max-w-[36ch] text-[14px] text-ink-soft">
+                Rendements volontairement absents tant qu&apos;ils ne sont pas sourcés (CNRA).
+              </p>
+            }
+          />
+        </div>
         <VarietyBasket varieties={cassava.varieties} />
       </Panel>
 

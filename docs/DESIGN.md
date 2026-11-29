@@ -100,8 +100,9 @@ Sections interactives (refonte du 2026-11-29) :
 - `brand/ValueFan` + `afa/ResultStamps` (Manioc #chaine) : éventail de 7 cartes (glisser ou pastilles) et résultats
   déclarés en « tampons ».
 - `afa/VarietyBasket` (Manioc #varietes) : panier tressé de 7 cartes-variétés ; une carte piochée sort du panier et
-  sa fiche s'ouvre en petite fenêtre posée sur le panier ; consigne et « Renverser le panier » en petit au-dessus, pour
-  laisser toute la place à l'illustration `femme-manioc-tete.webp` (fournie par l'ONG).
+  sa fiche s'ouvre en petite fenêtre posée sur le panier ; consigne et « Renverser le panier » en petit au-dessus.
+  `afa/VarietyPhotos` : trois photos de femmes au champ (fournies par l'ONG) en fondu enchaîné, fondues dans le fond
+  de la section (colonne droite sur ordinateur, bandeau en haut sur téléphone), légende manuscrite et barres.
 - `afa/PilePliante` (« pliant-dépliant », 2026-11-29) : cartes teintées (forêt, latérite, feuille claire, orange) qui se
   chevauchent, une seule ouverte à la fois, téléphone et ordinateur (en grand). Règle : toute liste de blocs longs
   (domaines, dérivés, doux/amer, veille, sources, chronologie) se range en pile plutôt qu'en mur de cartes.
