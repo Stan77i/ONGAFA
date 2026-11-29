@@ -1102,3 +1102,108 @@ html[data-theme="dark"] .afa-search {
     animation-delay: 0s !important;
   }
 }
+
+/* ───────── Carte plein écran (application mobile), à la manière d'une app de navigation ───────── */
+@media (width < 64rem) {
+  html[data-device="mobile"]:has(.carte-map) {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  [data-device="mobile"] .carte-map {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    height: auto;
+    min-height: 0;
+    border-radius: 0;
+  }
+  /* Pas de transformation sur les ancêtres : elle décalerait les éléments fixes. */
+  [data-device="mobile"] .app-screen:has(.carte-map),
+  [data-device="mobile"] .carte-map .afam-hud {
+    animation: none;
+  }
+  [data-device="mobile"] .carte-map .afam {
+    touch-action: none; /* glisser et pincer pilotent la carte, pas la page */
+  }
+  [data-device="mobile"] .carte-map .afam-stage {
+    padding: calc(env(safe-area-inset-top) + 150px) 10px calc(env(safe-area-inset-bottom) + 190px);
+  }
+  /* Bas d'écran : compteur + légende au-dessus de la barre d'onglets. */
+  [data-device="mobile"] .carte-map .afam-hud {
+    left: 12px;
+    right: 12px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 80px);
+  }
+  [data-device="mobile"] .carte-map .afam-leg {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  [data-device="mobile"] .carte-map .afam-leg li {
+    flex: none;
+    background: rgb(20 26 16 / 0.85);
+    backdrop-filter: blur(8px);
+  }
+  /* Zoom : colonne de boutons ronds à droite, à hauteur du pouce. */
+  [data-device="mobile"] .carte-map .afam-ctl {
+    position: fixed;
+    right: 12px;
+    top: 50%;
+    translate: 0 -50%;
+    flex-direction: column;
+    gap: 8px;
+  }
+  [data-device="mobile"] .carte-map .afam-ctl button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: rgb(20 26 16 / 0.85);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+  }
+  [data-device="mobile"] .carte-map .afam-ctl button:hover {
+    color: var(--color-sand);
+  }
+  [data-device="mobile"] .carte-map .afam-ctl button:active {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+  [data-device="mobile"] .carte-map .afam-ctl button.w {
+    font-size: 0;
+  }
+  [data-device="mobile"] .carte-map .afam-ctl button.w::before {
+    content: "⌂";
+    font-size: 22px;
+  }
+  /* Fiche région : panneau bas, au-dessus des onglets. */
+  [data-device="mobile"] .carte-map .afam-panel {
+    left: 10px;
+    right: 10px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 76px);
+    width: auto;
+    max-height: 52vh;
+    overflow: auto;
+    border-radius: 26px;
+    animation: afaScreen 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* La suite de la page n'existe que sous forme de panneau ouvert à la demande. */
+  [data-device="mobile"] .carte-rest > :not(:target) {
+    display: none;
+  }
+  [data-device="mobile"] .carte-rest > :target {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 55;
+    max-height: 82vh;
+    overflow: auto;
+    border-radius: 28px 28px 0 0;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
+    box-shadow: 0 -20px 50px rgb(0 0 0 / 0.5);
+    animation: afaScreen 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  [data-device="mobile"] .carte-rest > :target .carte-close {
+    display: grid;
+  }
+  [data-device="mobile"] main:has(.carte-map) ~ footer {
+    display: none;
+  }
+}
