@@ -94,9 +94,15 @@ Sections interactives (refonte du 2026-11-29) :
 - `brand/ValueWheel` (Accueil, chaîne de valeur) : roue qu'on fait tourner (glisser, flèches du clavier, boutons) ;
   l'étape active passe sous une pièce orange fixe, rebond court à chaque changement, défilement automatique toutes
   les 4,2 s jusqu'au premier geste (coupé si « réduire les animations »).
-- `afa/FolderStack` (Nos actions, « Ce qu'AFA prépare ») : classeur à onglets, un dossier par `perspectives` ;
-- `afa/BinderTabs` (L'ONG, « Ce pour quoi AFA a été créée ») : classeur à intercalaires latéraux, feuille de papier ligné qui tourne, un article de `purpose` par feuille ; géométrie selon la largeur mesurée (< 560 px : mobile) ;
+- `afa/FolderStack` (Nos actions, « Ce qu'AFA prépare » ; L'ONG, « Ce pour quoi AFA a été créée ») : classeur à
+  onglets, un dossier par texte (`perspectives`, `purpose`) ; teintes, mot manuscrit (« chantier », « article ») et
+  tampon passés en props ; hauteur du dossier ouvert mesurée sur son texte ;
   les dossiers suivants glissent vers le bas (`top` .75 s).
+- `afa/DossierOnglets` (L'ONG, bas de page : bilan, moyens, ambitions, présidence) : rangée d'onglets à
+  pictogrammes SVG, une seule fiche affichée, couleur par fiche ; onglets ARIA ; `#realisations`, `#perspectives`,
+  `#ambitions`, `#gouvernance` ouvrent la fiche.
+- `afa/AlerteDepliante` (Manioc, sécurité alimentaire) : bandeau encre à liseré rayé, règle lisible repliée,
+  explication et procédés dépliés.
 - `brand/ValueFan` + `afa/ResultStamps` (Manioc #chaine) : éventail de 7 cartes (glisser ou pastilles) et résultats
   déclarés en « tampons ».
 - `afa/VarietyBasket` (Manioc #varietes) : panier tressé de 7 cartes-variétés ; une carte piochée sort du panier et

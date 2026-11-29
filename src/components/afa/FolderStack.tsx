@@ -1,23 +1,42 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useAppMode } from "@/components/app/appMode";
 
-const FOLDERS = [
+export type Folder = { tab: string; bg: string; fg: string; num: string; st: string };
+
+/** Teintes des dossiers, dans l'ordre ; texte vérifié AA sur chaque fond. */
+export const FOLDERS_PREPARE: readonly Folder[] = [
   { tab: "Achat & distribution", bg: "#2c4520", fg: "#f7f2e8", num: "#df8433", st: "rgba(247,242,232,.3)" },
   { tab: "Financement", bg: "#8c4a2f", fg: "#f7f2e8", num: "#efe6d2", st: "rgba(247,242,232,.3)" },
   { tab: "Centrales d'achat", bg: "#a9c98f", fg: "#1d2417", num: "#2c4520", st: "rgba(29,36,23,.3)" },
   { tab: "Logistique", bg: "#df8433", fg: "#1d2417", num: "#1d2417", st: "rgba(29,36,23,.3)" },
-] as const;
+];
 const STEP = 68;
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 /**
- * « Ce qu'AFA prépare » : un classeur à onglets, un dossier par chantier annoncé (`perspectives`).
- * Un onglet ouvre son dossier ; les suivants glissent vers le bas.
+ * Classeur à onglets, un dossier par texte : « Ce qu'AFA prépare » (`perspectives`, Nos actions) et
+ * « Ce pour quoi AFA a été créée » (`purpose`, L'ONG). Un onglet ouvre son dossier ; les suivants
+ * glissent vers le bas. La hauteur du dossier ouvert suit son texte (mesurée).
  */
-export function FolderStack({ items }: { items: readonly string[] }) {
+export function FolderStack({
+  items,
+  folders = FOLDERS_PREPARE,
+  unit = "chantier",
+  stamp = "Annoncé par l'ONG AFA",
+}: {
+  items: readonly string[];
+  folders?: readonly Folder[];
+  /** Mot manuscrit : « chantier 01 sur 04 », « article 01 sur 05 ». */
+  unit?: string;
+  /** Tampon sous le texte. */
+  stamp?: string;
+}) {
   const app = useAppMode();
+  const uid = useId();
+  const bodies = useRef<(HTMLDivElement | null)[]>([]);
+  const [need, setNeed] = useState(0);
   const [chosen, setOpen] = useState<number | null>(null);
   const [mob, setMob] = useState(true);
   const [cw, setCw] = useState(358);
@@ -36,12 +55,17 @@ export function FolderStack({ items }: { items: readonly string[] }) {
     return () => ro.disconnect();
   }, []);
 
+  useEffect(() => {
+    setNeed(bodies.current[open]?.offsetHeight ?? 0);
+  }, [open, cw, app]);
+
+  const FOLDERS = folders;
   const n = Math.min(items.length, FOLDERS.length);
   const last = n - 1;
   // Téléphone (MOBILE.md) : onglets côte à côte, numéro seul ; titre repris dans le dossier.
   const STEPX = app ? 64 : STEP;
   const TOP = app ? 54 : 56;
-  const OPEN = app ? 400 : mob ? 430 : 330;
+  const OPEN = Math.max(app ? 400 : mob ? 430 : 330, need - STEPX + 64);
   const tabW = app ? Math.floor((cw - 18) / n) : mob ? 190 : 260;
 
   return (
@@ -72,7 +96,7 @@ export function FolderStack({ items }: { items: readonly string[] }) {
               type="button"
               onClick={() => setOpen(i)}
               aria-expanded={isOpen}
-              aria-controls={`dossier-${i}`}
+              aria-controls={`${uid}-${i}`}
               aria-label={app ? f.tab : undefined}
               className="hand absolute top-[-54px] h-[58px] cursor-pointer rounded-t-[18px] px-2.5 pt-1.5 whitespace-nowrap transition-transform duration-250 hover:-translate-y-[5px] app:top-[-52px] app:h-14 app:rounded-t-[16px] app:active:-translate-y-[5px]"
               style={{
@@ -93,7 +117,10 @@ export function FolderStack({ items }: { items: readonly string[] }) {
             />
             {app ? (
               <div
-                id={`dossier-${i}`}
+                id={`${uid}-${i}`}
+                ref={(el) => {
+                  bodies.current[i] = el;
+                }}
                 hidden={!isOpen}
                 className="flex flex-col gap-2.5 px-[18px] pt-7 pb-5"
                 style={{
@@ -109,18 +136,21 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                     {pad(i)}
                   </span>
                   <span className="hand text-[26px]">
-                    chantier {pad(i)} sur {pad(last)}
+                    {unit} {pad(i)} sur {pad(last)}
                   </span>
                 </div>
                 <span className="text-[12px] font-semibold">{f.tab}</span>
                 <p className="text-[20px] leading-[1.25] font-extrabold text-pretty">{t}</p>
                 <span className="self-start rounded-lg border-[1.5px] border-current px-3 py-1.5 text-[11px] font-semibold">
-                  Annoncé par l&apos;ONG AFA
+                  {stamp}
                 </span>
               </div>
             ) : (
               <div
-                id={`dossier-${i}`}
+                id={`${uid}-${i}`}
+                ref={(el) => {
+                  bodies.current[i] = el;
+                }}
                 hidden={!isOpen}
                 className="grid items-center gap-[clamp(12px,3vw,48px)] px-[clamp(22px,4vw,56px)] pt-[clamp(34px,4vw,48px)] pb-6"
                 style={{
@@ -137,13 +167,13 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                 </span>
                 <div className="flex max-w-[44ch] flex-col gap-3.5">
                   <span className="hand text-[30px]">
-                    chantier {pad(i)} sur {pad(last)}
+                    {unit} {pad(i)} sur {pad(last)}
                   </span>
                   <p className="text-[clamp(21px,2.3vw,32px)] leading-[1.2] font-extrabold tracking-[-0.015em] text-pretty">
                     {t}
                   </p>
                   <span className="self-start rounded-lg border-[1.5px] border-current px-3 py-1.5 text-[12px] font-semibold">
-                    Annoncé par l&apos;ONG AFA
+                    {stamp}
                   </span>
                 </div>
               </div>

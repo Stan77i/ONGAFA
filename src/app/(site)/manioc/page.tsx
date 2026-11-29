@@ -6,6 +6,7 @@ import { ValueFan } from "@/components/brand/ValueFan";
 import { ResultStamps } from "@/components/afa/ResultStamps";
 import { VarietyBasket } from "@/components/afa/VarietyBasket";
 import { VarietyPhotos } from "@/components/afa/VarietyPhotos";
+import { AlerteDepliante } from "@/components/afa/AlerteDepliante";
 import { PilePliante } from "@/components/afa/PilePliante";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
@@ -181,17 +182,13 @@ export default function CassavaPage() {
             }))}
           />
         </div>
-        <div
-          role="note"
-          className="mt-4 flex items-start gap-4 rounded-[22px] border-[1.5px] border-ink bg-accent px-6 py-5"
-        >
-          <AfaIcon name="warn" size={34} />
-          <p className="text-[17px] leading-normal">
-            <strong className="font-extrabold">Sécurité alimentaire.</strong> Le manioc amer ne doit jamais
-            être consommé sans traitement : râpage, fermentation, pressage, séchage ou cuisson prolongée
-            éliminent ses composés toxiques.
-          </p>
-        </div>
+        <AlerteDepliante
+          titre="Sécurité alimentaire"
+          regle="Le manioc amer ne se consomme jamais sans traitement."
+          texte="Le manioc amer contient des composés toxiques. Avant de le consommer, il doit toujours être traité."
+          procedesTitre="Ce qui élimine ses composés toxiques"
+          procedes={["Râpage", "Fermentation", "Pressage", "Séchage", "Cuisson prolongée"]}
+        />
       </Panel>
 
       <Panel
