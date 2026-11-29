@@ -1,10 +1,12 @@
 import { DomainMedallion } from "@/components/afa/DomainMedallion";
 import { PilePliante } from "@/components/afa/PilePliante";
+import { ResultStamps } from "@/components/afa/ResultStamps";
 import Link from "next/link";
 import { Arrow } from "@/components/afa/icons";
 import { Declared, Notebook, Panel, PillLink, SectionHead } from "@/components/afa/ui";
 import { ValueWheel } from "@/components/brand/ValueWheel";
-import { NewsPile } from "@/components/content/NewsPile";
+import { CardHead, Frise, Surface } from "@/components/afa/kit";
+import { Newspaper } from "lucide-react";
 import { HeroJeSuisAfa } from "@/components/home/HeroJeSuisAfa";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TerritoryMap } from "@/components/map/TerritoryMap";
@@ -21,6 +23,10 @@ const derivativePreview: Record<string, string> = {
   Cosmétique: "Poudres matifiantes · Savons · Crèmes…",
   "Toute la plante": "Feuilles · Épluchures · Tiges (boutures)",
 };
+
+/** Date courte de la frise (« 28 nov. »). */
+const dateCourte = (iso: string) =>
+  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(iso));
 
 const joinProfiles = [
   "Je suis productrice ou producteur",
@@ -118,20 +124,11 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="mx-[clamp(20px,4vw,64px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-7 border-t-[1.5px] border-ink pt-[clamp(24px,3vw,40px)] pb-[clamp(28px,3vw,44px)]">
-          {results.items.map((r, i) => (
-            <div key={r.label} className="flex flex-col gap-1.5">
-              <p
-                className="text-[clamp(30px,3vw,48px)] leading-none font-extrabold tracking-[-0.03em]"
-                {...(i === 0 ? { "data-count": "4000", "data-unit": "ha" } : {})}
-              >
-                {r.value}
-              </p>
-              <p className="max-w-[30ch] text-[16px] text-ink-soft">{r.label}</p>
-            </div>
-          ))}
-          <Declared className="col-span-full text-ink-soft" />
-        </div>
+        <ResultStamps
+          lead="dark"
+          className="mx-[clamp(20px,4vw,64px)] mt-0 pb-[clamp(28px,3vw,44px)]"
+          declaredClassName="text-ink-soft"
+        />
       </Panel>
 
       {/* 03 · Domaines */}
@@ -282,13 +279,34 @@ export default async function HomePage() {
             eyebrow="Veille du vivrier"
             title="Les dernières informations agricoles"
             intro="Collectées toutes les deux heures auprès de l'AIP, du CNRA, de l'ANADER et de la presse ivoirienne. Chaque information renvoie vers sa source."
-            action={
-              <PillLink href="/veille" variant="outline" size="md">
-                Toute la veille <Arrow />
-              </PillLink>
-            }
           />
-          <NewsPile items={news} />
+          <Surface className="p-5 lg:p-8">
+            <CardHead
+              icon={Newspaper}
+              title="Veille du vivrier"
+              sub={`${news.length} dernières informations · sources identifiées`}
+              href="/veille"
+              hrefLabel="Toute la veille"
+            />
+            <Frise
+              className="mt-7"
+              items={news.map((it) => ({
+                quand: <time dateTime={it.publishedAt}>{dateCourte(it.publishedAt)}</time>,
+                titre: (
+                  <a
+                    href={it.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="decoration-leaf decoration-2 underline-offset-4 hover:underline"
+                  >
+                    {it.title}
+                    <span className="sr-only"> (ouvre le site de la source dans un nouvel onglet)</span>
+                  </a>
+                ),
+                meta: [it.source, it.category?.name].filter(Boolean).join(" · "),
+              }))}
+            />
+          </Surface>
         </Panel>
       )}
 

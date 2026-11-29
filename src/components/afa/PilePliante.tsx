@@ -16,18 +16,11 @@ export type Pli = {
   contenu: ReactNode;
 };
 
-/** Teintes des cartes, dans l'ordre ; texte vérifié AA sur chaque fond. */
-const TEINTES = [
-  { bg: "#2c4520", fg: "#f7f2e8" }, // forêt
-  { bg: "#8c4a2f", fg: "#f7f2e8" }, // latérite
-  { bg: "#a9c98f", fg: "#1d2417" }, // feuille claire
-  { bg: "#df8433", fg: "#1d2417" }, // orange
-] as const;
-
 /**
- * Pile pliante : cartes teintées qui se chevauchent, une seule ouverte à la fois. Toucher l'en-tête
- * d'une carte l'ouvre, toucher la carte ouverte la referme. Téléphone et ordinateur (en grand) : la page
- * reste courte, chaque bloc se déplie à la demande.
+ * Pile pliante : cartes claires qui se chevauchent (surfaces calmes, T60), une seule ouverte à la
+ * fois, en vert forêt avec son numéro orange. Toucher l'en-tête d'une carte l'ouvre, toucher la carte
+ * ouverte la referme. Téléphone et ordinateur (en grand) : la page reste courte, chaque bloc se déplie
+ * à la demande.
  */
 export function PilePliante({
   plis,
@@ -64,7 +57,6 @@ export function PilePliante({
   return (
     <ol className={cn("rm-fast flex flex-col", className)}>
       {plis.map((p, i) => {
-        const t = TEINTES[i % TEINTES.length];
         const ouv = ouvert === p.id;
         const panneau = `${base}-${p.id}`;
         return (
@@ -72,11 +64,13 @@ export function PilePliante({
             key={p.id}
             id={p.ancre}
             className={cn(
-              "scroll-mt-24",
-              "relative rounded-[26px] shadow-[0_-10px_26px_-16px_rgba(11,15,8,.45)] lg:rounded-[34px]",
+              "scroll-mt-24 relative rounded-[24px] transition-colors duration-500 lg:rounded-[30px]",
+              ouv
+                ? "on-dark bg-forest text-sand shadow-[0_-12px_30px_-18px_rgba(11,15,8,.55)]"
+                : "surface shadow-[0_-10px_24px_-18px_rgba(29,36,23,.35)]",
               i > 0 && "-mt-[24px] pt-[24px] lg:-mt-[30px] lg:pt-[30px]",
             )}
-            style={{ zIndex: plis.length - i, backgroundColor: t.bg, color: t.fg }}
+            style={{ zIndex: plis.length - i }}
           >
             <h3 className="m-0">
               <button
@@ -93,7 +87,7 @@ export function PilePliante({
                   aria-hidden="true"
                   className={cn(
                     "grid size-10 flex-none place-items-center rounded-full text-[15px] font-extrabold tabular-nums transition-colors duration-500 lg:size-14 lg:text-[19px]",
-                    ouv ? "bg-sand text-ink" : "bg-ink text-sand",
+                    ouv ? "bg-accent text-ink" : "fill-soft",
                   )}
                 >
                   {String(i + 1).padStart(2, "0")}

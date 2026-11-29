@@ -110,6 +110,18 @@ Sections interactives (refonte du 2026-11-29) :
   repliés dans le bouton ⓘ (obligation de licence, toujours accessibles).
   Textes des étapes : `VALUE_CHAIN_STEPS.text` (rédigés depuis `afa.ts`, à faire valider par l'ONG).
 
+## Surfaces calmes (T60, 2026-11-29)
+
+Sous le hero et jusqu'au pied de page (hero, en-tête, pied de page et carte inchangés) :
+
+- `.surface` : carte claire `#fffdf8`, filet 1 px, ombre douce, rayon 24 px ; texte et fond suivent le mode nuit
+  (`--surface-ink`, `--surface-bg`). `.sticker` a le même calme (plus d'ombre dure ni de bordure encre).
+- `afa/kit` : `Surface`, `CardHead` (icône ronde, titre, sous-titre, flèche), `StatTile` (icône et libellé, valeur,
+  note ; tons `card`, `dark` vert forêt, `accent` orange), `StatePill` (Implantée, Prochaine étape, À venir : point et
+  libellé, jamais la couleur seule), `Frise` (dates à gauche sur ordinateur, au-dessus du titre sur téléphone).
+- Un seul accent orange par écran ; le vert forêt pour la tuile ou la carte mise en avant. Icônes Lucide, trait 1,75.
+- `PilePliante` : cartes repliées en surfaces claires, carte ouverte en vert forêt avec son numéro orange.
+
 ## Règles d'usage
 
 - **Logique du hero partout** : `brand/Rature` (double rature à la main) sous chaque titre de section

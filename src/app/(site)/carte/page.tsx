@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DeploymentBar } from "@/components/afa/dataviz";
-import { PilePliante } from "@/components/afa/PilePliante";
+import { CalendarDays } from "lucide-react";
+import { CardHead, Frise, StatePill, Surface } from "@/components/afa/kit";
 import { Crumbs, CtaBand, Panel, SectionHead } from "@/components/afa/ui";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TerritoryMap } from "@/components/map/TerritoryMap";
@@ -58,41 +59,39 @@ export default function MapPage() {
             intro="La carte s'enrichira à chaque nouvelle implantation."
           />
           <DeploymentBar className="mb-8 max-w-[640px]" />
-          <PilePliante
-            plis={[
-              {
-                id: "creation",
-                titre: "Création d'AFA dans le N'Zi",
-                sous: formatDate(site.foundedOn),
-                contenu: (
-                  <p className="max-w-[60ch] text-[16px] leading-normal lg:text-[18px]">
-                    Plantations de manioc, unités de transformation et coopératives accompagnées dans une
-                    dizaine de sous-préfectures.
-                  </p>
-                ),
-              },
-              {
-                id: "nawa",
-                titre: "Région de la Nawa",
-                sous: "Prochaine étape",
-                contenu: (
-                  <p className="max-w-[60ch] text-[16px] leading-normal lg:text-[18px]">
-                    Chef-lieu : Soubré. Première étape du déploiement national annoncé par AFA.
-                  </p>
-                ),
-              },
-              {
-                id: "ensuite",
-                titre: "Les autres régions de Côte d'Ivoire",
-                sous: "Ensuite",
-                contenu: (
-                  <p className="max-w-[60ch] text-[16px] leading-normal lg:text-[18px]">
-                    Un déploiement progressif sur l&apos;ensemble du territoire national.
-                  </p>
-                ),
-              },
-            ]}
-          />
+          <Surface className="p-5 lg:p-8">
+            <CardHead
+              icon={CalendarDays}
+              title="Déploiement national"
+              sub="Une région implantée, une annoncée, les autres ensuite"
+            />
+            <Frise
+              className="mt-7"
+              items={[
+                {
+                  quand: <time dateTime={site.foundedOn}>{formatDate(site.foundedOn)}</time>,
+                  titre: "Création d'AFA dans le N'Zi",
+                  meta: "Plantations de manioc, unités de transformation et coopératives accompagnées dans une dizaine de sous-préfectures.",
+                  etat: "fait",
+                  fin: <StatePill etat="fait" />,
+                },
+                {
+                  quand: "Prochaine étape",
+                  titre: "Région de la Nawa",
+                  meta: "Chef-lieu : Soubré. Première étape du déploiement national annoncé par AFA.",
+                  etat: "encours",
+                  fin: <StatePill etat="encours" />,
+                },
+                {
+                  quand: "Ensuite",
+                  titre: "Les autres régions de Côte d'Ivoire",
+                  meta: "Un déploiement progressif sur l'ensemble du territoire national.",
+                  etat: "avenir",
+                  fin: <StatePill etat="avenir" />,
+                },
+              ]}
+            />
+          </Surface>
         </Panel>
 
         <CtaBand

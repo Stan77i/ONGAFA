@@ -163,8 +163,8 @@
   .h-section {
     margin: 0;
     font-weight: 800;
-    font-size: clamp(34px, 4.4vw, 68px);
-    line-height: 0.98;
+    font-size: clamp(32px, 3.6vw, 56px);
+    line-height: 1;
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
@@ -190,10 +190,27 @@
   }
 
   /* Carte « autocollant » : bordure encre et ombre dure. */
+  /* Surfaces calmes (T60) : carte claire, filet fin, ombre douce. Suit le mode nuit. */
+  .surface {
+    color: var(--surface-ink, #1d2417);
+    background: var(--surface-bg, #fffdf8);
+    border: 1px solid var(--surface-line, rgb(29 36 23 / 0.09));
+    border-radius: 24px;
+    box-shadow:
+      0 1px 2px rgb(29 36 23 / 0.05),
+      0 14px 32px -20px rgb(29 36 23 / 0.32);
+  }
+  /* Remplissage doux (pastilles d'icône, pistes de barre). */
+  .fill-soft {
+    background: var(--fill-soft, rgb(29 36 23 / 0.06));
+  }
+  /* Fiche posée : même calme que .surface (T60), couleurs de fond fixées par la carte elle-même. */
   .sticker {
-    border: 1.5px solid var(--color-ink);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    border: 1px solid rgb(29 36 23 / 0.12);
+    border-radius: 24px;
+    box-shadow:
+      0 1px 2px rgb(29 36 23 / 0.06),
+      0 16px 34px -22px rgb(29 36 23 / 0.4);
   }
 
   /* Papier ligné au bic, avec marge rouge. */
@@ -386,7 +403,9 @@
 }
 @media (hover: hover) {
   .afa-card.sticker:hover {
-    box-shadow: 0 8px 0 var(--color-ink);
+    box-shadow:
+      0 2px 6px rgb(29 36 23 / 0.08),
+      0 24px 44px -24px rgb(29 36 23 / 0.5);
   }
 }
 .afa-card:active {
@@ -508,6 +527,17 @@ html[data-theme="dark"] [data-tone] :is(.bg-forest, .bg-afa, .bg-night, .on-dark
   --color-sand: #f7f2e8;
   --color-ink: #1d2417;
   --color-ink-soft: #4b5444;
+}
+html[data-theme="dark"] [data-tone] {
+  --surface-ink: #efe8d8;
+  --surface-bg: #1a2015;
+  --surface-line: rgb(255 255 255 / 0.08);
+  --fill-soft: rgb(255 255 255 / 0.07);
+}
+html[data-theme="dark"] [data-tone] .surface {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 18px 36px -22px rgb(0 0 0 / 0.8);
 }
 html[data-theme="dark"] [data-tone="cream"] {
   --color-cream: #1c2217;

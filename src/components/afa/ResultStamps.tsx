@@ -1,29 +1,41 @@
+import { Factory, Sprout, UsersRound } from "lucide-react";
 import { results } from "@/content/afa";
+import { cn } from "@/lib/cn";
+import { StatTile } from "./kit";
 import { Declared } from "./ui";
 
+/** Icône de chaque résultat, dans l'ordre de `results.items` (plantations, unités, coopératives). */
+const ICONS = [Sprout, Factory, UsersRound] as const;
+const LABELS = ["Plantations", "Transformation", "Coopératives"] as const;
+
 /**
- * Résultats déclarés par l'ONG (Manioc, panneau forêt), compilés dans un seul « tampon » :
- * trois lignes sur téléphone, trois colonnes sur ordinateur.
+ * Résultats déclarés par l'ONG en tuiles de chiffres (T60) : libellé court et icône, valeur, détail.
+ * `lead` : teinte de la première tuile (vert forêt sur fond clair, orange sur fond forêt).
  */
-export function ResultStamps() {
+export function ResultStamps({
+  lead = "accent",
+  className,
+  declaredClassName,
+}: {
+  lead?: "dark" | "accent";
+  className?: string;
+  declaredClassName?: string;
+}) {
   return (
-    <>
-      <div className="relative mt-[clamp(40px,5vw,64px)] -rotate-[0.6deg] rounded-[18px] border-[2.5px] border-accent app:mt-9">
-        <span className="absolute -top-[11px] left-[18px] bg-forest px-2 text-[11px] font-semibold text-mint">
-          Déclaré · ONG AFA
-        </span>
-        <dl className="grid divide-y-[1.5px] divide-dashed divide-accent/60 md:grid-cols-3 md:divide-x-[1.5px] md:divide-y-0">
-          {results.items.map((r) => (
-            <div key={r.label} className="flex flex-col gap-1 px-5 py-4 md:px-6 md:py-6">
-              <dt className="order-2 text-[15px] leading-[1.35] md:text-[17px]">{r.label}</dt>
-              <dd className="order-1 font-ink text-[28px] leading-[1.05] text-accent md:text-[clamp(30px,3vw,46px)]">
-                {r.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
+    <div className={cn("mt-[clamp(32px,4vw,56px)]", className)}>
+      <div className="grid gap-3 sm:grid-cols-3 lg:gap-4">
+        {results.items.map((r, i) => (
+          <StatTile
+            key={r.label}
+            icon={ICONS[i] ?? Sprout}
+            label={LABELS[i] ?? "Bilan"}
+            value={r.value}
+            note={r.label}
+            tone={i === 0 ? lead : "card"}
+          />
+        ))}
       </div>
-      <Declared className="mt-[18px] text-[14px] text-mint app:text-[13px]" />
-    </>
+      <Declared className={cn("mt-3 text-[13px]", declaredClassName ?? "text-mint")} />
+    </div>
   );
 }
