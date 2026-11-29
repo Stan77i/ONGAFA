@@ -3,6 +3,7 @@ import Image from "next/image";
 import { AfaIconDark, Check } from "@/components/afa/icons";
 import { PhotoStory, type StorySpot } from "@/components/afa/PhotoStory";
 import { AnchorPills, Crumbs, CtaBand, Declared, Notebook, Panel, SectionHead } from "@/components/afa/ui";
+import { FoldList } from "@/components/afa/FoldList";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
 import { site } from "@/config/site";
@@ -253,27 +254,27 @@ export default function AboutPage() {
             <h3 className="text-[clamp(22px,2.2vw,26px)] font-extrabold tracking-[-0.02em]">
               Pour y parvenir, AFA prévoit de :
             </h3>
-            <ul className="flex flex-col gap-3.5">
+            <FoldList keep={3} className="flex flex-col gap-3.5">
               {perspectives.map((t) => (
                 <li key={t} className="grid grid-cols-[28px_1fr] gap-3 text-[17px] leading-normal">
                   <Check />
                   <span>{t}</span>
                 </li>
               ))}
-            </ul>
+            </FoldList>
           </div>
           <div className="afa-card sticker on-dark flex flex-col gap-[18px] bg-afa p-[clamp(22px,2.5vw,36px)] text-white">
             <h3 className="text-[clamp(22px,2.2vw,26px)] font-extrabold tracking-[-0.02em]">
               À terme, AFA vise à :
             </h3>
-            <ul className="flex flex-col gap-3.5">
+            <FoldList keep={3} dark className="flex flex-col gap-3.5">
               {ambitions.map((t) => (
                 <li key={t} className="grid grid-cols-[28px_1fr] gap-3 text-[17px] leading-normal">
                   <Check bg="#f7f2e8" />
                   <span>{t}</span>
                 </li>
               ))}
-            </ul>
+            </FoldList>
           </div>
         </div>
       </Panel>

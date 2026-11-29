@@ -27,9 +27,8 @@ const SECT = (r0: number, r1: number, a0: number, a1: number) => {
 };
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const mod = (n: number, m: number) => ((n % m) + m) % m;
-/** Compression du texte sur l'arc s'il dépasse la place disponible. */
-const fit = (s: string, fs: number, max: number) =>
-  s.length * fs * 0.58 > max ? { textLength: max, lengthAdjust: "spacingAndGlyphs" as const } : {};
+/** Taille de police réduite si le texte dépasse la place sur l'arc (Safari ignore `textLength` sur `textPath`). */
+const fit = (s: string, fs: number, max: number) => Math.min(fs, Math.floor(max / (s.length * 0.62)));
 
 const PATCH = {
   shape: SECT(286, 494, -25, 25),
@@ -258,11 +257,11 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
               <text
                 style={{ fontFamily: "var(--font-sans)" }}
                 fontWeight={800}
-                fontSize={F.ring}
+                fontSize={fit(s.short, F.ring, 290)}
                 fill="#2c4520"
                 textAnchor="middle"
               >
-                <textPath href={`#vw-r${i}`} startOffset="50%" {...fit(s.short, F.ring, 300)}>
+                <textPath href={`#vw-r${i}`} startOffset="50%">
                   {s.short}
                 </textPath>
               </text>
@@ -331,12 +330,12 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
           <text
             style={{ fontFamily: "var(--font-sans)" }}
             fontWeight={900}
-            fontSize={F.patch}
+            fontSize={fit(S.short, F.patch, 290)}
             fill="#1d2417"
             textAnchor="middle"
             letterSpacing="-.03em"
           >
-            <textPath href="#vw-pl" startOffset="50%" {...fit(S.short, F.patch, 300)}>
+            <textPath href="#vw-pl" startOffset="50%">
               {S.short}
             </textPath>
           </text>

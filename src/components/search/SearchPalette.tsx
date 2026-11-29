@@ -193,7 +193,7 @@ export function SearchPalette() {
                   )}
                 </span>
                 <span aria-hidden="true" className="text-[18px]">
-                  {it.external ? "↗" : "→"}
+                  {it.external ? "↗\uFE0E" : "→"}
                 </span>
               </div>
             </li>

@@ -6,6 +6,7 @@ import { UsesRing } from "@/components/afa/dataviz";
 import { ValueFan } from "@/components/brand/ValueFan";
 import { ResultStamps } from "@/components/afa/ResultStamps";
 import { VarietyBasket } from "@/components/afa/VarietyBasket";
+import { FoldList } from "@/components/afa/FoldList";
 import { HeroPanel } from "@/components/layout/HeroPanel";
 import { links } from "@/config/navigation";
 import { cassava } from "@/content/afa";
@@ -294,7 +295,7 @@ export default function CassavaPage() {
                 </div>
               </div>
               {"intro" in g && g.intro && <p className="text-[15px] text-ink-soft">{g.intro}</p>}
-              <ul className="flex flex-wrap gap-2">
+              <FoldList keep={5} className="flex flex-wrap gap-2">
                 {g.items.map((it) => (
                   <li
                     key={it}
@@ -303,7 +304,7 @@ export default function CassavaPage() {
                     {it}
                   </li>
                 ))}
-              </ul>
+              </FoldList>
             </article>
           ))}
         </div>
