@@ -34,7 +34,7 @@ export function NewsTicker({ items, targetId = "veille" }: { items: NewsEntry[];
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 z-40 w-[min(1100px,calc(100%-32px))] overflow-hidden rounded-full border-2 border-ink bg-ink text-sand shadow-[0_6px_0_rgba(29,36,23,.35),0_14px_30px_rgba(29,36,23,.25)] transition-[transform,opacity] duration-500 ease-(--ease-afa) lg:bottom-4"
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 z-40 app:hidden w-[min(1100px,calc(100%-32px))] overflow-hidden rounded-full border-2 border-ink bg-ink text-sand shadow-[0_6px_0_rgba(29,36,23,.35),0_14px_30px_rgba(29,36,23,.25)] transition-[transform,opacity] duration-500 ease-(--ease-afa) lg:bottom-4"
       style={{
         transform: `translate(-50%, ${shown ? "0" : "140%"})`,
         opacity: shown ? 1 : 0,
