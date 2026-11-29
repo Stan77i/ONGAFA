@@ -59,11 +59,7 @@ export default async function ResourcesPage() {
               Découvrir l&apos;espace manioc <Arrow />
             </PillLink>
           </div>
-          <div
-            aria-hidden="true"
-            data-fx-skip=""
-            className="flex min-h-[240px] items-end justify-center gap-3"
-          >
+          <div aria-hidden="true" className="flex min-h-[240px] items-end justify-center gap-3">
             {books.map(([w, h, bg, r], i) => (
               <span
                 key={i}

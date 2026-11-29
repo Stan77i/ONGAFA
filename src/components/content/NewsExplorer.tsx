@@ -151,7 +151,7 @@ export function NewsExplorer({
             </p>
             <span className="hand mt-1 text-[38px] text-pen">les nouvelles arrivent…</span>
           </div>
-          <ul aria-hidden="true" data-fx-skip="" className="flex flex-col gap-3">
+          <ul aria-hidden="true" className="flex flex-col gap-3">
             {[1, 0.6, 0.3].map((o) => (
               <li
                 key={o}

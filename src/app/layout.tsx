@@ -32,10 +32,9 @@ export const viewport: Viewport = {
 
 /*
  * Détecteur d'appareil, exécuté avant l'affichage : téléphone/tablette (ou app installée) → mode
- * application (data-device="mobile"), sinon site bureau. Première visite sur mobile → data-intro
- * (écran de lancement + présentation, voir AppIntro).
+ * application (data-device="mobile"), sinon site bureau.
  */
-const deviceScript = `try{var d=document.documentElement,n=navigator,u=n.userAgent,m=/Android|iPhone|iPod|iPad|Mobile|Opera Mini|IEMobile|Silk/i.test(u)||(n.maxTouchPoints>1&&/Macintosh/.test(u))||matchMedia("(display-mode: standalone)").matches;d.dataset.device=m?"mobile":"desktop";if(m&&!localStorage.getItem("afa:intro"))d.dataset.intro="1"}catch(e){}`;
+const deviceScript = `try{var d=document.documentElement,n=navigator,u=n.userAgent,m=/Android|iPhone|iPod|iPad|Mobile|Opera Mini|IEMobile|Silk/i.test(u)||(n.maxTouchPoints>1&&/Macintosh/.test(u))||matchMedia("(display-mode: standalone)").matches;d.dataset.device=m?"mobile":"desktop"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

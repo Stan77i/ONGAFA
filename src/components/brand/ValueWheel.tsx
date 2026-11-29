@@ -155,24 +155,6 @@ export function ValueWheel({ autoplay = true }: { autoplay?: boolean }) {
 
   return (
     <div className="rm-fast relative mx-auto mt-[clamp(12px,2vw,24px)] max-w-[1040px] app:mt-3">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none -mb-1 flex items-end justify-end gap-1.5 text-mint"
-      >
-        <span className="hand -rotate-4 text-[clamp(24px,2.4vw,34px)] app:text-[24px]">
-          {app ? "faites tourner la roue" : "attrapez la roue, faites-la tourner"}
-        </span>
-        <svg width={app ? 32 : 46} height={app ? 28 : 40} viewBox="0 0 46 40">
-          <path
-            d="M40 4 C34 22 22 30 6 32 M12 25 L5 32 L13 37"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
       <svg
         ref={svgRef}
         viewBox={VB.join(" ")}

@@ -17,7 +17,7 @@ export function ResultStamps() {
         {results.items.map((r, i) => (
           <div
             key={r.label}
-            className="relative flex flex-col gap-2 rounded-[18px] border-[2.5px] border-accent px-[22px] pt-[22px] pb-5 outline-[1.5px] outline-offset-[5px] outline-accent/55 outline-solid"
+            className="relative flex flex-col gap-2 rounded-[18px] border-[2.5px] border-accent px-[22px] pt-[22px] pb-5"
             style={{ rotate: `${(app ? ROT_APP : ROT)[i % ROT.length]}deg` }}
           >
             <span className="absolute -top-[13px] left-[18px] bg-forest px-2 text-[11px] app:text-[10px] font-extrabold tracking-[0.16em] text-mint uppercase">

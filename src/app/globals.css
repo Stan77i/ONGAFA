@@ -1070,20 +1070,7 @@ html[data-theme="dark"] .afa-search {
     animation: none;
   }
 }
-/* Lancement + présentation : affichés dès le premier rendu (pas de flash du site derrière). */
-.afa-intro {
-  display: none;
-}
-@media (width < 64rem) {
-  html[data-intro] .afa-intro {
-    display: flex;
-  }
-  html[data-intro] body {
-    overflow: hidden;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .afa-intro *,
   .app-screen {
     animation-duration: 1ms !important;
     animation-delay: 0s !important;
@@ -1269,7 +1256,6 @@ html[data-theme="dark"] .afa-search {
   border: 1.5px solid #1d2417;
 }
 .binder-tab {
-  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 4px);
   transform: translateX(var(--tx));
   filter: brightness(0.93);
   transition:

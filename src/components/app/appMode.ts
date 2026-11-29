@@ -31,8 +31,7 @@ export function useAppMode() {
   return useSyncExternalStore(subscribe, isAppMode, () => false);
 }
 
-/** Événements internes : fin de la présentation, demande d'installation (menu). */
-export const INTRO_DONE = "afa:intro-done";
+/** Événement interne : demande d'installation (menu). */
 export const OPEN_INSTALL = "afa:install";
 
 export const store = {

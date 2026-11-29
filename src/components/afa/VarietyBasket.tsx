@@ -228,14 +228,9 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
           ) : (
             <>
               <span className="eyebrow text-accent-text">Le panier AFA</span>
-              <p className="hand text-[clamp(38px,3.6vw,52px)] leading-[.95] text-pen app:text-[38px]">
-                {app
-                  ? "Touchez une variété, elle sort du panier."
-                  : "Piochez une variété, elle sort du panier."}
-              </p>
               <p className="text-[17px] leading-normal text-ink-soft">
-                Variétés locales traditionnelles et variétés améliorées par la recherche agronomique : chaque
-                fiche se lit en un geste.
+                Variétés locales traditionnelles et variétés améliorées par la recherche agronomique.{" "}
+                {app ? "Touchez" : "Choisissez"} une carte pour lire sa fiche.
               </p>
             </>
           )}

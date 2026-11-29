@@ -9,8 +9,6 @@ const FOLDERS = [
   { tab: "Centrales d'achat", bg: "#a9c98f", fg: "#1d2417", num: "#2c4520", st: "rgba(29,36,23,.3)" },
   { tab: "Logistique", bg: "#df8433", fg: "#1d2417", num: "#1d2417", st: "rgba(29,36,23,.3)" },
 ] as const;
-const LINEN =
-  "repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px)";
 const STEP = 68;
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
@@ -66,7 +64,6 @@ export function FolderStack({ items }: { items: readonly string[] }) {
               borderRadius: app ? 20 : undefined,
               zIndex: i + 1,
               backgroundColor: f.bg,
-              backgroundImage: LINEN,
               color: f.fg,
               boxShadow: "0 -14px 30px rgba(11,15,8,.28), inset 0 1px 0 rgba(255,255,255,.22)",
             }}
@@ -83,7 +80,6 @@ export function FolderStack({ items }: { items: readonly string[] }) {
                 width: tabW,
                 fontSize: app ? 34 : mob ? 30 : 36,
                 backgroundColor: f.bg,
-                backgroundImage: LINEN,
                 color: f.fg,
                 boxShadow: "0 -8px 14px rgba(11,15,8,.16), inset 0 1px 0 rgba(255,255,255,.22)",
               }}

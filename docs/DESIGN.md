@@ -84,8 +84,8 @@ reste orange comme le jour. **Jour et nuit, rien de plus** : changement immédia
 Refonte v2 : `afa/` (`Panel`, `SectionHead`, `PillLink`, `AnchorPills`, `CtaBand`, `Crumbs`, `Notebook`, `Declared`,
 `AfaIcon`, `InkFilter`, `AfaChrome`), `home/HeroJeSuisAfa`, `layout/HeroPanel`, `layout/SiteMenu`,
 `layout/VivrierHero`, `map/AfaMap`, `join/ProfilePicker`, `search/` (`SearchPalette`, `SearchButton`, `NewsBadge`),
-`afa/dataviz` (`DeploymentBar`, `VeillePulse`, `UsesRing`), `afa/Signpost` (carrefour de la veille),
-`content/NewsTicker` (annonce défilante), `content/NewsListItem` (carte « une de journal » tenue par un scotch,
+`afa/dataviz` (`DeploymentBar`, `VeillePulse`), `afa/Signpost` (carrefour de la veille ; simple liste des dernières informations sur téléphone),
+`content/NewsTicker` (annonce défilante), `content/NewsListItem` (feuille tenue par un scotch : source, date, titre, extrait, lien ; pas d'en-tête de journal répété,
 sans fond coloré, deux mises en page alternées selon `index`). Photos de l'ONG dans `public/photos/` (WebP, variante
 560 px pour le mobile) ; photos détourées `manioc-detoure.webp` et `mais-detoure.webp`, collées aux cartes « affiche ».
 
@@ -124,8 +124,9 @@ Sections interactives (refonte du 2026-11-29) :
 
 - Hero « Je suis AFA » (`HeroJeSuisAfa`) : trois femmes sur fond blanc ; le mot après « Je suis » change toutes les 2,4 s
   (fonte d'encre, lettres qui montent), sa couleur suit la photo ; fils animés vers les fiches.
-- `AfaChrome` + `useAfaFx` : barre flottante (ordinateur), progression, retour en haut, apparitions en cascade,
-  icônes qui se dessinent, compteur « 4 000 ha » (`data-count`), cartes inclinables, pilules magnétiques, pollen.
+- `AfaChrome` + `useAfaFx` : barre flottante (ordinateur), progression, retour en haut, compteur « 4 000 ha »
+  (`data-count`), cartes inclinables, pilules magnétiques. Le texte, les images et les icônes s'affichent tout
+  de suite : ni apparition en cascade, ni icône qui se dessine, ni pollen lumineux (retirés le 2026-11-29).
 - Carte nationale (`AfaMap`, SVG 2,5D) : inclinaison qui suit la souris, régions qui se soulèvent au survol, zoom doux,
   glisser une fois zoomé ; tracés chargés à l'approche. Pas de radar ni d'éclairage.
 - Carrefour de la veille (`Signpost`) : plaques qui pivotent tour à tour (pause au survol, choix au clic), fil animé

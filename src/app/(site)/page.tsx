@@ -1,8 +1,7 @@
-import { DomainMedallion, hasDomainPhoto } from "@/components/afa/DomainMedallion";
+import { DomainMedallion } from "@/components/afa/DomainMedallion";
 import Link from "next/link";
 import { DeploymentBar } from "@/components/afa/dataviz";
-import { domainIcon } from "@/components/afa/domains";
-import { AfaIcon, Arrow } from "@/components/afa/icons";
+import { Arrow } from "@/components/afa/icons";
 import { Declared, Notebook, Panel, PillLink, SectionHead } from "@/components/afa/ui";
 import { ValueWheel } from "@/components/brand/ValueWheel";
 import { NewsListItem } from "@/components/content/NewsListItem";
@@ -139,7 +138,7 @@ export default async function HomePage() {
         <SectionHead
           id="t-domaines"
           tone="cream"
-          eyebrow="03 · Ce que fait AFA"
+          eyebrow="Ce que fait AFA"
           title="Le manioc d'abord. Et tout ce qui permet d'en vivre."
           maxWidth="760px"
           action={
@@ -200,13 +199,7 @@ export default async function HomePage() {
           {others.map((d, i) => (
             <li key={d.slug} className={i === others.length - 1 ? "md:col-span-2 lg:col-span-1" : undefined}>
               <div className="afa-card sticker flex h-full flex-col gap-3 bg-white p-6">
-                <div className="flex h-[88px] items-end">
-                  {hasDomainPhoto(d.slug) ? (
-                    <DomainMedallion slug={d.slug} className="size-[88px]" />
-                  ) : (
-                    <AfaIcon name={domainIcon[d.slug]} size={56} data-card-icon="" />
-                  )}
-                </div>
+                <DomainMedallion slug={d.slug} className="size-[88px]" />
                 <h3 className="mt-2 text-[23px] leading-[1.1] font-extrabold tracking-[-0.02em]">
                   {d.title}
                 </h3>
@@ -222,7 +215,7 @@ export default async function HomePage() {
         <SectionHead
           id="t-chaine"
           tone="forest"
-          eyebrow="04 · Filière manioc"
+          eyebrow="Filière manioc"
           title={
             <>
               Du champ aux produits finis,{" "}
@@ -232,7 +225,7 @@ export default async function HomePage() {
           intro="AFA veut agir sur toute la chaîne de valeur du manioc, pour que la valeur créée profite d'abord aux productrices et aux producteurs."
         />
         <ValueWheel />
-        <p className="eyebrow mt-9 mb-3 hidden text-mint app:block">Les dérivés · faites glisser →</p>
+        <p className="eyebrow mt-9 mb-3 hidden text-mint app:block">Les dérivés</p>
         <ul className="app-rail mt-[clamp(36px,4vw,56px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4 app:mt-0">
           {cassava.derivatives.map((g) => (
             <li key={g.group}>
@@ -259,16 +252,13 @@ export default async function HomePage() {
       <Panel tone="night" labelledBy="t-carte" bare className="min-h-[max(640px,88svh)] overflow-hidden">
         <AfaMap mode="teaser" className="absolute inset-0" />
         <div className="pointer-events-none relative z-[2] flex max-w-[560px] flex-col gap-[18px] px-[clamp(20px,4vw,64px)] py-[clamp(28px,4.5vw,72px)] max-sm:bg-[linear-gradient(rgba(20,26,16,.92),rgba(20,26,16,.6)_75%,transparent)]">
-          <p className="eyebrow text-mint">05 · Déploiement national</p>
+          <p className="eyebrow text-mint">Déploiement national</p>
           <h2 id="t-carte" className="h-section text-white">
             Du N&apos;Zi à toute la Côte d&apos;Ivoire.
           </h2>
           <p className="max-w-[46ch] text-[17px] leading-[1.55] text-sand sm:text-[18px]">
             Après sa région d&apos;origine, AFA prévoit de se déployer dans la Nawa, puis progressivement dans
             les autres régions du pays.
-          </p>
-          <p className="hand text-[clamp(30px,2.6vw,40px)] text-accent">
-            On ne regarde pas la carte. On entre dans le territoire.
           </p>
           <PillLink
             href="/carte"
@@ -313,7 +303,7 @@ export default async function HomePage() {
         className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-[clamp(28px,4vw,64px)] overflow-hidden py-[clamp(32px,5vw,80px)]"
       >
         <div className="relative flex flex-col gap-5">
-          <p className="eyebrow">06 · Le réseau AFA</p>
+          <p className="eyebrow">Le réseau AFA</p>
           <h2 id="t-rejoindre" className="ink-title text-[clamp(76px,11vw,190px)]">
             Et vous<span className="ml-[0.12em]">?</span>
           </h2>

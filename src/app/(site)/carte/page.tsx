@@ -49,9 +49,6 @@ export default function MapPage() {
               <h1 className="ink-title text-[clamp(44px,6vw,104px)] leading-[0.92] text-sand app:text-[40px]">
                 Le territoire AFA
               </h1>
-              <p className="hand text-[clamp(26px,2.4vw,38px)] text-accent app:text-[24px]">
-                On ne regarde pas la carte. On entre dans le territoire.
-              </p>
             </div>
           </div>
         </div>
