@@ -1226,3 +1226,53 @@ html[data-theme="dark"] .afa-search {
     display: none;
   }
 }
+
+/* ───────── Sections refondues en mode application (MOBILE.md) ───────── */
+@media (width < 64rem) {
+  /* Panneau pleine largeur, sans rayon (frameClassName="app-flat"). */
+  [data-device="mobile"] .app-flat {
+    padding: 0;
+  }
+  [data-device="mobile"] .app-flat > .panel {
+    border-radius: 0;
+    padding: 32px 16px 36px;
+  }
+  [data-device="mobile"] .app-flat > .panel.on-dark {
+    padding: 28px 16px 32px;
+  }
+  [data-device="mobile"] .app-flat .eyebrow {
+    font-size: 12px;
+  }
+  [data-device="mobile"] .app-flat .h-section {
+    font-size: 34px;
+    line-height: 1;
+  }
+  [data-device="mobile"] .app-flat .sh-intro {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  /* Carrousel qui déborde jusqu'aux bords du panneau. */
+  [data-device="mobile"] .app-rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px 10px;
+    scroll-padding: 0 16px;
+  }
+  [data-device="mobile"] .app-rail::-webkit-scrollbar {
+    display: none;
+  }
+  [data-device="mobile"] .app-rail > * {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-fast,
+  .rm-fast * {
+    transition-duration: 0.01s !important;
+  }
+}

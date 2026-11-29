@@ -128,7 +128,7 @@ export function SectionHead({
       {intro && (
         <div
           className={cn(
-            "max-w-[62ch] text-[17px] leading-[1.55] sm:text-[18px]",
+            "sh-intro max-w-[62ch] text-[17px] leading-[1.55] sm:text-[18px]",
             dark ? "text-sand" : tone === "orange" ? "font-medium text-ink" : "text-ink-soft",
           )}
         >

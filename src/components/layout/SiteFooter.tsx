@@ -11,7 +11,7 @@ import { site } from "@/config/site";
 export function SiteFooter({ newsletter }: { newsletter?: ReactNode }) {
   const { email, phone, address } = site.contact;
   return (
-    <footer className="panel-frame pb-2 sm:pb-4">
+    <footer className="panel-frame pb-2 sm:pb-4 app:hidden">
       <div className="on-dark rounded-[22px] bg-forest px-[clamp(20px,4vw,64px)] pt-[clamp(32px,4.5vw,64px)] pb-7 text-sand sm:rounded-[28px]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] gap-10">
           <div className="flex flex-col gap-4">
