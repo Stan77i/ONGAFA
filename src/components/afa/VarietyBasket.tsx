@@ -181,12 +181,6 @@ export function VarietyBasket({ varieties }: { varieties: readonly { name: strin
             alt="Une productrice souriante portant des racines de manioc sur la tête"
             className="block h-auto w-full"
           />
-          <span
-            aria-hidden="true"
-            className="hand absolute top-[62%] left-[-6%] -rotate-6 text-[clamp(26px,2.4vw,36px)] whitespace-nowrap text-pen app:top-[30%] app:left-[-18%] app:text-[28px]"
-          >
-            {"la récolte du jour ↘\uFE0E"}
-          </span>
         </div>
         <div
           aria-live="polite"

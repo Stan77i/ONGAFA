@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { useAppMode } from "@/components/app/appMode";
 
 const TAB_BG = ["#e9b44c", "#a9c98f", "#f0c9a0", "#efe6d2", "#df8433"];
 /** Géométrie choisie selon la largeur mesurée du classeur (ONG-OBJET-ET-NUIT.md §A et §A-bis). */
@@ -69,7 +68,6 @@ const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect
  * flèches). Distinct de `FolderStack` (chemises à onglets en haut).
  */
 export function BinderTabs({ items, head }: { items: readonly string[]; head: ReactNode }) {
-  const app = useAppMode();
   const n = items.length;
   const [cur, setCur] = useState(0);
   const [flip, setFlip] = useState(false);
@@ -169,10 +167,7 @@ export function BinderTabs({ items, head }: { items: readonly string[]; head: Re
     <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-start gap-[clamp(24px,4vw,64px)]">
       <div className="flex max-w-[520px] flex-col gap-3.5">
         {head}
-        <p className="hand mt-[clamp(4px,2vw,28px)] -rotate-3 self-start text-[clamp(28px,2.6vw,38px)] text-pen">
-          {app ? "touchez un intercalaire →" : "feuilletez le classeur →"}
-        </p>
-        <div className="mt-1 flex gap-2">
+        <div className="mt-[clamp(4px,2vw,28px)] flex gap-2">
           <button
             type="button"
             onClick={() => pick(cur - 1)}
