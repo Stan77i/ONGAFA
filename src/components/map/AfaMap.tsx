@@ -208,8 +208,32 @@ export function AfaMap({ mode, className }: { mode: "teaser" | "full"; className
 
   // Glisser pour explorer (une fois zoomé).
   const drag = useRef<{ x: number; y: number; moved: number; vb: VB } | null>(null);
+  // Pincer à deux doigts pour zoomer (téléphone ; la carte plein écran bloque le geste du navigateur).
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ d0: number; vb: VB; fx: number; fy: number } | null>(null);
+  const spread = () => {
+    const [a, b] = [...touches.current.values()];
+    return { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+  };
   const onPointerDown = (e: React.PointerEvent) => {
-    if (!full || !zoomed || e.button !== 0) return;
+    if (!full) return;
+    if (e.pointerType === "touch") {
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.current.size === 2) {
+        const r = rootRef.current!.getBoundingClientRect();
+        const { d, mx, my } = spread();
+        cancelAnimationFrame(anim.current);
+        drag.current = null;
+        pinch.current = {
+          d0: d,
+          vb: [...vb.current] as VB,
+          fx: (mx - r.left) / r.width,
+          fy: (my - r.top) / r.height,
+        };
+        return;
+      }
+    }
+    if (!zoomed || e.button !== 0) return;
     drag.current = { x: e.clientX, y: e.clientY, moved: 0, vb: [...vb.current] as VB };
   };
   const onPointerMove = (e: React.PointerEvent) => {
@@ -221,6 +245,18 @@ export function AfaMap({ mode, className }: { mode: "teaser" | "full"; className
       tilt.current.ty = (e.clientY - r.top) / r.height - 0.5;
       runTilt();
       setTip({ x: e.clientX - r.left, y: e.clientY - r.top });
+    }
+    if (touches.current.has(e.pointerId)) touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const pz = pinch.current;
+    if (pz && touches.current.size === 2) {
+      const { d: dist } = spread();
+      const [x, y, w, h] = pz.vb;
+      const nw = Math.min(fullVB[2], Math.max(fullVB[2] * 0.25, (w * pz.d0) / Math.max(dist, 1)));
+      const nh = nw * (h / w);
+      // Le point sous les doigts reste sous les doigts.
+      applyVB([x + pz.fx * w - pz.fx * nw, y + pz.fy * h - pz.fy * nh, nw, nh]);
+      if (!dragging) setDragging(true);
+      return;
     }
     const d = drag.current;
     if (d) {
@@ -235,7 +271,12 @@ export function AfaMap({ mode, className }: { mode: "teaser" | "full"; className
       }
     }
   };
-  const onPointerUp = () => {
+  const onPointerUp = (e: React.PointerEvent) => {
+    touches.current.delete(e.pointerId);
+    if (pinch.current && touches.current.size < 2) {
+      pinch.current = null;
+      setZoomed(vb.current[2] < fullVB[2] * 0.98);
+    }
     window.setTimeout(() => (drag.current = null), 0);
     setDragging(false);
   };
@@ -304,6 +345,7 @@ export function AfaMap({ mode, className }: { mode: "teaser" | "full"; className
       onPointerLeave={onLeave}
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
       onKeyDown={onKey}
       role={full ? "region" : undefined}
       aria-label={full ? "Carte interactive des implantations de l'ONG AFA en Côte d'Ivoire" : undefined}
