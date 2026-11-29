@@ -4,22 +4,44 @@ import { useState } from "react";
 import { AfaIcon, type AfaIconName } from "@/components/afa/icons";
 import { cn } from "@/lib/cn";
 
-const profiles: { icon: AfaIconName; label: string; text: string }[] = [
-  { icon: "manioc", label: "Productrice ou producteur", text: "Manioc, maïs ou autres cultures vivrières." },
-  { icon: "coop", label: "Coopérative", text: "Groupement de producteurs ou de productrices." },
-  { icon: "commerce", label: "Commerçante", text: "Commercialisation des produits vivriers et dérivés." },
+type Profile = { icon: AfaIconName; label: string; text: string };
+
+/** Les profils, rangés le long de la filière : du champ jusqu'au marché, puis ceux qui l'accompagnent. */
+const groups: { title: string; profiles: Profile[] }[] = [
   {
-    icon: "transfo",
-    label: "Transformatrice ou transformateur",
-    text: "Attiéké, gari, placali, farine, amidon…",
+    title: "Au champ",
+    profiles: [
+      {
+        icon: "manioc",
+        label: "Productrice ou producteur",
+        text: "Manioc, maïs ou autres cultures vivrières.",
+      },
+      { icon: "coop", label: "Coopérative", text: "Groupement de producteurs ou de productrices." },
+      { icon: "jeunes", label: "Jeune", text: "Formation et insertion dans la filière." },
+    ],
   },
-  { icon: "acheteur", label: "Acheteur", text: "Grossiste, centrale d'achat, entreprise." },
-  { icon: "logistique", label: "Transporteur", text: "Collecte, transport et conservation." },
-  { icon: "jeunes", label: "Jeune", text: "Formation et insertion dans la filière." },
   {
-    icon: "partenaire",
-    label: "Partenaire ou institution",
-    text: "Organisation, collectivité, structure d'encadrement.",
+    title: "De la récolte au marché",
+    profiles: [
+      {
+        icon: "transfo",
+        label: "Transformatrice ou transformateur",
+        text: "Attiéké, gari, placali, farine, amidon…",
+      },
+      { icon: "logistique", label: "Transporteur", text: "Collecte, transport et conservation." },
+      { icon: "commerce", label: "Commerçante", text: "Commercialisation des produits vivriers et dérivés." },
+    ],
+  },
+  {
+    title: "Acheter et accompagner",
+    profiles: [
+      { icon: "acheteur", label: "Acheteur", text: "Grossiste, centrale d'achat, entreprise." },
+      {
+        icon: "partenaire",
+        label: "Partenaire ou institution",
+        text: "Organisation, collectivité, structure d'encadrement.",
+      },
+    ],
   },
 ];
 
@@ -28,42 +50,74 @@ const profiles: { icon: AfaIconName; label: string; text: string }[] = [
  * le choix est confirmé par un message ; aucune donnée n'est envoyée ni enregistrée.
  */
 export function ProfilePicker() {
-  const [sel, setSel] = useState<number | null>(null);
+  const [sel, setSel] = useState<string | null>(null);
   return (
     <>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-4 xl:grid-cols-4">
-        {profiles.map((p, i) => {
-          const on = sel === i;
-          return (
-            <li key={p.label}>
-              <button
-                type="button"
-                aria-pressed={on}
-                onClick={() => setSel(on ? null : i)}
-                className={cn(
-                  "flex size-full cursor-pointer flex-col gap-3 rounded-[22px] border-[1.5px] border-ink p-[22px] text-left text-ink transition-[transform,box-shadow,background-color] duration-200",
-                  on
-                    ? "translate-y-1 bg-accent shadow-[0_2px_0_#1d2417]"
-                    : "bg-white shadow-[0_6px_0_#1d2417] hover:shadow-[0_10px_0_#1d2417]",
-                )}
-              >
-                <span className="grid size-[68px] place-items-center rounded-full border-[1.5px] border-ink bg-sand">
-                  <AfaIcon name={p.icon} size={42} />
-                </span>
-                <span className="text-[21px] leading-[1.15] font-extrabold tracking-[-0.015em]">
-                  {p.label}
-                </span>
-                <span className="text-[15px] leading-[1.45] opacity-85">{p.text}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      <div className="on-dark mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-forest px-7 py-[22px] text-sand">
+      <div className="grid items-start gap-[clamp(24px,3vw,32px)] lg:grid-cols-3">
+        {groups.map((g, gi) => (
+          <section key={g.title} aria-labelledby={`grp-${gi}`}>
+            <h3 id={`grp-${gi}`} className="mb-3 flex items-baseline gap-3 px-1">
+              <span className="text-[15px] font-extrabold text-accent-text tabular-nums">0{gi + 1}</span>
+              <span className="text-[17px] font-extrabold tracking-[-0.01em]">{g.title}</span>
+              <span aria-hidden className="h-px flex-1 self-center bg-current opacity-20" />
+            </h3>
+            <ul className="overflow-hidden rounded-[22px] border-[1.5px] border-ink bg-white text-ink shadow-[0_6px_0_#1d2417]">
+              {g.profiles.map((p) => {
+                const on = sel === p.label;
+                return (
+                  <li key={p.label} className="border-ink/12 not-last:border-b">
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setSel(on ? null : p.label)}
+                      className={cn(
+                        "flex min-h-[76px] w-full cursor-pointer items-center gap-4 px-4 py-3.5 text-left transition-colors duration-200 sm:px-5",
+                        on ? "bg-accent" : "hover:bg-sand",
+                      )}
+                    >
+                      <span className="grid size-12 shrink-0 place-items-center rounded-full border-[1.5px] border-ink bg-sand">
+                        <AfaIcon name={p.icon} size={30} />
+                      </span>
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="text-[17px] leading-tight font-extrabold tracking-[-0.01em]">
+                          {p.label}
+                        </span>
+                        <span className={cn("text-[14.5px] leading-snug", on ? "text-ink" : "text-ink-soft")}>
+                          {p.text}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] border-ink transition-colors",
+                          on ? "bg-ink text-white" : "bg-white",
+                        )}
+                      >
+                        {on && (
+                          <svg
+                            viewBox="0 0 16 16"
+                            className="size-3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={2.5}
+                          >
+                            <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        )}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div className="on-dark mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[22px] bg-forest px-7 py-[22px] text-sand">
         <p aria-live="polite" className="flex-[1_1_380px] text-[17px] leading-[1.45] sm:text-[18px]">
           {sel === null
             ? "Choisissez votre profil ci-dessus. L'inscription en ligne ouvre bientôt sur cette page."
-            : `${profiles[sel].label} : votre place est dans le réseau AFA. L'inscription en ligne ouvre bientôt sur cette page.`}
+            : `${sel} : votre place est dans le réseau AFA. L'inscription en ligne ouvre bientôt sur cette page.`}
         </p>
         <span className="hand text-[38px] text-mint">à très vite !</span>
       </div>
