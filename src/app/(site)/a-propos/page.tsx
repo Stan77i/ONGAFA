@@ -252,24 +252,29 @@ export default function AboutPage() {
               hand: "pas à pas",
             },
           ].map((step, i, all) => (
-            <li key={step.title} className="relative grid grid-cols-[64px_1fr] gap-5 pb-7 last:pb-0">
+            <li
+              key={step.title}
+              className="relative grid grid-cols-[64px_1fr] gap-5 pb-7 last:pb-0 app:grid-cols-[46px_1fr] app:gap-4 app:pb-5"
+            >
               {i < all.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-16 bottom-0 left-[31px] border-l-2 border-dashed border-ink/50"
+                  className="absolute top-16 bottom-0 left-[31px] border-l-2 border-dashed border-ink/50 app:top-[46px] app:left-[22px]"
                 />
               )}
               <span
-                className={`grid size-16 place-items-center rounded-full border-2 border-ink ${step.ring}`}
+                className={`grid size-16 place-items-center rounded-full border-2 border-ink app:size-[46px] app:[&_span]:text-[12px] app:[&_svg]:size-6 ${step.ring}`}
               >
                 {step.mark}
               </span>
-              <div className="flex flex-col gap-1 pt-2">
-                <span className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]">
+              <div className="flex flex-col gap-1 pt-2 app:gap-0.5 app:pt-1">
+                <span className="text-[22px] leading-tight font-extrabold tracking-[-0.02em] app:text-[18px]">
                   {step.title}
                 </span>
-                {step.text && <span className="text-[16px] text-ink-soft">{step.text}</span>}
-                {step.hand && <span className="hand text-[34px] text-pen">{step.hand}</span>}
+                {step.text && (
+                  <span className="text-[16px] text-ink-soft app:text-[14.5px]">{step.text}</span>
+                )}
+                {step.hand && <span className="hand text-[34px] text-pen app:text-[28px]">{step.hand}</span>}
               </div>
             </li>
           ))}

@@ -118,19 +118,31 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="mx-[clamp(20px,4vw,64px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-7 border-t-[1.5px] border-ink pt-[clamp(24px,3vw,40px)] pb-[clamp(28px,3vw,44px)]">
+        {/* Téléphone : chiffres rangés en lignes numérotées, compactes. */}
+        <div className="mx-[clamp(20px,4vw,64px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-7 border-t-[1.5px] border-ink pt-[clamp(24px,3vw,40px)] pb-[clamp(28px,3vw,44px)] app:gap-0 app:pt-1">
           {results.items.map((r, i) => (
-            <div key={r.label} className="flex flex-col gap-1.5">
+            <div
+              key={r.label}
+              className="flex flex-col gap-1.5 app:grid app:grid-cols-[34px_1fr] app:gap-x-3 app:gap-y-1 app:border-b app:border-rule app:py-4"
+            >
+              <span
+                aria-hidden="true"
+                className="hidden text-[14px] font-extrabold text-accent-text tabular-nums app:row-span-2 app:block app:pt-1.5"
+              >
+                0{i + 1}
+              </span>
               <p
-                className="text-[clamp(30px,3vw,48px)] leading-none font-extrabold tracking-[-0.03em]"
+                className="text-[clamp(30px,3vw,48px)] leading-none font-extrabold tracking-[-0.03em] app:text-[26px]"
                 {...(i === 0 ? { "data-count": "4000", "data-unit": "ha" } : {})}
               >
                 {r.value}
               </p>
-              <p className="max-w-[30ch] text-[16px] text-ink-soft">{r.label}</p>
+              <p className="max-w-[30ch] text-[16px] text-ink-soft app:text-[14.5px] app:leading-snug">
+                {r.label}
+              </p>
             </div>
           ))}
-          <Declared className="col-span-full text-ink-soft" />
+          <Declared className="col-span-full text-ink-soft app:pt-4" />
         </div>
       </Panel>
 

@@ -1,10 +1,12 @@
 /*
  * Service worker AFA (écrit à la main, compatible export statique et basePath /ONGAFA).
  * - Pages : réseau d'abord (la veille et les prix doivent rester à jour), copie en cache pour le hors-ligne.
- * - Fichiers statiques (_next, photos, polices, icônes) : cache puis mise à jour en arrière-plan.
+ * - Fichiers statiques immuables (_next/static, photos, polices, icônes) : cache puis mise à jour en arrière-plan.
+ * - Tout le reste (données de page .txt / RSC des navigations internes) : réseau d'abord, sinon la
+ *   page affichée resterait l'ancienne version, mélangée au nouveau CSS.
  * Changer VERSION pour purger les anciens caches.
  */
-const VERSION = "afa-v2";
+const VERSION = "afa-v3";
 const SCOPE = self.registration.scope; // ex. https://stan77i.github.io/ONGAFA/
 const PRECACHE = [
   "",
@@ -41,7 +43,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || !req.url.startsWith(SCOPE)) return;
 
-  if (req.mode === "navigate") {
+  const isStatic = /\/(_next\/static|photos|fonts|icons|brand|maplibre)\//.test(url.pathname);
+  if (req.mode === "navigate" || !isStatic) {
     event.respondWith(
       fetch(req)
         .then((res) => {
